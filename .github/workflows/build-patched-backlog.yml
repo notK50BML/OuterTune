@@ -55,7 +55,7 @@ on:
       locales:
         description: "Languages to keep, comma separated (e.g. en,ja,zh-rCN). Blank keeps all 50, which is about 1.4MB of strings."
         required: false
-        default: ""
+        default: "en"
       abis:
         description: "Per-chip APKs to build besides the universal one, comma separated (arm64-v8a, armeabi-v7a, x86, x86_64), or 'all'."
         required: false
