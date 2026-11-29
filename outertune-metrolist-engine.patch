@@ -1,7 +1,7 @@
 From 5e80648c172d424b37753f0535c6e2d353e074df Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:19:43 +0800
-Subject: [PATCH 01/74] Android: the Local tab gets Stats, Settings and Account
+Subject: [PATCH 01/75] Android: the Local tab gets Stats, Settings and Account
  like Home
 
 With the Search tab on, the tabs have no bar across the top, so Home puts
@@ -66,7 +66,7 @@ index 7057102..dd43b8e 100644
 From 1445e31580e458755f53d1410c921e517538311c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
-Subject: [PATCH 02/74] Android Local tab: chips stay at the top, search and
+Subject: [PATCH 02/75] Android Local tab: chips stay at the top, search and
  layout move into the header
 
 With the Search tab on nothing else is across the top, so the chips (and
@@ -244,7 +244,7 @@ index dd43b8e..e782829 100644
 From 8bc5e3489c1eea7321d99f89325ee8835f326386 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
-Subject: [PATCH 03/74] Widget lyrics: redraw when the next word is due, not
+Subject: [PATCH 03/75] Widget lyrics: redraw when the next word is due, not
  once a second
 
 The widget was redrawn on a fixed second, so a word lit up to a second after
@@ -359,7 +359,7 @@ index 305c846..e555cbd 100644
 From dececfb353d3b70d287f8e042a525ac774297b15 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:26:33 +0800
-Subject: [PATCH 04/74] Home: Stats, Settings and Account sit on the Recent
+Subject: [PATCH 04/75] Home: Stats, Settings and Account sit on the Recent
  activity row
 
 With the Search tab on they were at the end of the chips row at the very
@@ -438,7 +438,7 @@ index 188dd20..2e7c44b 100644
 From fe1d90be991f7d1d35d33e5a30ae9ee3b92142a9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:27:39 +0800
-Subject: [PATCH 05/74] Home: icons move to the Recent activity row only when
+Subject: [PATCH 05/75] Home: icons move to the Recent activity row only when
  the chips are hidden
 
 With the chips shown, Stats / Settings / Account stay at the end of the
@@ -476,7 +476,7 @@ index 2e7c44b..97265f8 100644
 From 665e3407905b79e776f41e5a4868fdb06fefb0e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:31:07 +0800
-Subject: [PATCH 06/74] Streams: try every visionOS identity, so one being
+Subject: [PATCH 06/75] Streams: try every visionOS identity, so one being
  closed does not cost the client
 
 Only VISIONOS was in the playback chains; VISIONOS_0_1 existed but was used
@@ -587,7 +587,7 @@ index 9fa09c8..b7e6b9d 100644
 From 45288afae5eedc09d15dec8a24f219f13a9b07ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:59:41 +0800
-Subject: [PATCH 07/74] Local tab: count it as a top-level page, so it gets the
+Subject: [PATCH 07/75] Local tab: count it as a top-level page, so it gets the
  top bar or loses its height
 
 The top bar (search, Stats, Settings, Account) and its reserved height were
@@ -694,7 +694,7 @@ index e7b8f84..1a0f38e 100644
 From 18ed6c865483771adbff0cdd8b3d36d5f696ca25 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 18 Nov 2026 21:28:57 +0800
-Subject: [PATCH 08/74] Desktop mini player lyrics follow the Fade / Sweep
+Subject: [PATCH 08/75] Desktop mini player lyrics follow the Fade / Sweep
  setting
 
 The line being sung in the mini player always lit its words with the
@@ -861,7 +861,7 @@ index 6f8516a..7c40263 100644
 From 3129581ba5730a051407789656cc3152523538dd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:24:59 +0800
-Subject: [PATCH 09/74] Widget lyrics: highlight style and smooth-word
+Subject: [PATCH 09/75] Widget lyrics: highlight style and smooth-word
  settings, lit by stage within a word
 
 The widget lit a whole word at once. Words now carry their end times, and
@@ -1251,7 +1251,7 @@ index 4a08bf5..7b86071 100644
 From 2446dd8084d2c684b52868fa509ad1f991807523 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:30:04 +0800
-Subject: [PATCH 10/74] Add Simple reactive player background (ported from
+Subject: [PATCH 10/75] Add Simple reactive player background (ported from
  InterTune's Living blur)
 
 Cover reduced to soft colour patches that move with the music, driven by an
@@ -4085,7 +4085,7 @@ index 1bd80ea..b2ab9d7 100644
 From 6efc00004937c393e91dafd102c663636991694f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:41 +0800
-Subject: [PATCH 11/74] Port InterTune radio fixes: dotted song lengths and
+Subject: [PATCH 11/75] Port InterTune radio fixes: dotted song lengths and
  signed-out account id
 
 parseTime reads 3.34 as well as 3:34 (Indonesian, Finnish, Danish), so radios and
@@ -4318,7 +4318,7 @@ index 8b44a6e..55fc6f9 100644
 From 722dbcaa4932a81a7a92b879717db447649846b8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:54 +0800
-Subject: [PATCH 12/74] Radio pages add only songs the queue has not already
+Subject: [PATCH 12/75] Radio pages add only songs the queue has not already
  had
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -4399,7 +4399,7 @@ index 3e0ddcd..cbd6e59 100644
 From 0eeff7214979b8dc9a67b766fac27af17e743f81 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:35:31 +0800
-Subject: [PATCH 13/74] Widget lyrics: a new line slides up into place in
+Subject: [PATCH 13/75] Widget lyrics: a new line slides up into place in
  stages instead of jumping
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -4521,7 +4521,7 @@ index cd8c958..4064b7d 100644
 From 74e445a8e832b1ccfe0072c35b60a2445dedd921 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:01 +0800
-Subject: [PATCH 14/74] Discord presence: clear before closing and start each
+Subject: [PATCH 14/75] Discord presence: clear before closing and start each
  session from an empty card (from Metrolist)
 
 Closing the app or rebuilding the connection now clears the activity first, bounded to
@@ -4788,7 +4788,7 @@ index 995871d..1776e46 100644
 From 26123a4eb463919897d6e6e56a95e62c9171b8e1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:30 +0800
-Subject: [PATCH 15/74] AutoEQ: match one headphone to another (EQ Studio and
+Subject: [PATCH 15/75] AutoEQ: match one headphone to another (EQ Studio and
  Settings > Equaliser)
 
 Pick the headphones in use and the pair to imitate; the difference of their AutoEQ
@@ -5108,7 +5108,7 @@ index b2ab9d7..bbba72a 100644
 From 9dfc2bfdbf1e29313f9ea536f06794d1b51cb9e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 17:12:59 +0800
-Subject: [PATCH 16/74] Fix the Simple reactive colours string: escape the
+Subject: [PATCH 16/75] Fix the Simple reactive colours string: escape the
  apostrophe (aapt refused the resource)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5137,7 +5137,7 @@ index bbba72a..920c0f2 100644
 From 3fd6086a13929d77938168d97cc6bc1f4c8c97f6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 18:50:10 +0800
-Subject: [PATCH 17/74] Widget lyrics style preference: EnumListPreference
+Subject: [PATCH 17/75] Widget lyrics style preference: EnumListPreference
  needs its icon argument
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5165,7 +5165,7 @@ index bbfe850..58883cf 100644
 From 1228f794fb13cd5b836e88a7522cdd03a3eab860 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 19:39:16 +0800
-Subject: [PATCH 18/74] Default music player: MainActivity answers
+Subject: [PATCH 18/75] Default music player: MainActivity answers
  MAIN/MUSIC_PLAYER/APP_MUSIC and audio VIEW; scan folders compared as folders,
  not as text
 
@@ -5304,7 +5304,7 @@ index 57b2cdf..99da1fb 100644
 From d724de8ed967cfdf9e495e84c0a7086ce41328ea Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 19/74] Links: a link that starts the app is followed, and
+Subject: [PATCH 19/75] Links: a link that starts the app is followed, and
  YouTube Music album/artist and shorts links open
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5408,7 +5408,7 @@ index 604815d..709d82e 100644
 From ced9b87f3edadf7716cb04509e985c145b81866e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 20/74] Widget: cached cover and seek bar, eased line slide,
+Subject: [PATCH 20/75] Widget: cached cover and seek bar, eased line slide,
  and spare height on tall widgets goes to the lyrics
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5588,7 +5588,7 @@ index 0000000..0e7ab96
 From cd8a5cfaa72b761724db87156637d5283b5117e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 21/74] AutoEQ matching reuses the AutoEQ search dialog instead
+Subject: [PATCH 21/75] AutoEQ matching reuses the AutoEQ search dialog instead
  of a second copy
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5967,7 +5967,7 @@ index 920c0f2..ecb8dfb 100644
 From 536864aff7e04d97ae13e39260b49dd1ce6a31e4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:58:51 +0800
-Subject: [PATCH 22/74] AutoEQ: search the full database by source, add
+Subject: [PATCH 22/75] AutoEQ: search the full database by source, add
  Databases dialog; add open-links settings entry
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -6537,7 +6537,7 @@ index ecb8dfb..37e6249 100644
 From fb9e099ea590c38ba344dd324f4ca96ec8227fe8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 21:36:03 +0800
-Subject: [PATCH 23/74] Fix crash opening AutoEQ Databases: bound the list
+Subject: [PATCH 23/75] Fix crash opening AutoEQ Databases: bound the list
  height
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -6566,7 +6566,7 @@ index a2a12ce..a107833 100644
 From 48813c093df86596d6083dc1b965e385e1e78356 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:47:45 +0800
-Subject: [PATCH 24/74] BetterLyrics: fall back to the older host when the new
+Subject: [PATCH 24/75] BetterLyrics: fall back to the older host when the new
  one has nothing
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -6661,7 +6661,7 @@ index 803d169..6f0392c 100644
 From 63b032bc02e4c44a72dc73fbb7d0b7cf7bbeb368 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:55:06 +0800
-Subject: [PATCH 25/74] BetterLyrics: log which host answered each lookup
+Subject: [PATCH 25/75] BetterLyrics: log which host answered each lookup
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -6721,7 +6721,7 @@ index 6f0392c..888576c 100644
 From cc4df1cc9b2463c3d72240ed0a84ec50a8795312 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:12:00 +0800
-Subject: [PATCH 26/74] Tickable, reorderable icons beside and in the search
+Subject: [PATCH 26/75] Tickable, reorderable icons beside and in the search
  field; replace the identify button placement
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -7192,7 +7192,7 @@ index 37e6249..728db04 100644
 From ffa9d4f35559ab03ae2dbe31b7b9e2218d71fca0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:17:40 +0800
-Subject: [PATCH 27/74] Liquid glass: joined mini player and tabs panel, top
+Subject: [PATCH 27/75] Liquid glass: joined mini player and tabs panel, top
  bar pill, Appearance settings
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -7856,7 +7856,7 @@ index d3954fa..b65c0b4 100644
 From 14cb6b7820bddfc9d0a8f183b16880d4e63dfc7a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:20:52 +0800
-Subject: [PATCH 28/74] Liquid glass for floating buttons through a glass host,
+Subject: [PATCH 28/75] Liquid glass for floating buttons through a glass host,
  with its own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -8259,7 +8259,7 @@ index b380a56..2332d60 100644
 From 29d9a70019b04af3efa690974d6db14777ef4774 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:13:40 +0800
-Subject: [PATCH 29/74] Fix compile errors in liquid glass dialog and icon
+Subject: [PATCH 29/75] Fix compile errors in liquid glass dialog and icon
  lists
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -8323,7 +8323,7 @@ index 8a4baa9..5769e86 100644
 From 2bed81fc87cc6aec7ff6fde8d9d0687352fa347c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:15:05 +0800
-Subject: [PATCH 30/74] Liquid glass back buttons with their own toggle
+Subject: [PATCH 30/75] Liquid glass back buttons with their own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9400,7 +9400,7 @@ index 2332d60..7796d6c 100644
 From b7f85254e7dc63e58e4b41cb1e6b011fe23f9ec4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:11:43 +0800
-Subject: [PATCH 31/74] Liquid glass: remaining back buttons, queue bar pane
+Subject: [PATCH 31/75] Liquid glass: remaining back buttons, queue bar pane
  over the list, queue toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -9882,7 +9882,7 @@ index 7796d6c..12aa376 100644
 From fd9788e0e05c5c5f43f941c48fa3273c96a4b772 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:29:23 +0800
-Subject: [PATCH 32/74] Fix missing imports in BottomSheet and Queue
+Subject: [PATCH 32/75] Fix missing imports in BottomSheet and Queue
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9923,7 +9923,7 @@ index 07895f0..91af733 100644
 From 77c69cd1b30740dc90c1110624222fc638bd7480 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:08:42 +0800
-Subject: [PATCH 33/74] Liquid glass: queue pane above system buttons, hosted
+Subject: [PATCH 33/75] Liquid glass: queue pane above system buttons, hosted
  controls clip and fade with their screen, glass like/share, settings as a
  screen
 
@@ -10440,7 +10440,7 @@ index 12aa376..e450437 100644
 From af858be045c5b3aa51321e61c052edef565ed4d8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:09:35 +0800
-Subject: [PATCH 34/74] Add LyricsPlus (YouLy+) as a lyrics provider
+Subject: [PATCH 34/75] Add LyricsPlus (YouLy+) as a lyrics provider
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -10693,7 +10693,7 @@ index 0000000..339ff43
 From 416154c4103fbd8ed69cb5097feb37f84e5d2f9e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:10:20 +0800
-Subject: [PATCH 35/74] Lyrics: search with InterTune's cleaned title, album
+Subject: [PATCH 35/75] Lyrics: search with InterTune's cleaned title, album
  and first artist; ask boidu host first
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -10884,7 +10884,7 @@ index 888576c..aa36196 100644
 From b078b11df5066c9b6304cd50a57526c984554066 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:13:03 +0800
-Subject: [PATCH 36/74] LRCLIB: read the new word-synced lyricsfile
+Subject: [PATCH 36/75] LRCLIB: read the new word-synced lyricsfile
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11099,7 +11099,7 @@ index 35e4ca2..2ab36fe 100644
 From ce77d2040daef1c7d9f896e55d369fca586548da Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:21:01 +0800
-Subject: [PATCH 37/74] LRCLIB word-synced lyrics as their own provider
+Subject: [PATCH 37/75] LRCLIB word-synced lyrics as their own provider
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11252,7 +11252,7 @@ index 5ed5d86..aff13a2 100644
 From 3e6101c778bfd2f2658efe593e35cdd1433c9bb5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:05 +0800
-Subject: [PATCH 38/74] Liquid glass for the equalizer cards (with a settings
+Subject: [PATCH 38/75] Liquid glass for the equalizer cards (with a settings
  toggle); denser glass back buttons with theme-coloured icons
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -11520,7 +11520,7 @@ index e450437..221240c 100644
 From 00b554477307fb3f06812701e0cea84906b6e623 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:13 +0800
-Subject: [PATCH 39/74] BackButton: dp import
+Subject: [PATCH 39/75] BackButton: dp import
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11547,7 +11547,7 @@ index 1d6b719..947919f 100644
 From bd14a6da2ce7fd174cd544743a946050ce564957 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:05:24 +0800
-Subject: [PATCH 40/74] Precache the next N songs (slider, default 2) and
+Subject: [PATCH 40/75] Precache the next N songs (slider, default 2) and
  smooth notification ducking
 
 Both under Settings > Experimental.
@@ -11913,7 +11913,7 @@ index a753533..724b8f5 100644
 From 1db9f4a71152dd083f3ae6f83481091950d0c106 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:07:19 +0800
-Subject: [PATCH 41/74] Retry unavailable tracks under the ID YouTube Music now
+Subject: [PATCH 41/75] Retry unavailable tracks under the ID YouTube Music now
  serves (resolve_url, from innertubex 0.11.9)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12035,7 +12035,7 @@ index 0000000..fd28551
 From 6da132ac1d6253b2f74d5c02b9629bef070f8ab7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:18:03 +0800
-Subject: [PATCH 42/74] Hold the next button to preview the next song (with
+Subject: [PATCH 42/75] Hold the next button to preview the next song (with
  optional label)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12319,7 +12319,7 @@ index 626cc45..9e4f62f 100644
 From ccb9a10362943d182a05ec6b8ca8802c4a60713d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:26:38 +0800
-Subject: [PATCH 43/74] Fix combine() arity: fold duck and preview factors into
+Subject: [PATCH 43/75] Fix combine() arity: fold duck and preview factors into
  one flow
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12354,7 +12354,7 @@ index 169a2d8..3c42823 100644
 From 9761e33a3b322a1c81f97ce32db58aa2e5c99a19 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 10:44:29 +0800
-Subject: [PATCH 44/74] Preview label: a small translucent Previewing pill,
+Subject: [PATCH 44/75] Preview label: a small translucent Previewing pill,
  like the lyrics-type tag
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12438,7 +12438,7 @@ index d365d6f..b1d4303 100644
 From b82921fd516f5d2681def9ab731a8798644bc20c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 11:09:46 +0800
-Subject: [PATCH 45/74] Liquid glass for the settings search field
+Subject: [PATCH 45/75] Liquid glass for the settings search field
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12505,7 +12505,7 @@ index 8ad67eb..3b606e7 100644
 From ea78f14b7c71abfe166d516c7c923d4281786111 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 11:35:45 +0800
-Subject: [PATCH 46/74] Equaliser: a draggable scrollbar over the curve for the
+Subject: [PATCH 46/75] Equaliser: a draggable scrollbar over the curve for the
  band strip
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12669,7 +12669,7 @@ index 1485d1a..9cd2a6d 100644
 From 29bbd2fb73f5433befe2d70ef4e18539d8a5e426 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:18:35 +0800
-Subject: [PATCH 47/74] Equaliser scrollbar: a visible track behind the thumb
+Subject: [PATCH 47/75] Equaliser scrollbar: a visible track behind the thumb
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12706,7 +12706,7 @@ index 9cd2a6d..f686388 100644
 From ae6465ae7eb4e13571a213cd193a66d6dbaf872b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:48:15 +0800
-Subject: [PATCH 48/74] Equaliser scrollbar: sit between the curve's dotted
+Subject: [PATCH 48/75] Equaliser scrollbar: sit between the curve's dotted
  lines
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12781,7 +12781,7 @@ index f686388..9ca8a21 100644
 From c0d7b11fb00c3e3d7241203d5ef76da4d585bde5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 17:21:28 +0800
-Subject: [PATCH 49/74] Android: ducking and precache on by default, ordered
+Subject: [PATCH 49/75] Android: ducking and precache on by default, ordered
  with the slider under precache, better icons; balance works with the
  equaliser off
 
@@ -12937,7 +12937,7 @@ index 9e4f62f..0363e15 100644
 From 29cd2ce527c60dd9caa8cb8607f53968b2907788 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:15:25 +0800
-Subject: [PATCH 50/74] Android: Settings can't vanish from both icon lists,
+Subject: [PATCH 50/75] Android: Settings can't vanish from both icon lists,
  Like in player menu, update notification that opens the updater and downloads
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13292,7 +13292,7 @@ index 221240c..c3e0dfb 100644
 From 1b96708c00d6a0862f76610cb97aaf5b86395299 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:21:01 +0800
-Subject: [PATCH 51/74] Android: player menu skips buttons already on the row;
+Subject: [PATCH 51/75] Android: player menu skips buttons already on the row;
  prompt when Settings icon is locked
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13473,7 +13473,7 @@ index c3e0dfb..7a63e4a 100644
 From 28afe12a7ae3a0119885dc62316ae9c3b44f499e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:25:56 +0800
-Subject: [PATCH 52/74] Android: update notification frequency slider
+Subject: [PATCH 52/75] Android: update notification frequency slider
  (always/30m/1h/2h/4h/never), background worker
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13730,7 +13730,7 @@ index b6bb84b..ba5b165 100644
 From 7835b5fc15fb9c5c0e6d878fd1d7982af6616886 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 10:11:34 +0800
-Subject: [PATCH 53/74] Queue: last song clears the glass controls bar (measure
+Subject: [PATCH 53/75] Queue: last song clears the glass controls bar (measure
  its full footprint)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13772,7 +13772,7 @@ index 28acf08..632fff9 100644
 From de2fb368983f8c09f90ca8606f2940da9a380225 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 12:08:21 +0800
-Subject: [PATCH 54/74] Fix unescaped apostrophe in settings_icon_cannot_hide
+Subject: [PATCH 54/75] Fix unescaped apostrophe in settings_icon_cannot_hide
  string
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13801,7 +13801,7 @@ index 7a63e4a..0d04fd7 100644
 From d04ffb2937a10c6de757b48938c079222c6c99e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:16:27 +0800
-Subject: [PATCH 55/74] Audio: limiter after the pitch shifter, so pitched-up
+Subject: [PATCH 55/75] Audio: limiter after the pitch shifter, so pitched-up
  loud tracks do not clip
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13986,7 +13986,7 @@ index 7d9c542..c92b8f5 100644
 From 03bf00cef0aa2ae734076e7622fa7595d8eab688 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:19:44 +0800
-Subject: [PATCH 56/74] Playlist import: CSV and text, next to M3U, with
+Subject: [PATCH 56/75] Playlist import: CSV and text, next to M3U, with
  matching shared
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14418,7 +14418,7 @@ index 0d04fd7..3b96125 100644
 From 02b887e11b396a06e7d216c9b78287f6134c529f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:31:02 +0800
-Subject: [PATCH 57/74] Equaliser: curve in a rounded container, full-height
+Subject: [PATCH 57/75] Equaliser: curve in a rounded container, full-height
  scroll thumb inside it; Studio shares the panel's strip and container
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14644,7 +14644,7 @@ index 38b8ec9..13da3d5 100644
 From 4239b5dac9d752013af0be054c506b65019507e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 18:26:08 +0800
-Subject: [PATCH 58/74] Fix build: media3 1.8 chain interface, SongEntity
+Subject: [PATCH 58/75] Fix build: media3 1.8 chain interface, SongEntity
  localPath
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14718,7 +14718,7 @@ index ef4e19f..136acd3 100644
 From 1f38e31c97e1c390350c26d42e835abfdbee6f22 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 22:14:56 +0800
-Subject: [PATCH 59/74] Fix build: media3 1.8 chain takes the input Format
+Subject: [PATCH 59/75] Fix build: media3 1.8 chain takes the input Format
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14768,7 +14768,7 @@ index 9c6eed4..793903b 100644
 From 6cc1d0afd55b096a391c857db909f515df16faec Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 10:51:37 +0800
-Subject: [PATCH 60/74] Glass: search results bar and settings search follow
+Subject: [PATCH 60/75] Glass: search results bar and settings search follow
  the Search and top bar toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14847,7 +14847,7 @@ index 3b606e7..9fee308 100644
 From a6ac70fba6a71fab31fe8aba46b22ee0206d763e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:08:49 +0800
-Subject: [PATCH 61/74] Fix SearchBar import line
+Subject: [PATCH 61/75] Fix SearchBar import line
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14875,7 +14875,7 @@ index a325c2a..1d1871d 100644
 From 3cfdd6a769e01e883d73aa10c98c9cb323edcdc2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:23:20 +0800
-Subject: [PATCH 62/74] Glass: search bar outside the nav host uses the app
+Subject: [PATCH 62/75] Glass: search bar outside the nav host uses the app
  backdrop; host also on for top-bar glass
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14943,7 +14943,7 @@ index 1d1871d..1396afb 100644
 From 8650027aec51cef386e450defbcbd01a284142f5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 14:58:22 +0800
-Subject: [PATCH 63/74] Android EQ band editor: Q slider colour by value, green
+Subject: [PATCH 63/75] Android EQ band editor: Q slider colour by value, green
  at 1.0 (log scale)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14984,7 +14984,7 @@ index 050415a..d7158af 100644
 From 48f4cb57046b824324e06463008375655546a06f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 18:10:59 +0800
-Subject: [PATCH 64/74] Sound curve migration: second pick limited to the
+Subject: [PATCH 64/75] Sound curve migration: second pick limited to the
  first's source and rig
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -15058,7 +15058,7 @@ index 3b96125..79a0df4 100644
 From 524f9ba25d7a46e4bb43086da4fc0224d741e389 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 22:52:00 +0800
-Subject: [PATCH 65/74] Equalizer: liquid glass rounded container for the
+Subject: [PATCH 65/75] Equalizer: liquid glass rounded container for the
  playback controls, with its own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -15229,7 +15229,7 @@ index 79a0df4..d271976 100644
 From 8d2562b34e9109ad634a4696fbe38e59c7326670 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:05:58 +0800
-Subject: [PATCH 66/74] Lyrics: lrc.red, BiniLyrics and Unison providers;
+Subject: [PATCH 66/75] Lyrics: lrc.red, BiniLyrics and Unison providers;
  translation and romanisation under each line
 
 Translation is skipped when it only repeats the line (all-English lines), so
@@ -15889,7 +15889,7 @@ index 0000000..08702f5
 From d6fde336745bcd7047bb3aa07468bfd42880f63d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:14:10 +0800
-Subject: [PATCH 67/74] Settings search: scroll to the tapped setting and pulse
+Subject: [PATCH 67/75] Settings search: scroll to the tapped setting and pulse
  it
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16070,7 +16070,7 @@ index 0000000..f284ec9
 From 93e687fa6c86d751e52af1ddbe048eef575e8c40 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:01:19 +0800
-Subject: [PATCH 68/74] LyricsTranslator: import Semaphore from
+Subject: [PATCH 68/75] LyricsTranslator: import Semaphore from
  kotlinx.coroutines.sync
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16099,7 +16099,7 @@ index 0a4dcc3..8dbe4f5 100644
 From 252a18e86389582ea5ed01da706d5fb7223f7360 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:24:36 +0800
-Subject: [PATCH 69/74] Lyrics translation: honour provider translations, fix
+Subject: [PATCH 69/75] Lyrics translation: honour provider translations, fix
  duet lines blocking it; settings highlight: one pulse, scroll to top under
  the header
 
@@ -16274,7 +16274,7 @@ index fcf2694..ce512e9 100644
 From 4286cd4f9f31bcfa0f10815cc0a0093c374f5400 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:55:55 +0800
-Subject: [PATCH 70/74] Lyrics: keep the word sweep on the right line when
+Subject: [PATCH 70/75] Lyrics: keep the word sweep on the right line when
  translated lines are inserted
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16345,7 +16345,7 @@ index 21f189c..62a6bfe 100644
 From c709ae9d7beaf710cf6129bb7d0f98100312c6da Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:18:20 +0800
-Subject: [PATCH 71/74] Lyrics: declare the list-change effect after
+Subject: [PATCH 71/75] Lyrics: declare the list-change effect after
  currentLineIndex
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16398,7 +16398,7 @@ index 62a6bfe..98823dc 100644
 From 9a31fd6ec6c77313ebce5a85bad11869be5541dd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:43:52 +0800
-Subject: [PATCH 72/74] LyricsTranslator: retry non-Latin lines the batch left
+Subject: [PATCH 72/75] LyricsTranslator: retry non-Latin lines the batch left
  unchanged; do not cache passes with failed requests
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16526,7 +16526,7 @@ index a12572c..9c964a2 100644
 From b4d626a8abb55415d2b8c15701edbf38103a585b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:46:02 +0800
-Subject: [PATCH 73/74] LyricsTranslator: throttle requests, longer backoff on
+Subject: [PATCH 73/75] LyricsTranslator: throttle requests, longer backoff on
  429, show translation before romanisation arrives
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16642,7 +16642,7 @@ index 98823dc..63a670b 100644
 From 5e757b36920084c4740d5c2653b44c18376a18b7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 17:26:54 +0800
-Subject: [PATCH 74/74] Local tab: pull down to rescan the scan folders without
+Subject: [PATCH 74/75] Local tab: pull down to rescan the scan folders without
  stopping playback
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16818,6 +16818,255 @@ index e782829..67eb185 100644
          SnackbarHost(
              hostState = snackbarHostState,
              modifier = Modifier
+-- 
+2.43.0
+
+
+From a2cc08403edc77df9a00ac7cbafef9761eaa8ddb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 22:30:53 +0800
+Subject: [PATCH 75/75] Discord: OuterTune icon and Deezer cover lookup for
+ local songs; Stats: merge songs whose artists cover another version's
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../com/dd3boh/outertune/utils/DiscordRPC.kt  | 24 ++++++-
+ .../outertune/utils/LocalCoverLookup.kt       | 65 +++++++++++++++++++
+ .../dd3boh/outertune/utils/SameSongMerge.kt   | 53 ++++++++++++---
+ .../outertune/utils/SameSongMergeTest.kt      | 38 +++++++++++
+ 4 files changed, 169 insertions(+), 11 deletions(-)
+ create mode 100644 app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt b/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt
+index 98a0c8d..7e5e4e1 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt
+@@ -83,7 +83,7 @@ class DiscordRPC(
+                 fallback = context.getString(R.string.unknown),
+             ),
+             stateUrl = artistUrl,
+-            largeImage = song.song.thumbnailUrl?.let { RpcImage.ExternalImage(it) },
++            largeImage = RpcImage.ExternalImage(coverUrl(song)),
+             smallImage = song.artists.firstOrNull()?.thumbnailUrl?.let { RpcImage.ExternalImage(it) },
+             // Hover text only. Discord has no url slot for the large image, so the album
+             // cannot be made clickable the way the title and artist can.
+@@ -105,7 +105,29 @@ class DiscordRPC(
+         )
+     }
+ 
++    /**
++     * The picture for the card's large image, always a public https URL (Discord fetches it, so
++     * a file on this phone cannot be used).
++     *
++     * A local song's "thumbnail" is a path or the cover embedded in its file, neither of which
++     * Discord can reach, so it used to resolve to nothing - and a card with no large image falls
++     * back to the Discord application's own icon, which is not OuterTune's. For those the cover is
++     * looked up by title and artist on Deezer's keyless search; the embedded picture itself cannot
++     * be shown because there is nowhere public to put it. When there is no match, or the lookup
++     * fails, the OuterTune icon is used instead of nothing.
++     */
++    private suspend fun coverUrl(song: Song): String {
++        val own = song.song.thumbnailUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
++        if (own != null) return own
++        val artist = song.artists.firstOrNull()?.name
++        return LocalCoverLookup.find(song.song.title, artist) ?: FALLBACK_LOGO
++    }
++
+     companion object {
+         private const val APPLICATION_ID = "1411019391843172514"
++
++        /** OuterTune's icon, from the repository, for a card that has no cover of its own. */
++        private const val FALLBACK_LOGO =
++            "https://raw.githubusercontent.com/notK50BML/outertune/metrolist-engine/fastlane/metadata/android/en-US/images/icon.png"
+     }
+ }
+\ No newline at end of file
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt b/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt
+new file mode 100644
+index 0000000..a1049a8
+--- /dev/null
++++ b/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt
+@@ -0,0 +1,65 @@
++package com.dd3boh.outertune.utils
++
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.withContext
++import org.json.JSONObject
++import java.net.HttpURLConnection
++import java.net.URL
++import java.net.URLEncoder
++import java.util.concurrent.ConcurrentHashMap
++
++/**
++ * Finds a public cover picture for a song that only exists on this phone, for the Discord card.
++ *
++ * Asks Deezer's keyless search for the title and artist and accepts a hit only when its title is
++ * the song's, so a loose match does not put the wrong album on the card. Answers, including "none",
++ * are remembered for the session so a song is looked up once.
++ *
++ * Only used while rich presence is on and only for songs with no cover Discord can fetch; the
++ * title and artist are sent to Deezer to do it.
++ */
++object LocalCoverLookup {
++    private val cache = ConcurrentHashMap<String, String>()
++    private const val NONE = ""
++
++    suspend fun find(title: String, artist: String?): String? {
++        if (title.isBlank()) return null
++        val key = norm(title) + "|" + norm(artist.orEmpty())
++        cache[key]?.let { return it.takeIf { u -> u.isNotEmpty() } }
++        val found = runCatching { withContext(Dispatchers.IO) { search(title, artist) } }.getOrNull()
++        // A failed request (null from the exception) is not remembered as "none": try again next time.
++        if (found != null) cache[key] = found.ifEmpty { NONE }
++        return found?.takeIf { it.isNotEmpty() }
++    }
++
++    /** The cover URL, "" when Deezer has nothing matching, or throws when it could not be asked. */
++    private fun search(title: String, artist: String?): String {
++        val q = buildString {
++            if (!artist.isNullOrBlank()) append("artist:\"").append(artist.replace("\"", " ")).append("\" ")
++            append("track:\"").append(title.replace("\"", " ")).append("\"")
++        }
++        val url = URL("https://api.deezer.com/search?limit=5&q=" + URLEncoder.encode(q, "UTF-8"))
++        val conn = (url.openConnection() as HttpURLConnection).apply {
++            connectTimeout = 4000
++            readTimeout = 4000
++        }
++        try {
++            if (conn.responseCode != 200) throw java.io.IOException("HTTP ${conn.responseCode}")
++            val data = JSONObject(conn.inputStream.bufferedReader().readText()).optJSONArray("data") ?: return ""
++            val wanted = norm(title)
++            for (i in 0 until data.length()) {
++                val hit = data.optJSONObject(i) ?: continue
++                if (norm(hit.optString("title")) != wanted) continue
++                val album = hit.optJSONObject("album") ?: continue
++                val cover = album.optString("cover_big").ifBlank { album.optString("cover_medium") }
++                // Deezer's placeholder for "no cover" is not a cover.
++                if (cover.isNotBlank() && !cover.contains("/images/cover//")) return cover
++            }
++            return ""
++        } finally {
++            conn.disconnect()
++        }
++    }
++
++    private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
++}
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt b/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt
+index eb5315f..202af6a 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt
+@@ -12,19 +12,52 @@ import com.dd3boh.outertune.db.entities.SongPlayStats
+  * The same song under different ids, counted as one in Stats: the same title by the same artists -
+  * a single and its album copy, a re-upload, a local file of a song also played from YouTube.
+  *
+- * Compared without case or surrounding spaces, and otherwise exactly, so a different version or the
+- * same title by someone else stays apart. Plays and listening time are added together, and the id
+- * played most stands for the group, so its cover and the page it opens are the version actually
+- * listened to. The desktop's Stats does the same - see its mergeSameSongs.
++ * The artists need not be spelled out the same on both sides: when one version credits every
++ * artist the other does (a local file tagged with the main artist, the streamed copy crediting the
++ * featured ones as well) they are one song, and it shows the fuller credits. Two versions that each
++ * have an artist the other lacks stay apart, as does one with no artists at all unless the other
++ * has none either.
++ *
++ * Titles are compared without case or surrounding spaces, and otherwise exactly, so a different
++ * version or the same title by someone else stays apart. Plays and listening time are added
++ * together, and the id played most stands for the group, so its cover and the page it opens are the
++ * version actually listened to. The desktop's Stats does the same - see its mergeSameSongs.
+  */
+-fun mergeSameSongs(rows: List<SongPlayStats>): List<SongPlayStats> =
+-    rows.groupBy { stats ->
+-        stats.song.song.title.trim().lowercase() to
+-            stats.song.artists.joinToString(", ") { it.name.trim().lowercase() }
+-    }.values.map { same ->
++fun mergeSameSongs(rows: List<SongPlayStats>): List<SongPlayStats> {
++    fun names(stats: SongPlayStats) = stats.song.artists.map { it.name.trim().lowercase() }.toSet()
++
++    val merged = ArrayList<List<SongPlayStats>>()
++    rows.groupBy { it.song.song.title.trim().lowercase() }.values.forEach { sameTitle ->
++        // Fullest credits first, so each version meets the version that covers it before it can
++        // start a group of its own; the id breaks ties so the outcome does not follow row order.
++        val clusters = ArrayList<MutableList<SongPlayStats>>()
++        val credits = ArrayList<Set<String>>()
++        sameTitle.sortedWith(compareByDescending<SongPlayStats> { names(it).size }.thenBy { it.song.id })
++            .forEach { row ->
++                val own = names(row)
++                // Only a group whose credits include all of this version's; a version with no
++                // credits matches only a group that has none either.
++                val at = credits.indexOfFirst { group ->
++                    if (own.isEmpty()) group.isEmpty() else group.containsAll(own)
++                }
++                if (at >= 0) clusters[at] += row
++                else {
++                    clusters += mutableListOf(row)
++                    credits += own
++                }
++            }
++        merged += clusters
++    }
++
++    return merged.map { same ->
+         if (same.size == 1) return@map same.single()
+-        same.maxBy { it.totalPlays }.copy(
++        // Shown with the fullest credits, whichever version was played most.
++        val fullest = same.maxBy { it.song.artists.size }
++        val top = same.maxBy { it.totalPlays }
++        top.copy(
++            song = top.song.copy(artists = fullest.song.artists),
+             totalPlays = same.sumOf { it.totalPlays },
+             totalPlayTime = same.sumOf { it.totalPlayTime },
+         )
+     }
++}
+diff --git a/app/src/test/java/com/dd3boh/outertune/utils/SameSongMergeTest.kt b/app/src/test/java/com/dd3boh/outertune/utils/SameSongMergeTest.kt
+index e6e08ed..84c9f9c 100644
+--- a/app/src/test/java/com/dd3boh/outertune/utils/SameSongMergeTest.kt
++++ b/app/src/test/java/com/dd3boh/outertune/utils/SameSongMergeTest.kt
+@@ -59,4 +59,42 @@ class SameSongMergeTest {
+         )
+         assertEquals(2, merged.size)
+     }
++
++    private fun multi(id: String, title: String, artists: List<String>, plays: Int) =
++        SongPlayStats(
++            song = Song(
++                song = SongEntity(id = id, title = title, localPath = null),
++                artists = artists.map { ArtistEntity(id = "a-$it", name = it) },
++            ),
++            totalPlayTime = plays * 1000L,
++            totalPlays = plays,
++        )
++
++    @Test
++    fun `a version crediting all the artists of another is the same song`() {
++        val merged = mergeSameSongs(
++            listOf(
++                multi("local", "Song", listOf("A"), 10),
++                multi("ytm", "Song", listOf("A", "B"), 4),
++            )
++        )
++        assertEquals(1, merged.size)
++        assertEquals(14, merged.single().totalPlays)
++        assertEquals("the version played most stands for it", "local", merged.single().song.id)
++        assertEquals("with the fuller credits", listOf("A", "B"), merged.single().song.artists.map { it.name })
++    }
++
++    @Test
++    fun `versions that each have an artist the other lacks stay apart`() {
++        val merged = mergeSameSongs(
++            listOf(multi("a", "Song", listOf("A", "B"), 5), multi("b", "Song", listOf("A", "C"), 4))
++        )
++        assertEquals(2, merged.size)
++    }
++
++    @Test
++    fun `a version with no artists does not join one that has some`() {
++        val merged = mergeSameSongs(listOf(multi("a", "Song", emptyList(), 5), multi("b", "Song", listOf("A"), 4)))
++        assertEquals(2, merged.size)
++    }
+ }
 -- 
 2.43.0
 
