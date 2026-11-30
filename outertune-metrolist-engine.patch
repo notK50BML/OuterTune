@@ -22837,3 +22837,181 @@ index b7d893e..c472bae 100644
 -- 
 2.43.0
 
+From b40696f7845947d4d889de4f6e2f1f349914e888 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 12:00:00 +0800
+Subject: [PATCH 79/79] Soulseek: stop the start-up hook from being able to crash the
+ app
+
+SoulseekManager.autoStart runs on every launch. It does nothing until a
+Soulseek account is saved and auto-connect or sharing is on, so the first
+run was fine; after that every launch signed in, opened the peer listener
+and walked the share folders on a scope with no exception handler, with no
+try/catch around the share scan. Any exception there ended the process
+during start-up, and the saved settings made it happen again each launch.
+
+- The scope gets a CoroutineExceptionHandler that logs instead of crashing.
+- autoStart no longer throws into the caller; the settings are read and the
+  work done off the main thread.
+- refreshShares catches failures (an unreadable tree URI, a bad folder),
+  shares nothing and clears the scanning flag.
+- pauseReason treats an unreadable network state as metered, so a missing
+  permission cannot throw from the network callback thread.
+- PeerListener no longer lets one peer's handler end the accept loop with an
+  uncaught exception.
+
+Not compiled or run here (Android build tooling is unavailable).
+---
+ .../utils/soulseek/SoulseekManager.kt         | 86 ++++++++++++-------
+ .../dev/sonora/protocol/peer/PeerListener.kt  |  7 +-
+ 2 files changed, 62 insertions(+), 31 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index 9ab161a..252bcd4 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -38,6 +38,8 @@ import com.dd3boh.outertune.utils.get
+ import com.dd3boh.outertune.utils.scanners.documentFileFromUri
+ import com.dd3boh.outertune.utils.scanners.fileFromUri
+ import com.dd3boh.outertune.utils.scanners.uriListFromString
++import kotlinx.coroutines.CancellationException
++import kotlinx.coroutines.CoroutineExceptionHandler
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
+@@ -118,7 +120,12 @@ data class SlskUploads(val active: Int = 0, val done: Int = 0)
+ object SoulseekManager {
+     private lateinit var app: Context
+     @Volatile private var database: MusicDatabase? = null
+-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
++    // Nothing launched here may take the app down: an exception nobody catches in a coroutine on
++    // Android ends the whole process, and autoStart runs these on every launch.
++    private val scope = CoroutineScope(
++        SupervisorJob() + Dispatchers.IO +
++            CoroutineExceptionHandler { _, e -> log("uncaught: $e") }
++    )
+ 
+     private val _state = MutableStateFlow<SlskState>(SlskState.Disconnected)
+     val state: StateFlow<SlskState> = _state.asStateFlow()
+@@ -180,20 +187,29 @@ object SoulseekManager {
+     private fun pauseReason(): String? {
+         if (!shareEnabled()) return null
+         if (shareOnMobile()) return null
+-        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+-        return if (cm.isActiveNetworkMetered) "paused on mobile data" else null
++        // If the network state cannot be read, assume metered: not sharing is the safe side.
++        val metered = runCatching {
++            val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
++            cm.isActiveNetworkMetered
++        }.getOrDefault(true)
++        return if (metered) "paused on mobile data" else null
+     }
+ 
+     private fun sharingActive(): Boolean = shareEnabled() && pauseReason() == null
+ 
+     /** Connects when an account is saved and either asked for or sharing needs it. */
+     fun autoStart(context: Context, db: MusicDatabase?) {
+-        attach(context, db)
+-        if (user().isBlank() || password().isBlank()) return
+-        if (app.dataStore.get(SoulseekAutoConnectKey, false) || shareEnabled()) {
+-            scope.launch { connect() }
++        // This runs on every launch, so it must never throw into the caller. The settings are
++        // read and the work done off the main thread; a failure is logged, not crashed on.
++        runCatching { attach(context, db) }.onFailure {
++            Log.e(TAG, "attach failed", it)
++            return
++        }
++        scope.launch {
++            if (user().isBlank() || password().isBlank()) return@launch
++            refreshShares()
++            if (app.dataStore.get(SoulseekAutoConnectKey, false) || shareEnabled()) connect()
+         }
+-        refreshShares()
+     }
+ 
+     // ---- Network -----------------------------------------------------------------------------
+@@ -271,31 +287,41 @@ object SoulseekManager {
+         if (!::app.isInitialized) return
+         scanJob?.cancel()
+         scanJob = scope.launch {
+-            val uris = uriListFromString(app.dataStore.get(SoulseekShareDirsKey, ""))
+-            _shares.value = SlskShares(uris.size, 0, scanning = uris.isNotEmpty(), pausedReason = pauseReason())
+-            val found = ArrayList<Entry>()
+-            val names = HashSet<String>()
+-            for (uri in uris) {
+-                val dir = fileFromUri(app, uri)
+-                if (dir == null || !dir.isDirectory) {
+-                    log("shared folder not readable: $uri")
+-                    continue
+-                }
+-                var name = dir.name.ifBlank { "Shared" }
+-                var n = 2
+-                while (!names.add(name)) name = "${dir.name} (${n++})"
+-                dir.walkTopDown().forEach { f ->
+-                    if (!isActive) return@launch
+-                    if (f.isFile && f.extension.lowercase() in AUDIO) {
+-                        found += Entry("$name\\${f.relativeTo(dir).path.replace('/', '\\')}", f)
++            try {
++                val uris = uriListFromString(app.dataStore.get(SoulseekShareDirsKey, ""))
++                _shares.value = SlskShares(uris.size, 0, scanning = uris.isNotEmpty(), pausedReason = pauseReason())
++                val found = ArrayList<Entry>()
++                val names = HashSet<String>()
++                for (uri in uris) {
++                    val dir = fileFromUri(app, uri)
++                    if (dir == null || !dir.isDirectory) {
++                        log("shared folder not readable: $uri")
++                        continue
++                    }
++                    var name = dir.name.ifBlank { "Shared" }
++                    var n = 2
++                    while (!names.add(name)) name = "${dir.name} (${n++})"
++                    dir.walkTopDown().forEach { f ->
++                        if (!isActive) return@launch
++                        if (f.isFile && f.extension.lowercase() in AUDIO) {
++                            found += Entry("$name\\${f.relativeTo(dir).path.replace('/', '\\')}", f)
++                        }
+                     }
+                 }
++                entries = found
++                byPath = found.associateBy { it.virtualPath }
++                log("sharing ${found.size} files from ${uris.size} folders")
++                _shares.value = SlskShares(uris.size, found.size, scanning = false, pausedReason = pauseReason())
++                runCatching { session?.advertiseShares() }
++            } catch (e: CancellationException) {
++                throw e
++            } catch (e: Exception) {
++                // A folder that cannot be read must not stop the app: share nothing and say so.
++                log("could not build the share list: $e")
++                entries = emptyList()
++                byPath = emptyMap()
++                _shares.value = SlskShares(0, 0, scanning = false, pausedReason = pauseReason())
+             }
+-            entries = found
+-            byPath = found.associateBy { it.virtualPath }
+-            log("sharing ${found.size} files from ${uris.size} folders")
+-            _shares.value = SlskShares(uris.size, found.size, scanning = false, pausedReason = pauseReason())
+-            runCatching { session?.advertiseShares() }
+         }
+     }
+ 
+diff --git a/app/src/main/java/dev/sonora/protocol/peer/PeerListener.kt b/app/src/main/java/dev/sonora/protocol/peer/PeerListener.kt
+index b6e46a9..4325bcd 100644
+--- a/app/src/main/java/dev/sonora/protocol/peer/PeerListener.kt
++++ b/app/src/main/java/dev/sonora/protocol/peer/PeerListener.kt
+@@ -64,7 +64,12 @@ class PeerListener(
+             if (handshake == null) {
+                 socket.close()
+             } else {
+-                onPeer(PeerSession(handshake.username, handshake.connectionType, socket))
++                try {
++                    onPeer(PeerSession(handshake.username, handshake.connectionType, socket))
++                } catch (_: Exception) {
++                    // One peer's handler failing must not end the accept loop, or the app.
++                    runCatching { socket.close() }
++                }
+             }
+         }
+     }
+-- 
+2.43.0
+
