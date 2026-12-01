@@ -24732,3 +24732,571 @@ index 507055b..522784b 100644
 -- 
 2.43.0
 
+From caea21aaba42ce0a967725e3c07c712fa346fe19 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 13:00:00 +0800
+Subject: [PATCH 83/83] Soulseek: stop two sign-ins fighting over the account; share
+ folders resolve
+
+The log shows the server dropping the connection about sixteen seconds after
+sign-in, then signing in again two or three times within thirty seconds, and
+searches getting no answers while it happens. The server closes the older
+connection when the same username signs in again, and nothing here told the
+difference between that and an ordinary drop:
+
+- A session the server dropped closed whichever session was current, not
+  itself, so an older session noticing its own end tore down the healthy
+  newer one, which then signed in again. Each session now acts only for
+  itself.
+- Server message 41 (the account signed in elsewhere) was ignored, so the
+  auto-reconnect added in [PATCH 82] signed straight back in and knocked the
+  other client off in turn (the Windows app reconnects the same way), and the
+  two took the account from each other every few seconds. The session now
+  reports it, and the manager waits to be asked (a search, Connect, or the
+  settings toggle) instead of reconnecting by itself. The screen says why.
+- connect() could be entered by the start-up hook, a search, the reconnect
+  loop and the settings screen at once. It now runs one at a time, and a
+  session left over from an earlier sign-in is closed when a new one takes
+  its place.
+- The share folder picker returns a bare tree URI, which fileFromUri rejects
+  ("Invalid URI: content://.../tree/primary%3A..."), so nothing was shared
+  and "advertising 0 files" went to the server. The folder is now resolved
+  through the tree's document URI, then the URI as given, then the path the
+  tree id names.
+
+Not compiled or run here (the Android build is unavailable).
+---
+ .../utils/soulseek/SoulseekManager.kt         | 152 +++++++++++++-----
+ .../dev/sonora/protocol/SoulseekSession.kt    |  16 ++
+ 2 files changed, 127 insertions(+), 41 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index 522784b..ce4dae3 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -12,6 +12,9 @@ package com.dd3boh.outertune.utils.soulseek
+ import android.content.Context
+ import android.net.ConnectivityManager
+ import android.net.Network
++import android.net.Uri
++import android.os.Environment
++import android.provider.DocumentsContract
+ import android.util.Log
+ import dev.outertune.upnp.UpnpPortMapper
+ import dev.sonora.protocol.DownloadHandle
+@@ -54,6 +57,8 @@ import kotlinx.coroutines.flow.asStateFlow
+ import kotlinx.coroutines.flow.update
+ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.withContext
+ import java.io.File
+ import java.net.BindException
+@@ -301,6 +306,31 @@ object SoulseekManager {
+ 
+     private var scanJob: Job? = null
+ 
++    /**
++     * The folder behind a picked share location. The picker hands back a bare tree URI
++     * (".../tree/primary:Music"), which fileFromUri rejects with "Invalid URI" because it wants a
++     * document inside the tree. So that form is tried first, then the URI as given, then the
++     * path the tree id itself spells out.
++     */
++    private fun shareDirOf(uri: Uri): File? {
++        val asDocument = runCatching {
++            DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
++        }.getOrNull()
++        for (candidate in listOfNotNull(asDocument, uri)) {
++            val dir = runCatching { fileFromUri(app, candidate) }.getOrNull()
++            if (dir != null && dir.isDirectory) return dir
++        }
++        val id = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull() ?: return null
++        val volume = id.substringBefore(':')
++        val relative = id.substringAfter(':', "")
++        val root = if (volume.equals("primary", ignoreCase = true)) {
++            Environment.getExternalStorageDirectory()
++        } else {
++            File("/storage/$volume")
++        }
++        return File(root, relative).takeIf { it.isDirectory }
++    }
++
+     /** Rebuilds the list of shared files from the chosen folders. Call after they change. */
+     fun refreshShares() {
+         if (!::app.isInitialized) return
+@@ -312,7 +342,7 @@ object SoulseekManager {
+                 val found = ArrayList<Entry>()
+                 val names = HashSet<String>()
+                 for (uri in uris) {
+-                    val dir = fileFromUri(app, uri)
++                    val dir = shareDirOf(uri)
+                     if (dir == null || !dir.isDirectory) {
+                         log("shared folder not readable: $uri")
+                         continue
+@@ -358,8 +388,15 @@ object SoulseekManager {
+             "${peerEvents.get()} peer connection events  ·  ${answered.get()} searches of others answered"
+     }
+ 
+-    /** Signs in with the saved account. Failure is reported through [state]. */
+-    suspend fun connect() {
++    /**
++     * Signs in with the saved account. Failure is reported through [state].
++     *
++     * One sign-in at a time: the start-up hook, a search, the reconnect loop and the settings
++     * screen can all ask at once, and two sign-ins on one account knock each other off the server.
++     */
++    suspend fun connect() = connectLock.withLock { connectLocked() }
++
++    private suspend fun connectLocked() {
+         if (_state.value is SlskState.Connecting || _state.value is SlskState.Connected) return
+         val name = user()
+         val pass = password()
+@@ -369,6 +406,7 @@ object SoulseekManager {
+         }
+         closing = false
+         rejected = false
++        kicked = false
+         _state.value = SlskState.Connecting
+         val result = withContext(Dispatchers.IO) { runCatching { signIn(name, pass) } }
+         _state.value = result.getOrElse { e ->
+@@ -396,7 +434,9 @@ object SoulseekManager {
+         }
+         return when (response) {
+             is LoginResponse.Success -> {
++                val old = session
+                 session = next
++                if (old != null && old !== next) runCatching { old.close() }
+                 log("logged in: ${response.greeting}")
+                 startUpnp()
+                 SlskState.Connected(user)
+@@ -417,43 +457,71 @@ object SoulseekManager {
+         }
+     }
+ 
+-    private fun newSession(user: String, pass: String, listenPort: Int) = SoulseekSession(
+-        username = user,
+-        password = pass,
+-        listenPort = listenPort,
+-        shares = shareSource,
+-        // Phones are strict about open files; fewer simultaneous dials than a desktop.
+-        maxConcurrentPeers = 100,
+-        onTrace = { line ->
+-            peerEvents.incrementAndGet()
+-            if (line.startsWith("answered")) answered.incrementAndGet()
+-            log(line)
+-        },
+-        onServerLost = {
+-            if (!closing) {
+-                log("server connection lost")
+-                // Downloads in flight fail with the session; they are put back afterwards.
+-                lostIds = _transfers.value.filter { it.phase == SlskPhase.QUEUED || it.phase == SlskPhase.RUNNING }.map { it.id }.toSet()
+-                runCatching { session?.close() }
+-                session = null
+-                stopUpnp()
+-                _state.value = SlskState.Failed("Lost the connection to Soulseek.")
+-                scheduleReconnect(5_000)
+-            }
+-        },
+-        uploadListener = object : UploadListener {
+-            override fun onUploadStarted(user: String, virtualPath: String) {
+-                uploadsActive.incrementAndGet()
+-                publishUploads()
+-            }
++    private fun newSession(user: String, pass: String, listenPort: Int): SoulseekSession {
++        val self = arrayOfNulls<SoulseekSession>(1)
++        val created = SoulseekSession(
++            username = user,
++            password = pass,
++            listenPort = listenPort,
++            shares = shareSource,
++            // Phones are strict about open files; fewer simultaneous dials than a desktop.
++            maxConcurrentPeers = 100,
++            onTrace = { line ->
++                peerEvents.incrementAndGet()
++                if (line.startsWith("answered")) answered.incrementAndGet()
++                log(line)
++            },
++            onServerLost = {
++                val me = self[0]
++                val current = session
++                if (closing) {
++                    // Closed on purpose; nothing was lost.
++                } else if (current != null && current !== me) {
++                    // An older session noticing its own end (the server drops the older of two sign-ins
++                    // on one account). The newer one is fine and must not be torn down with it.
++                    runCatching { me?.close() }
++                } else {
++                    log("server connection lost")
++                    // Downloads in flight fail with the session; they are put back afterwards.
++                    lostIds = _transfers.value.filter { it.phase == SlskPhase.QUEUED || it.phase == SlskPhase.RUNNING }.map { it.id }.toSet()
++                    runCatching { me?.close() }
++                    session = null
++                    stopUpnp()
++                    _state.value = SlskState.Failed(
++                        if (kicked) {
++                            "This account signed in somewhere else, so Soulseek disconnected this device. Search or connect to take it back."
++                        } else {
++                            "Lost the connection to Soulseek."
++                        },
++                    )
++                    scheduleReconnect(5_000)
++                }
++            },
++            onRelogged = {
++                val current = session
++                if (current == null || current === self[0]) {
++                    log("this account signed in somewhere else")
++                    // Signing straight back in would knock the other one off in turn, and the two would
++                    // keep taking the account from each other. Wait to be asked instead.
++                    kicked = true
++                }
++            },
++            uploadListener = object : UploadListener {
++                override fun onUploadStarted(user: String, virtualPath: String) {
++                    uploadsActive.incrementAndGet()
++                    publishUploads()
++                }
+ 
+-            override fun onUploadFinished(user: String, virtualPath: String, completed: Boolean) {
+-                uploadsActive.decrementAndGet()
+-                if (completed) uploadsDone.incrementAndGet()
+-                publishUploads()
+-            }
+-        },
+-    )
++                override fun onUploadFinished(user: String, virtualPath: String, completed: Boolean) {
++                    uploadsActive.decrementAndGet()
++                    if (completed) uploadsDone.incrementAndGet()
++                    publishUploads()
++                }
++            },
++        )
++        self[0] = created
++        return created
++    }
+ 
+     // ---- Port forwarding (UPnP) --------------------------------------------------------------
+ 
+@@ -511,6 +579,8 @@ object SoulseekManager {
+     private var reconnectJob: Job? = null
+     @Volatile private var lostIds: Set<Long> = emptySet()
+     @Volatile private var rejected = false
++    @Volatile private var kicked = false
++    private val connectLock = Mutex()
+ 
+     /**
+      * Signing in again by itself, for as long as the app was meant to be connected: "connect at
+@@ -521,11 +591,11 @@ object SoulseekManager {
+             _transfers.value.any { it.phase == SlskPhase.WAITING || it.phase == SlskPhase.QUEUED || it.phase == SlskPhase.RUNNING }
+ 
+     private fun scheduleReconnect(firstDelayMs: Long) {
+-        if (closing || rejected || user().isBlank() || password().isBlank()) return
++        if (closing || rejected || kicked || user().isBlank() || password().isBlank()) return
+         if (reconnectJob?.isActive == true) return
+         reconnectJob = scope.launch {
+             var wait = firstDelayMs
+-            while (isActive && !closing && !rejected) {
++            while (isActive && !closing && !rejected && !kicked) {
+                 if (!wantsConnection()) return@launch
+                 delay(wait)
+                 if (closing || _state.value is SlskState.Connected || _state.value is SlskState.Connecting) return@launch
+diff --git a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+index 21b9e34..01f4636 100644
+--- a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
++++ b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+@@ -118,6 +118,14 @@ class SoulseekSession(
+      * exists so the app can say so, rather than failing one request at a time.
+      */
+     private val onServerLost: () -> Unit = {},
++    /**
++     * The server said this account signed in somewhere else (OuterTune addition).
++     *
++     * It closes this connection right after, so [onServerLost] follows. A client that signs
++     * straight back in would knock the other one off in turn, and the two would keep taking the
++     * account from each other, so the app uses this to wait instead.
++     */
++    private val onRelogged: () -> Unit = {},
+     /** Upload activity (OuterTune addition). */
+     private val uploadListener: UploadListener? = null,
+     /**
+@@ -305,6 +313,11 @@ class SoulseekSession(
+ 
+     private fun onServerMessage(message: Message) {
+         when (message.code) {
++            SERVER_RELOGGED -> {
++                onTrace("signed in somewhere else; the server is closing this connection")
++                onRelogged()
++            }
++
+             ConnectToPeer.CODE -> handleConnectToPeer(message.body)
+             GetPeerAddress.CODE -> handlePeerAddress(message.body)
+ 
+@@ -1096,6 +1109,9 @@ class SoulseekSession(
+     }
+ 
+     companion object {
++        /** Server message 41: another connection signed in with this username. */
++        private const val SERVER_RELOGGED = 41L
++
+         const val DEFAULT_HOST = "server.slsknet.org"
+         const val DEFAULT_PORT = 2242
+ 
+-- 
+2.43.0
+
+From 11c924836f1ee07606eb7ecf43882751bbe84936 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 14:00:00 +0800
+Subject: [PATCH 84/84] Soulseek: keep a search running while the app is in the
+ background
+
+A search lives in SoulseekManager, which outlives any screen, but Android
+freezes or ends the process of an app nobody is looking at, and the search
+(its sockets and the 25 second collection window) went with it. Switching to
+another app mid-search left it with few or no results.
+
+SoulseekSearchService is a foreground service (type dataSync) with a low
+importance "Searching Soulseek" notification showing the query and how many
+users and files have answered. SoulseekManager.search() starts it while the
+screen is in front, which is what lets Android allow it, and it stops itself
+when the search has finished or been replaced (searchBusy, with a generation
+count so a replaced search finishing late does not end the new one's hold).
+The results stay in the manager, so they are on the screen when the app is
+opened again; tapping the notification does that too.
+
+If the service cannot start (a notification or foreground-service refusal),
+the search carries on as before and the reason is written to the Soulseek log.
+
+The service and its permissions are declared in app/src/debug and
+app/src/release manifests, which Gradle merges into every variant, so the main
+manifest is untouched. If either file already exists in the repo, put the
+same <uses-permission> and <service> entries in the manifest you do have.
+
+Not compiled or run here (the Android build is unavailable).
+---
+ app/src/debug/AndroidManifest.xml             |  18 +++
+ .../utils/soulseek/SoulseekManager.kt         |  20 +++
+ .../utils/soulseek/SoulseekSearchService.kt   | 117 ++++++++++++++++++
+ app/src/release/AndroidManifest.xml           |  18 +++
+ 4 files changed, 173 insertions(+)
+ create mode 100644 app/src/debug/AndroidManifest.xml
+ create mode 100644 app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt
+ create mode 100644 app/src/release/AndroidManifest.xml
+
+diff --git a/app/src/debug/AndroidManifest.xml b/app/src/debug/AndroidManifest.xml
+new file mode 100644
+index 0000000..eb5fcd5
+--- /dev/null
++++ b/app/src/debug/AndroidManifest.xml
+@@ -0,0 +1,18 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  The foreground service that keeps a Soulseek search running while the app is in the background.
++  Kept in the build-type manifests (debug and release) so that it merges into every variant
++  without touching the main manifest; move it there if you prefer.
++-->
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
++
++    <application>
++        <service
++            android:name="com.dd3boh.outertune.utils.soulseek.SoulseekSearchService"
++            android:exported="false"
++            android:foregroundServiceType="dataSync" />
++    </application>
++</manifest>
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index ce4dae3..968d9ab 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -637,10 +637,27 @@ object SoulseekManager {
+     private const val SEARCH_SECONDS = 25
+     private const val MAX_RESULT_FILES = 1500
+ 
++    private val _searchBusy = MutableStateFlow(false)
++
++    /** True from the moment a search is asked for until it has finished or been replaced. */
++    val searchBusy: StateFlow<Boolean> = _searchBusy.asStateFlow()
++    private val searchGeneration = AtomicInteger()
++
++    /** One line for the background notification: what is being searched for and how it is going. */
++    fun searchSummary(): String = "\"${_query.value}\" · ${responses.get()} users, ${filesSeen.get()} files"
++
+     fun search(query: String) {
+         val text = query.trim()
+         if (text.isEmpty()) return
+         _query.value = text
++        val generation = searchGeneration.incrementAndGet()
++        _searchBusy.value = true
++        // A foreground service keeps the process, and the sockets in it, alive if the app is put in
++        // the background mid-search. Started from here, while the screen is in front, so the system allows it.
++        if (::app.isInitialized) {
++            runCatching { SoulseekSearchService.start(app) }
++                .onFailure { log("could not keep the search running in the background: $it") }
++        }
+         searchJob?.cancel()
+         searchJob = scope.launch {
+             if (_state.value !is SlskState.Connected) connect()
+@@ -694,6 +711,9 @@ object SoulseekManager {
+                 active.stopSearch(token)
+                 _searching.value = false
+             }
++        }.also { job ->
++            // Only the latest search ends the hold; one that was replaced finishes after the new one began.
++            job.invokeOnCompletion { if (searchGeneration.get() == generation) _searchBusy.value = false }
+         }
+     }
+ 
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt
+new file mode 100644
+index 0000000..4992b56
+--- /dev/null
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt
+@@ -0,0 +1,117 @@
++/*
++ * Copyright (C) 2026 OuterTune Project
++ *
++ * SPDX-License-Identifier: GPL-3.0
++ */
++
++package com.dd3boh.outertune.utils.soulseek
++
++import android.app.Notification
++import android.app.NotificationChannel
++import android.app.NotificationManager
++import android.app.PendingIntent
++import android.app.Service
++import android.content.Context
++import android.content.Intent
++import android.content.pm.ServiceInfo
++import android.os.Build
++import android.os.IBinder
++import androidx.core.app.NotificationCompat
++import androidx.core.content.ContextCompat
++import com.dd3boh.outertune.MainActivity
++import com.dd3boh.outertune.R
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.cancel
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.isActive
++import kotlinx.coroutines.launch
++
++/**
++ * Keeps a Soulseek search running while the app is in the background.
++ *
++ * The search itself lives in [SoulseekManager], which outlives any screen, but Android freezes or
++ * ends the process of an app nobody is looking at, and the search with it. A foreground service,
++ * with a notification, is what stops that. It runs only while a search does: it is started by
++ * [SoulseekManager.search] and stops itself when [SoulseekManager.searchBusy] turns false. The
++ * results stay in the manager, so they are on the screen when the app is opened again.
++ */
++class SoulseekSearchService : Service() {
++    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
++    private var watcher: Job? = null
++
++    override fun onBind(intent: Intent?): IBinder? = null
++
++    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
++        val started = runCatching { startInForeground() }
++        if (started.isFailure) {
++            // Better to search without the protection than to take the app down over a notification.
++            SoulseekManager.log("could not start the background search service: ${started.exceptionOrNull()}")
++            stopSelf()
++            return START_NOT_STICKY
++        }
++        if (watcher?.isActive != true) {
++            watcher = scope.launch {
++                while (isActive && SoulseekManager.searchBusy.value) {
++                    runCatching { notificationManager().notify(NOTIFICATION_ID, build()) }
++                    delay(1_000)
++                }
++                stopForeground(STOP_FOREGROUND_REMOVE)
++                stopSelf()
++            }
++        }
++        return START_NOT_STICKY
++    }
++
++    override fun onDestroy() {
++        scope.cancel()
++        super.onDestroy()
++    }
++
++    private fun startInForeground() {
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
++            notificationManager().createNotificationChannel(
++                NotificationChannel(CHANNEL_ID, "Soulseek search", NotificationManager.IMPORTANCE_LOW),
++            )
++        }
++        val notification = build()
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
++            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
++        } else {
++            startForeground(NOTIFICATION_ID, notification)
++        }
++    }
++
++    private fun build(): Notification {
++        val open = PendingIntent.getActivity(
++            this,
++            0,
++            Intent(this, MainActivity::class.java)
++                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
++            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
++        )
++        return NotificationCompat.Builder(this, CHANNEL_ID)
++            .setSmallIcon(R.drawable.small_icon)
++            .setContentTitle("Searching Soulseek")
++            .setContentText(SoulseekManager.searchSummary())
++            .setContentIntent(open)
++            .setOngoing(true)
++            .setOnlyAlertOnce(true)
++            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
++            .build()
++    }
++
++    private fun notificationManager(): NotificationManager = getSystemService(NotificationManager::class.java)
++
++    companion object {
++        private const val CHANNEL_ID = "soulseek_search"
++        private const val NOTIFICATION_ID = 7430
++
++        /** Starts the service. Call while the app is in front; Android refuses it from the background. */
++        fun start(context: Context) {
++            ContextCompat.startForegroundService(context, Intent(context, SoulseekSearchService::class.java))
++        }
++    }
++}
+diff --git a/app/src/release/AndroidManifest.xml b/app/src/release/AndroidManifest.xml
+new file mode 100644
+index 0000000..eb5fcd5
+--- /dev/null
++++ b/app/src/release/AndroidManifest.xml
+@@ -0,0 +1,18 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  The foreground service that keeps a Soulseek search running while the app is in the background.
++  Kept in the build-type manifests (debug and release) so that it merges into every variant
++  without touching the main manifest; move it there if you prefer.
++-->
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
++
++    <application>
++        <service
++            android:name="com.dd3boh.outertune.utils.soulseek.SoulseekSearchService"
++            android:exported="false"
++            android:foregroundServiceType="dataSync" />
++    </application>
++</manifest>
+-- 
+2.43.0
+
