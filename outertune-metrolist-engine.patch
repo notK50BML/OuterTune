@@ -1,7 +1,7 @@
 From 5e80648c172d424b37753f0535c6e2d353e074df Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:19:43 +0800
-Subject: [PATCH 01/80] Android: the Local tab gets Stats, Settings and Account
+Subject: [PATCH 01/81] Android: the Local tab gets Stats, Settings and Account
  like Home
 
 With the Search tab on, the tabs have no bar across the top, so Home puts
@@ -66,7 +66,7 @@ index 7057102..dd43b8e 100644
 From 1445e31580e458755f53d1410c921e517538311c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
-Subject: [PATCH 02/80] Android Local tab: chips stay at the top, search and
+Subject: [PATCH 02/81] Android Local tab: chips stay at the top, search and
  layout move into the header
 
 With the Search tab on nothing else is across the top, so the chips (and
@@ -244,7 +244,7 @@ index dd43b8e..e782829 100644
 From 8bc5e3489c1eea7321d99f89325ee8835f326386 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
-Subject: [PATCH 03/80] Widget lyrics: redraw when the next word is due, not
+Subject: [PATCH 03/81] Widget lyrics: redraw when the next word is due, not
  once a second
 
 The widget was redrawn on a fixed second, so a word lit up to a second after
@@ -359,7 +359,7 @@ index 305c846..e555cbd 100644
 From dececfb353d3b70d287f8e042a525ac774297b15 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:26:33 +0800
-Subject: [PATCH 04/80] Home: Stats, Settings and Account sit on the Recent
+Subject: [PATCH 04/81] Home: Stats, Settings and Account sit on the Recent
  activity row
 
 With the Search tab on they were at the end of the chips row at the very
@@ -438,7 +438,7 @@ index 188dd20..2e7c44b 100644
 From fe1d90be991f7d1d35d33e5a30ae9ee3b92142a9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:27:39 +0800
-Subject: [PATCH 05/80] Home: icons move to the Recent activity row only when
+Subject: [PATCH 05/81] Home: icons move to the Recent activity row only when
  the chips are hidden
 
 With the chips shown, Stats / Settings / Account stay at the end of the
@@ -476,7 +476,7 @@ index 2e7c44b..97265f8 100644
 From 665e3407905b79e776f41e5a4868fdb06fefb0e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:31:07 +0800
-Subject: [PATCH 06/80] Streams: try every visionOS identity, so one being
+Subject: [PATCH 06/81] Streams: try every visionOS identity, so one being
  closed does not cost the client
 
 Only VISIONOS was in the playback chains; VISIONOS_0_1 existed but was used
@@ -587,7 +587,7 @@ index 9fa09c8..b7e6b9d 100644
 From 45288afae5eedc09d15dec8a24f219f13a9b07ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:59:41 +0800
-Subject: [PATCH 07/80] Local tab: count it as a top-level page, so it gets the
+Subject: [PATCH 07/81] Local tab: count it as a top-level page, so it gets the
  top bar or loses its height
 
 The top bar (search, Stats, Settings, Account) and its reserved height were
@@ -694,7 +694,7 @@ index e7b8f84..1a0f38e 100644
 From 18ed6c865483771adbff0cdd8b3d36d5f696ca25 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 18 Nov 2026 21:28:57 +0800
-Subject: [PATCH 08/80] Desktop mini player lyrics follow the Fade / Sweep
+Subject: [PATCH 08/81] Desktop mini player lyrics follow the Fade / Sweep
  setting
 
 The line being sung in the mini player always lit its words with the
@@ -861,7 +861,7 @@ index 6f8516a..7c40263 100644
 From 3129581ba5730a051407789656cc3152523538dd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:24:59 +0800
-Subject: [PATCH 09/80] Widget lyrics: highlight style and smooth-word
+Subject: [PATCH 09/81] Widget lyrics: highlight style and smooth-word
  settings, lit by stage within a word
 
 The widget lit a whole word at once. Words now carry their end times, and
@@ -1251,7 +1251,7 @@ index 4a08bf5..7b86071 100644
 From 2446dd8084d2c684b52868fa509ad1f991807523 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:30:04 +0800
-Subject: [PATCH 10/80] Add Simple reactive player background (ported from
+Subject: [PATCH 10/81] Add Simple reactive player background (ported from
  InterTune's Living blur)
 
 Cover reduced to soft colour patches that move with the music, driven by an
@@ -4085,7 +4085,7 @@ index 1bd80ea..b2ab9d7 100644
 From 6efc00004937c393e91dafd102c663636991694f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:41 +0800
-Subject: [PATCH 11/80] Port InterTune radio fixes: dotted song lengths and
+Subject: [PATCH 11/81] Port InterTune radio fixes: dotted song lengths and
  signed-out account id
 
 parseTime reads 3.34 as well as 3:34 (Indonesian, Finnish, Danish), so radios and
@@ -4318,7 +4318,7 @@ index 8b44a6e..55fc6f9 100644
 From 722dbcaa4932a81a7a92b879717db447649846b8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:54 +0800
-Subject: [PATCH 12/80] Radio pages add only songs the queue has not already
+Subject: [PATCH 12/81] Radio pages add only songs the queue has not already
  had
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -4399,7 +4399,7 @@ index 3e0ddcd..cbd6e59 100644
 From 0eeff7214979b8dc9a67b766fac27af17e743f81 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:35:31 +0800
-Subject: [PATCH 13/80] Widget lyrics: a new line slides up into place in
+Subject: [PATCH 13/81] Widget lyrics: a new line slides up into place in
  stages instead of jumping
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -4521,7 +4521,7 @@ index cd8c958..4064b7d 100644
 From 74e445a8e832b1ccfe0072c35b60a2445dedd921 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:01 +0800
-Subject: [PATCH 14/80] Discord presence: clear before closing and start each
+Subject: [PATCH 14/81] Discord presence: clear before closing and start each
  session from an empty card (from Metrolist)
 
 Closing the app or rebuilding the connection now clears the activity first, bounded to
@@ -4788,7 +4788,7 @@ index 995871d..1776e46 100644
 From 26123a4eb463919897d6e6e56a95e62c9171b8e1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:30 +0800
-Subject: [PATCH 15/80] AutoEQ: match one headphone to another (EQ Studio and
+Subject: [PATCH 15/81] AutoEQ: match one headphone to another (EQ Studio and
  Settings > Equaliser)
 
 Pick the headphones in use and the pair to imitate; the difference of their AutoEQ
@@ -5108,7 +5108,7 @@ index b2ab9d7..bbba72a 100644
 From 9dfc2bfdbf1e29313f9ea536f06794d1b51cb9e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 17:12:59 +0800
-Subject: [PATCH 16/80] Fix the Simple reactive colours string: escape the
+Subject: [PATCH 16/81] Fix the Simple reactive colours string: escape the
  apostrophe (aapt refused the resource)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5137,7 +5137,7 @@ index bbba72a..920c0f2 100644
 From 3fd6086a13929d77938168d97cc6bc1f4c8c97f6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 18:50:10 +0800
-Subject: [PATCH 17/80] Widget lyrics style preference: EnumListPreference
+Subject: [PATCH 17/81] Widget lyrics style preference: EnumListPreference
  needs its icon argument
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5165,7 +5165,7 @@ index bbfe850..58883cf 100644
 From 1228f794fb13cd5b836e88a7522cdd03a3eab860 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 19:39:16 +0800
-Subject: [PATCH 18/80] Default music player: MainActivity answers
+Subject: [PATCH 18/81] Default music player: MainActivity answers
  MAIN/MUSIC_PLAYER/APP_MUSIC and audio VIEW; scan folders compared as folders,
  not as text
 
@@ -5304,7 +5304,7 @@ index 57b2cdf..99da1fb 100644
 From d724de8ed967cfdf9e495e84c0a7086ce41328ea Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 19/80] Links: a link that starts the app is followed, and
+Subject: [PATCH 19/81] Links: a link that starts the app is followed, and
  YouTube Music album/artist and shorts links open
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5408,7 +5408,7 @@ index 604815d..709d82e 100644
 From ced9b87f3edadf7716cb04509e985c145b81866e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 20/80] Widget: cached cover and seek bar, eased line slide,
+Subject: [PATCH 20/81] Widget: cached cover and seek bar, eased line slide,
  and spare height on tall widgets goes to the lyrics
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5588,7 +5588,7 @@ index 0000000..0e7ab96
 From cd8a5cfaa72b761724db87156637d5283b5117e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 21/80] AutoEQ matching reuses the AutoEQ search dialog instead
+Subject: [PATCH 21/81] AutoEQ matching reuses the AutoEQ search dialog instead
  of a second copy
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -5967,7 +5967,7 @@ index 920c0f2..ecb8dfb 100644
 From 536864aff7e04d97ae13e39260b49dd1ce6a31e4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:58:51 +0800
-Subject: [PATCH 22/80] AutoEQ: search the full database by source, add
+Subject: [PATCH 22/81] AutoEQ: search the full database by source, add
  Databases dialog; add open-links settings entry
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -6537,7 +6537,7 @@ index ecb8dfb..37e6249 100644
 From fb9e099ea590c38ba344dd324f4ca96ec8227fe8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 21:36:03 +0800
-Subject: [PATCH 23/80] Fix crash opening AutoEQ Databases: bound the list
+Subject: [PATCH 23/81] Fix crash opening AutoEQ Databases: bound the list
  height
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -6566,7 +6566,7 @@ index a2a12ce..a107833 100644
 From 48813c093df86596d6083dc1b965e385e1e78356 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:47:45 +0800
-Subject: [PATCH 24/80] BetterLyrics: fall back to the older host when the new
+Subject: [PATCH 24/81] BetterLyrics: fall back to the older host when the new
  one has nothing
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -6661,7 +6661,7 @@ index 803d169..6f0392c 100644
 From 63b032bc02e4c44a72dc73fbb7d0b7cf7bbeb368 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:55:06 +0800
-Subject: [PATCH 25/80] BetterLyrics: log which host answered each lookup
+Subject: [PATCH 25/81] BetterLyrics: log which host answered each lookup
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -6721,7 +6721,7 @@ index 6f0392c..888576c 100644
 From cc4df1cc9b2463c3d72240ed0a84ec50a8795312 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:12:00 +0800
-Subject: [PATCH 26/80] Tickable, reorderable icons beside and in the search
+Subject: [PATCH 26/81] Tickable, reorderable icons beside and in the search
  field; replace the identify button placement
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -7192,7 +7192,7 @@ index 37e6249..728db04 100644
 From ffa9d4f35559ab03ae2dbe31b7b9e2218d71fca0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:17:40 +0800
-Subject: [PATCH 27/80] Liquid glass: joined mini player and tabs panel, top
+Subject: [PATCH 27/81] Liquid glass: joined mini player and tabs panel, top
  bar pill, Appearance settings
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -7856,7 +7856,7 @@ index d3954fa..b65c0b4 100644
 From 14cb6b7820bddfc9d0a8f183b16880d4e63dfc7a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:20:52 +0800
-Subject: [PATCH 28/80] Liquid glass for floating buttons through a glass host,
+Subject: [PATCH 28/81] Liquid glass for floating buttons through a glass host,
  with its own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -8259,7 +8259,7 @@ index b380a56..2332d60 100644
 From 29d9a70019b04af3efa690974d6db14777ef4774 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:13:40 +0800
-Subject: [PATCH 29/80] Fix compile errors in liquid glass dialog and icon
+Subject: [PATCH 29/81] Fix compile errors in liquid glass dialog and icon
  lists
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -8323,7 +8323,7 @@ index 8a4baa9..5769e86 100644
 From 2bed81fc87cc6aec7ff6fde8d9d0687352fa347c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:15:05 +0800
-Subject: [PATCH 30/80] Liquid glass back buttons with their own toggle
+Subject: [PATCH 30/81] Liquid glass back buttons with their own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9400,7 +9400,7 @@ index 2332d60..7796d6c 100644
 From b7f85254e7dc63e58e4b41cb1e6b011fe23f9ec4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:11:43 +0800
-Subject: [PATCH 31/80] Liquid glass: remaining back buttons, queue bar pane
+Subject: [PATCH 31/81] Liquid glass: remaining back buttons, queue bar pane
  over the list, queue toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -9882,7 +9882,7 @@ index 7796d6c..12aa376 100644
 From fd9788e0e05c5c5f43f941c48fa3273c96a4b772 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:29:23 +0800
-Subject: [PATCH 32/80] Fix missing imports in BottomSheet and Queue
+Subject: [PATCH 32/81] Fix missing imports in BottomSheet and Queue
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9923,7 +9923,7 @@ index 07895f0..91af733 100644
 From 77c69cd1b30740dc90c1110624222fc638bd7480 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:08:42 +0800
-Subject: [PATCH 33/80] Liquid glass: queue pane above system buttons, hosted
+Subject: [PATCH 33/81] Liquid glass: queue pane above system buttons, hosted
  controls clip and fade with their screen, glass like/share, settings as a
  screen
 
@@ -10440,7 +10440,7 @@ index 12aa376..e450437 100644
 From af858be045c5b3aa51321e61c052edef565ed4d8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:09:35 +0800
-Subject: [PATCH 34/80] Add LyricsPlus (YouLy+) as a lyrics provider
+Subject: [PATCH 34/81] Add LyricsPlus (YouLy+) as a lyrics provider
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -10693,7 +10693,7 @@ index 0000000..339ff43
 From 416154c4103fbd8ed69cb5097feb37f84e5d2f9e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:10:20 +0800
-Subject: [PATCH 35/80] Lyrics: search with InterTune's cleaned title, album
+Subject: [PATCH 35/81] Lyrics: search with InterTune's cleaned title, album
  and first artist; ask boidu host first
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -10884,7 +10884,7 @@ index 888576c..aa36196 100644
 From b078b11df5066c9b6304cd50a57526c984554066 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:13:03 +0800
-Subject: [PATCH 36/80] LRCLIB: read the new word-synced lyricsfile
+Subject: [PATCH 36/81] LRCLIB: read the new word-synced lyricsfile
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11099,7 +11099,7 @@ index 35e4ca2..2ab36fe 100644
 From ce77d2040daef1c7d9f896e55d369fca586548da Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:21:01 +0800
-Subject: [PATCH 37/80] LRCLIB word-synced lyrics as their own provider
+Subject: [PATCH 37/81] LRCLIB word-synced lyrics as their own provider
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11252,7 +11252,7 @@ index 5ed5d86..aff13a2 100644
 From 3e6101c778bfd2f2658efe593e35cdd1433c9bb5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:05 +0800
-Subject: [PATCH 38/80] Liquid glass for the equalizer cards (with a settings
+Subject: [PATCH 38/81] Liquid glass for the equalizer cards (with a settings
  toggle); denser glass back buttons with theme-coloured icons
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -11520,7 +11520,7 @@ index e450437..221240c 100644
 From 00b554477307fb3f06812701e0cea84906b6e623 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:13 +0800
-Subject: [PATCH 39/80] BackButton: dp import
+Subject: [PATCH 39/81] BackButton: dp import
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11547,7 +11547,7 @@ index 1d6b719..947919f 100644
 From bd14a6da2ce7fd174cd544743a946050ce564957 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:05:24 +0800
-Subject: [PATCH 40/80] Precache the next N songs (slider, default 2) and
+Subject: [PATCH 40/81] Precache the next N songs (slider, default 2) and
  smooth notification ducking
 
 Both under Settings > Experimental.
@@ -11913,7 +11913,7 @@ index a753533..724b8f5 100644
 From 1db9f4a71152dd083f3ae6f83481091950d0c106 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:07:19 +0800
-Subject: [PATCH 41/80] Retry unavailable tracks under the ID YouTube Music now
+Subject: [PATCH 41/81] Retry unavailable tracks under the ID YouTube Music now
  serves (resolve_url, from innertubex 0.11.9)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12035,7 +12035,7 @@ index 0000000..fd28551
 From 6da132ac1d6253b2f74d5c02b9629bef070f8ab7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:18:03 +0800
-Subject: [PATCH 42/80] Hold the next button to preview the next song (with
+Subject: [PATCH 42/81] Hold the next button to preview the next song (with
  optional label)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12319,7 +12319,7 @@ index 626cc45..9e4f62f 100644
 From ccb9a10362943d182a05ec6b8ca8802c4a60713d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:26:38 +0800
-Subject: [PATCH 43/80] Fix combine() arity: fold duck and preview factors into
+Subject: [PATCH 43/81] Fix combine() arity: fold duck and preview factors into
  one flow
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12354,7 +12354,7 @@ index 169a2d8..3c42823 100644
 From 9761e33a3b322a1c81f97ce32db58aa2e5c99a19 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 10:44:29 +0800
-Subject: [PATCH 44/80] Preview label: a small translucent Previewing pill,
+Subject: [PATCH 44/81] Preview label: a small translucent Previewing pill,
  like the lyrics-type tag
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12438,7 +12438,7 @@ index d365d6f..b1d4303 100644
 From b82921fd516f5d2681def9ab731a8798644bc20c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 11:09:46 +0800
-Subject: [PATCH 45/80] Liquid glass for the settings search field
+Subject: [PATCH 45/81] Liquid glass for the settings search field
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12505,7 +12505,7 @@ index 8ad67eb..3b606e7 100644
 From ea78f14b7c71abfe166d516c7c923d4281786111 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 11:35:45 +0800
-Subject: [PATCH 46/80] Equaliser: a draggable scrollbar over the curve for the
+Subject: [PATCH 46/81] Equaliser: a draggable scrollbar over the curve for the
  band strip
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12669,7 +12669,7 @@ index 1485d1a..9cd2a6d 100644
 From 29bbd2fb73f5433befe2d70ef4e18539d8a5e426 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:18:35 +0800
-Subject: [PATCH 47/80] Equaliser scrollbar: a visible track behind the thumb
+Subject: [PATCH 47/81] Equaliser scrollbar: a visible track behind the thumb
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12706,7 +12706,7 @@ index 9cd2a6d..f686388 100644
 From ae6465ae7eb4e13571a213cd193a66d6dbaf872b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:48:15 +0800
-Subject: [PATCH 48/80] Equaliser scrollbar: sit between the curve's dotted
+Subject: [PATCH 48/81] Equaliser scrollbar: sit between the curve's dotted
  lines
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -12781,7 +12781,7 @@ index f686388..9ca8a21 100644
 From c0d7b11fb00c3e3d7241203d5ef76da4d585bde5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 17:21:28 +0800
-Subject: [PATCH 49/80] Android: ducking and precache on by default, ordered
+Subject: [PATCH 49/81] Android: ducking and precache on by default, ordered
  with the slider under precache, better icons; balance works with the
  equaliser off
 
@@ -12937,7 +12937,7 @@ index 9e4f62f..0363e15 100644
 From 29cd2ce527c60dd9caa8cb8607f53968b2907788 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:15:25 +0800
-Subject: [PATCH 50/80] Android: Settings can't vanish from both icon lists,
+Subject: [PATCH 50/81] Android: Settings can't vanish from both icon lists,
  Like in player menu, update notification that opens the updater and downloads
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13292,7 +13292,7 @@ index 221240c..c3e0dfb 100644
 From 1b96708c00d6a0862f76610cb97aaf5b86395299 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:21:01 +0800
-Subject: [PATCH 51/80] Android: player menu skips buttons already on the row;
+Subject: [PATCH 51/81] Android: player menu skips buttons already on the row;
  prompt when Settings icon is locked
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13473,7 +13473,7 @@ index c3e0dfb..7a63e4a 100644
 From 28afe12a7ae3a0119885dc62316ae9c3b44f499e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:25:56 +0800
-Subject: [PATCH 52/80] Android: update notification frequency slider
+Subject: [PATCH 52/81] Android: update notification frequency slider
  (always/30m/1h/2h/4h/never), background worker
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13730,7 +13730,7 @@ index b6bb84b..ba5b165 100644
 From 7835b5fc15fb9c5c0e6d878fd1d7982af6616886 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 10:11:34 +0800
-Subject: [PATCH 53/80] Queue: last song clears the glass controls bar (measure
+Subject: [PATCH 53/81] Queue: last song clears the glass controls bar (measure
  its full footprint)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13772,7 +13772,7 @@ index 28acf08..632fff9 100644
 From de2fb368983f8c09f90ca8606f2940da9a380225 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 12:08:21 +0800
-Subject: [PATCH 54/80] Fix unescaped apostrophe in settings_icon_cannot_hide
+Subject: [PATCH 54/81] Fix unescaped apostrophe in settings_icon_cannot_hide
  string
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13801,7 +13801,7 @@ index 7a63e4a..0d04fd7 100644
 From d04ffb2937a10c6de757b48938c079222c6c99e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:16:27 +0800
-Subject: [PATCH 55/80] Audio: limiter after the pitch shifter, so pitched-up
+Subject: [PATCH 55/81] Audio: limiter after the pitch shifter, so pitched-up
  loud tracks do not clip
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13986,7 +13986,7 @@ index 7d9c542..c92b8f5 100644
 From 03bf00cef0aa2ae734076e7622fa7595d8eab688 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:19:44 +0800
-Subject: [PATCH 56/80] Playlist import: CSV and text, next to M3U, with
+Subject: [PATCH 56/81] Playlist import: CSV and text, next to M3U, with
  matching shared
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14418,7 +14418,7 @@ index 0d04fd7..3b96125 100644
 From 02b887e11b396a06e7d216c9b78287f6134c529f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:31:02 +0800
-Subject: [PATCH 57/80] Equaliser: curve in a rounded container, full-height
+Subject: [PATCH 57/81] Equaliser: curve in a rounded container, full-height
  scroll thumb inside it; Studio shares the panel's strip and container
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14644,7 +14644,7 @@ index 38b8ec9..13da3d5 100644
 From 4239b5dac9d752013af0be054c506b65019507e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 18:26:08 +0800
-Subject: [PATCH 58/80] Fix build: media3 1.8 chain interface, SongEntity
+Subject: [PATCH 58/81] Fix build: media3 1.8 chain interface, SongEntity
  localPath
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14718,7 +14718,7 @@ index ef4e19f..136acd3 100644
 From 1f38e31c97e1c390350c26d42e835abfdbee6f22 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 22:14:56 +0800
-Subject: [PATCH 59/80] Fix build: media3 1.8 chain takes the input Format
+Subject: [PATCH 59/81] Fix build: media3 1.8 chain takes the input Format
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14768,7 +14768,7 @@ index 9c6eed4..793903b 100644
 From 6cc1d0afd55b096a391c857db909f515df16faec Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 10:51:37 +0800
-Subject: [PATCH 60/80] Glass: search results bar and settings search follow
+Subject: [PATCH 60/81] Glass: search results bar and settings search follow
  the Search and top bar toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14847,7 +14847,7 @@ index 3b606e7..9fee308 100644
 From a6ac70fba6a71fab31fe8aba46b22ee0206d763e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:08:49 +0800
-Subject: [PATCH 61/80] Fix SearchBar import line
+Subject: [PATCH 61/81] Fix SearchBar import line
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14875,7 +14875,7 @@ index a325c2a..1d1871d 100644
 From 3cfdd6a769e01e883d73aa10c98c9cb323edcdc2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:23:20 +0800
-Subject: [PATCH 62/80] Glass: search bar outside the nav host uses the app
+Subject: [PATCH 62/81] Glass: search bar outside the nav host uses the app
  backdrop; host also on for top-bar glass
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14943,7 +14943,7 @@ index 1d1871d..1396afb 100644
 From 8650027aec51cef386e450defbcbd01a284142f5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 14:58:22 +0800
-Subject: [PATCH 63/80] Android EQ band editor: Q slider colour by value, green
+Subject: [PATCH 63/81] Android EQ band editor: Q slider colour by value, green
  at 1.0 (log scale)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -14984,7 +14984,7 @@ index 050415a..d7158af 100644
 From 48f4cb57046b824324e06463008375655546a06f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 18:10:59 +0800
-Subject: [PATCH 64/80] Sound curve migration: second pick limited to the
+Subject: [PATCH 64/81] Sound curve migration: second pick limited to the
  first's source and rig
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -15058,7 +15058,7 @@ index 3b96125..79a0df4 100644
 From 524f9ba25d7a46e4bb43086da4fc0224d741e389 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 22:52:00 +0800
-Subject: [PATCH 65/80] Equalizer: liquid glass rounded container for the
+Subject: [PATCH 65/81] Equalizer: liquid glass rounded container for the
  playback controls, with its own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -15229,7 +15229,7 @@ index 79a0df4..d271976 100644
 From 8d2562b34e9109ad634a4696fbe38e59c7326670 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:05:58 +0800
-Subject: [PATCH 66/80] Lyrics: lrc.red, BiniLyrics and Unison providers;
+Subject: [PATCH 66/81] Lyrics: lrc.red, BiniLyrics and Unison providers;
  translation and romanisation under each line
 
 Translation is skipped when it only repeats the line (all-English lines), so
@@ -15889,7 +15889,7 @@ index 0000000..08702f5
 From d6fde336745bcd7047bb3aa07468bfd42880f63d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:14:10 +0800
-Subject: [PATCH 67/80] Settings search: scroll to the tapped setting and pulse
+Subject: [PATCH 67/81] Settings search: scroll to the tapped setting and pulse
  it
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16070,7 +16070,7 @@ index 0000000..f284ec9
 From 93e687fa6c86d751e52af1ddbe048eef575e8c40 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:01:19 +0800
-Subject: [PATCH 68/80] LyricsTranslator: import Semaphore from
+Subject: [PATCH 68/81] LyricsTranslator: import Semaphore from
  kotlinx.coroutines.sync
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16099,7 +16099,7 @@ index 0a4dcc3..8dbe4f5 100644
 From 252a18e86389582ea5ed01da706d5fb7223f7360 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:24:36 +0800
-Subject: [PATCH 69/80] Lyrics translation: honour provider translations, fix
+Subject: [PATCH 69/81] Lyrics translation: honour provider translations, fix
  duet lines blocking it; settings highlight: one pulse, scroll to top under
  the header
 
@@ -16274,7 +16274,7 @@ index fcf2694..ce512e9 100644
 From 4286cd4f9f31bcfa0f10815cc0a0093c374f5400 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:55:55 +0800
-Subject: [PATCH 70/80] Lyrics: keep the word sweep on the right line when
+Subject: [PATCH 70/81] Lyrics: keep the word sweep on the right line when
  translated lines are inserted
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16345,7 +16345,7 @@ index 21f189c..62a6bfe 100644
 From c709ae9d7beaf710cf6129bb7d0f98100312c6da Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:18:20 +0800
-Subject: [PATCH 71/80] Lyrics: declare the list-change effect after
+Subject: [PATCH 71/81] Lyrics: declare the list-change effect after
  currentLineIndex
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16398,7 +16398,7 @@ index 62a6bfe..98823dc 100644
 From 9a31fd6ec6c77313ebce5a85bad11869be5541dd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:43:52 +0800
-Subject: [PATCH 72/80] LyricsTranslator: retry non-Latin lines the batch left
+Subject: [PATCH 72/81] LyricsTranslator: retry non-Latin lines the batch left
  unchanged; do not cache passes with failed requests
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16526,7 +16526,7 @@ index a12572c..9c964a2 100644
 From b4d626a8abb55415d2b8c15701edbf38103a585b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:46:02 +0800
-Subject: [PATCH 73/80] LyricsTranslator: throttle requests, longer backoff on
+Subject: [PATCH 73/81] LyricsTranslator: throttle requests, longer backoff on
  429, show translation before romanisation arrives
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16642,7 +16642,7 @@ index 98823dc..63a670b 100644
 From 5e757b36920084c4740d5c2653b44c18376a18b7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 17:26:54 +0800
-Subject: [PATCH 74/80] Local tab: pull down to rescan the scan folders without
+Subject: [PATCH 74/81] Local tab: pull down to rescan the scan folders without
  stopping playback
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -16825,7 +16825,7 @@ index e782829..67eb185 100644
 From a2cc08403edc77df9a00ac7cbafef9761eaa8ddb Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 22:30:53 +0800
-Subject: [PATCH 75/80] Discord: OuterTune icon and Deezer cover lookup for
+Subject: [PATCH 75/81] Discord: OuterTune icon and Deezer cover lookup for
  local songs; Stats: merge songs whose artists cover another version's
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -17074,7 +17074,7 @@ index e6e08ed..84c9f9c 100644
 From 4c49951a0a20f5148d0cec1d4568dd9198fabce4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 22:41:00 +0800
-Subject: [PATCH 76/80] Discord: use the OuterTune application ID; no large
+Subject: [PATCH 76/81] Discord: use the OuterTune application ID; no large
  image falls back to its own icon
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -17142,7 +17142,7 @@ index ac9e68e..03d8ab9 100644
 From f24a37899f97662ae4ae5662b4b32672b322eac6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 09:34:46 +0800
-Subject: [PATCH 77/80] Soulseek on Android: search source, downloads into the
+Subject: [PATCH 77/81] Soulseek on Android: search source, downloads into the
  Local library, sharing, settings
 
 Vendors dev.sonora.protocol (devansharora18/sonora, AGPL-3.0, modified; same patched copy as the
@@ -22643,7 +22643,7 @@ index 013593d..f218876 100644
 From b828f1401492ab36207ce8a603daad509165e356 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 09:39:39 +0800
-Subject: [PATCH 78/80] Soulseek results: sort menu (best match, quality,
+Subject: [PATCH 78/81] Soulseek results: sort menu (best match, quality,
  speed, size, queue, name)
 
 A chip above the results opens a dropdown. Picking a sort shows it best first (smallest first for
@@ -22841,7 +22841,7 @@ index b7d893e..c472bae 100644
 From 2ff97bb8b632fb00231f262da87cc01931d1f270 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 12:00:00 +0800
-Subject: [PATCH 79/80] Soulseek: stop the start-up hook from being able to
+Subject: [PATCH 79/81] Soulseek: stop the start-up hook from being able to
  crash the app
 
 SoulseekManager.autoStart runs on every launch. It does nothing until a
@@ -23020,7 +23020,7 @@ index b6e46a9..4325bcd 100644
 From 2548f646b9e317d77c53afe631d59dd882f84ae4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 18:33:31 +0800
-Subject: [PATCH 80/80] Soulseek: tab, per-screen default source, sort pill,
+Subject: [PATCH 80/81] Soulseek: tab, per-screen default source, sort pill,
  speeds, auto-clear
 
 - Soulseek can be a main tab (arrangement in Settings > Interface). Arriving opens the search bar on
@@ -23639,6 +23639,702 @@ index f218876..1316017 100644
  
  <!-- General -->
      <string name="android_auto">Android Auto</string>
+-- 
+2.43.0
+
+
+From 76252c5b501e0b523dfd7b714bd753629270dfc7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 10:54:13 +0800
+Subject: [PATCH 81/81] Soulseek: UPnP port mapping, saved download queue,
+ resumable downloads
+
+- UpnpPortMapper (pure JVM IGD client) opens the listening port on the router while signed in (Wi-Fi only), renews it, re-asks on network change and removes it on disconnect. Setting 'Open my port on the router (UPnP)' with a status line.
+- SoulseekSession.download(resume = true) continues from the partial file; boundPort exposed.
+- Unfinished downloads are saved to soulseek-queue.json in app storage and restored on launch (signing in for them); partial files live in filesDir/soulseek-partial, are kept on failure/cancel and dropped on remove or after two weeks.
+
+Not compiled or run on a device.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../outertune/constants/PreferenceKeys.kt     |   2 +
+ .../ui/screens/settings/SoulseekSettings.kt   |  16 ++
+ .../utils/soulseek/SoulseekManager.kt         | 160 ++++++++++-
+ .../java/dev/outertune/upnp/UpnpPortMapper.kt | 255 ++++++++++++++++++
+ .../dev/sonora/protocol/SoulseekSession.kt    |  24 +-
+ 5 files changed, 447 insertions(+), 10 deletions(-)
+ create mode 100644 app/src/main/java/dev/outertune/upnp/UpnpPortMapper.kt
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+index 66adee4..4b20dca 100644
+--- a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
++++ b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+@@ -459,6 +459,8 @@ val SoulseekShareDirsKey = stringPreferencesKey("soulseekShareDirs")
+ val SoulseekShareMobileKey = booleanPreferencesKey("soulseekShareMobile")
+ /** Take finished downloads off the Downloads tab by themselves (the files stay in the library). */
+ val SoulseekAutoClearKey = booleanPreferencesKey("soulseekAutoClear")
++/** Ask the router (UPnP) to open our Soulseek port so other users can reach us. On unless switched off. */
++val SoulseekUpnpKey = booleanPreferencesKey("soulseekUpnp")
+ 
+ /**
+  * Experimental settings
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
+index 485c3cf..d4c5576 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
+@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.ContentCopy
+ import androidx.compose.material.icons.rounded.Folder
+ import androidx.compose.material.icons.rounded.Logout
+ import androidx.compose.material.icons.rounded.NetworkCheck
++import androidx.compose.material.icons.rounded.Router
+ import androidx.compose.material.icons.rounded.Share
+ import androidx.compose.material.icons.rounded.SignalCellularAlt
+ import androidx.compose.material3.AlertDialog
+@@ -68,6 +69,7 @@ import com.dd3boh.outertune.constants.SoulseekPasswordKey
+ import com.dd3boh.outertune.constants.SoulseekShareDirsKey
+ import com.dd3boh.outertune.constants.SoulseekShareEnabledKey
+ import com.dd3boh.outertune.constants.SoulseekShareMobileKey
++import com.dd3boh.outertune.constants.SoulseekUpnpKey
+ import com.dd3boh.outertune.constants.SoulseekUserKey
+ import com.dd3boh.outertune.constants.TopBarInsets
+ import com.dd3boh.outertune.ui.component.BackButton
+@@ -112,6 +114,8 @@ fun SoulseekSettings(
+     val (shareEnabled, onShareEnabledChange) = rememberPreference(SoulseekShareEnabledKey, defaultValue = false)
+     val (shareDirs, onShareDirsChange) = rememberPreference(SoulseekShareDirsKey, defaultValue = "")
+     val (shareMobile, onShareMobileChange) = rememberPreference(SoulseekShareMobileKey, defaultValue = false)
++    val (upnp, onUpnpChange) = rememberPreference(SoulseekUpnpKey, defaultValue = true)
++    val reachability by SoulseekManager.reachability.collectAsState()
+ 
+     val state by SoulseekManager.state.collectAsState()
+     val shares by SoulseekManager.shares.collectAsState()
+@@ -295,6 +299,18 @@ fun SoulseekSettings(
+                     SoulseekManager.refreshShares()
+                 },
+             )
++            SwitchPreference(
++                title = { Text("Open my port on the router (UPnP)") },
++                description = reachability.ifBlank {
++                    "Asks your router to let other users connect to you. Without it, you cannot download from or share with people who are also behind a router. Needs UPnP switched on in the router."
++                },
++                icon = { Icon(Icons.Rounded.Router, null) },
++                checked = upnp,
++                onCheckedChange = {
++                    onUpnpChange(it)
++                    SoulseekManager.startUpnp(it)
++                },
++            )
+             val folders = uriListFromString(shareDirs)
+             folders.forEach { uri ->
+                 PreferenceEntry(
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index 258dfd1..507055b 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -13,6 +13,7 @@ import android.content.Context
+ import android.net.ConnectivityManager
+ import android.net.Network
+ import android.util.Log
++import dev.outertune.upnp.UpnpPortMapper
+ import dev.sonora.protocol.DownloadHandle
+ import dev.sonora.protocol.DownloadListener
+ import dev.sonora.protocol.DownloadOutcome
+@@ -31,6 +32,7 @@ import com.dd3boh.outertune.constants.SoulseekPasswordKey
+ import com.dd3boh.outertune.constants.SoulseekShareDirsKey
+ import com.dd3boh.outertune.constants.SoulseekShareEnabledKey
+ import com.dd3boh.outertune.constants.SoulseekShareMobileKey
++import com.dd3boh.outertune.constants.SoulseekUpnpKey
+ import com.dd3boh.outertune.constants.SoulseekUserKey
+ import com.dd3boh.outertune.db.MusicDatabase
+ import com.dd3boh.outertune.resyncLocalMedia
+@@ -164,6 +166,9 @@ object SoulseekManager {
+         if (!::app.isInitialized) {
+             app = context.applicationContext
+             watchNetwork()
++            restoreQueue()
++            scope.launch { _transfers.collect { persistIfChanged(it) } }
++            scope.launch { sweepPartials() }
+         }
+         if (db != null) database = db
+     }
+@@ -216,7 +221,9 @@ object SoulseekManager {
+         scope.launch {
+             if (user().isBlank() || password().isBlank()) return@launch
+             refreshShares()
+-            if (app.dataStore.get(SoulseekAutoConnectKey, false) || shareEnabled()) connect()
++            // Downloads left over from last time need the network, so they count as a reason to sign in.
++            val pending = _transfers.value.any { it.phase == SlskPhase.WAITING }
++            if (app.dataStore.get(SoulseekAutoConnectKey, false) || shareEnabled() || pending) connect()
+         }
+     }
+ 
+@@ -228,7 +235,11 @@ object SoulseekManager {
+         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+         runCatching {
+             cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+-                override fun onAvailable(network: Network) = onNetworkChanged()
++                override fun onAvailable(network: Network) {
++                    onNetworkChanged()
++                    // A different network is a different router (or none): ask again.
++                    if (session != null) startUpnp()
++                }
+                 override fun onLost(network: Network) = onNetworkChanged()
+                 override fun onCapabilitiesChanged(network: Network, caps: android.net.NetworkCapabilities) =
+                     onNetworkChanged()
+@@ -386,6 +397,7 @@ object SoulseekManager {
+             is LoginResponse.Success -> {
+                 session = next
+                 log("logged in: ${response.greeting}")
++                startUpnp()
+                 SlskState.Connected(user)
+             }
+             is LoginResponse.Rejected -> {
+@@ -419,6 +431,7 @@ object SoulseekManager {
+                 log("server connection lost")
+                 runCatching { session?.close() }
+                 session = null
++                stopUpnp()
+                 _state.value = SlskState.Failed("Lost the connection to Soulseek. Connect again to continue.")
+             }
+         },
+@@ -436,6 +449,57 @@ object SoulseekManager {
+         },
+     )
+ 
++    // ---- Port forwarding (UPnP) --------------------------------------------------------------
++
++    private val _reachability = MutableStateFlow("")
++
++    /** Whether other users can reach this phone: what the router said about opening our port. */
++    val reachability: StateFlow<String> = _reachability.asStateFlow()
++
++    private val upnp = UpnpPortMapper { log(it) }
++    private var upnpJob: Job? = null
++
++    private fun upnpEnabled(): Boolean = app.dataStore.get(SoulseekUpnpKey, true)
++
++    /** Opens the listening port on the router, and keeps the lease alive while signed in. Call again after the setting or the network changes. */
++    fun startUpnp(enabled: Boolean = upnpEnabled()) {
++        upnpJob?.cancel()
++        val active = session ?: return
++        if (!enabled) {
++            scope.launch { upnp.unmap() }
++            _reachability.value = "Port forwarding (UPnP) is off."
++            return
++        }
++        val port = active.boundPort
++        if (port == 0) return
++        upnpJob = scope.launch {
++            while (isActive) {
++                // Mobile data has no router of ours to ask; only Wi-Fi (or other unmetered) networks do.
++                val metered = runCatching {
++                    (app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).isActiveNetworkMetered
++                }.getOrDefault(false)
++                if (metered) {
++                    _reachability.value = "On mobile data or a metered network: no router to open a port on."
++                    delay(60_000)
++                    continue
++                }
++                _reachability.value = "Asking the router to open port $port…"
++                val result = upnp.map(port)
++                log("upnp: ${result.message}")
++                _reachability.value = result.message
++                // A failure is worth retrying later (UPnP may get switched on); success only needs renewing.
++                delay(if (result.ok) UpnpPortMapper.RENEW_MILLIS else 10 * 60 * 1000L)
++            }
++        }
++    }
++
++    private fun stopUpnp() {
++        upnpJob?.cancel()
++        upnpJob = null
++        scope.launch { upnp.unmap() }
++        _reachability.value = ""
++    }
++
+     private fun publishUploads() {
+         _uploads.value = SlskUploads(uploadsActive.get(), uploadsDone.get())
+     }
+@@ -448,6 +512,7 @@ object SoulseekManager {
+         jobs.values.forEach { it.handle.cancel() }
+         runCatching { session?.close() }
+         session = null
++        stopUpnp()
+         _state.value = SlskState.Disconnected
+     }
+ 
+@@ -560,9 +625,10 @@ object SoulseekManager {
+             // Speed is read off the progress ticks: bytes since the last one over the time since,
+             // smoothed so the number does not jump around.
+             var lastAt = System.currentTimeMillis()
+-            var lastBytes = 0L
++            // -1 until the first tick: a resumed download starts part-way, which is not speed.
++            var lastBytes = -1L
+             var speed = 0.0
+-            val temp = File(app.cacheDir, "soulseek/${item.id}.part")
++            val temp = partialFile(item.result)
+             val outcome = try {
+                 temp.parentFile?.mkdirs()
+                 active.download(
+@@ -575,7 +641,7 @@ object SoulseekManager {
+                         override fun onProgress(doneBytes: Long, totalBytes: Long) {
+                             val now = System.currentTimeMillis()
+                             val seconds = (now - lastAt) / 1000.0
+-                            if (seconds > 0.0 && doneBytes >= lastBytes) {
++                            if (lastBytes >= 0 && seconds > 0.0 && doneBytes >= lastBytes) {
+                                 val sample = (doneBytes - lastBytes) / seconds
+                                 speed = if (speed == 0.0) sample else speed * 0.7 + sample * 0.3
+                             }
+@@ -588,6 +654,7 @@ object SoulseekManager {
+                         }
+                     },
+                     handle,
++                    resume = true,
+                 )
+             } catch (e: Exception) {
+                 DownloadOutcome.Failed(e.message ?: e.javaClass.simpleName)
+@@ -598,6 +665,7 @@ object SoulseekManager {
+                 is DownloadOutcome.Completed -> {
+                     val saved = runCatching { saveToLibrary(temp, item.result) }
+                     saved.onSuccess { where ->
++                        runCatching { temp.delete() }
+                         change(item.id) { it.copy(phase = SlskPhase.DONE, message = where, doneBytes = it.totalBytes, speedBps = 0) }
+                         scheduleResync()
+                         if (app.dataStore.get(SoulseekAutoClearKey, false)) {
+@@ -616,7 +684,7 @@ object SoulseekManager {
+                     change(item.id) { it.copy(phase = SlskPhase.FAILED, message = outcome.reason) }
+                 }
+             }
+-            runCatching { temp.delete() }
++            // A partial file stays after a failure or a cancel, so trying again resumes from it.
+             jobs.remove(item.id)
+             pump()
+         }
+@@ -641,6 +709,8 @@ object SoulseekManager {
+ 
+     fun remove(id: Long) {
+         jobs[id]?.handle?.cancel()
++        _transfers.value.firstOrNull { it.id == id && it.phase != SlskPhase.DONE }
++            ?.let { runCatching { partialFile(it.result).delete() } }
+         _transfers.update { list -> list.filterNot { it.id == id } }
+     }
+ 
+@@ -650,9 +720,87 @@ object SoulseekManager {
+     }
+ 
+     fun clearFinished() {
++        _transfers.value.filter { it.phase == SlskPhase.FAILED }.forEach { runCatching { partialFile(it.result).delete() } }
+         _transfers.update { list -> list.filter { it.phase != SlskPhase.DONE && it.phase != SlskPhase.FAILED } }
+     }
+ 
++    // ---- Surviving a restart -----------------------------------------------------------------
++
++    private val queueFile: File get() = File(app.filesDir, "soulseek-queue.json")
++    private var lastSaved = ""
++
++    /** One file per user+path, so a retry or the next launch can resume it. Not in the cache: Android may empty that. */
++    private fun partialFile(result: SlskResult): File {
++        val digest = java.security.MessageDigest.getInstance("SHA-1").digest("${result.user}\u0000${result.path}".toByteArray())
++        val name = digest.joinToString("") { "%02x".format(it) }.take(24)
++        return File(File(app.filesDir, "soulseek-partial"), "$name.part")
++    }
++
++    /** Forgets partial files nobody has touched for two weeks. */
++    private fun sweepPartials() {
++        runCatching {
++            val cutoff = System.currentTimeMillis() - 14L * 24 * 60 * 60 * 1000
++            File(app.filesDir, "soulseek-partial").listFiles()
++                ?.filter { it.isFile && it.lastModified() < cutoff }
++                ?.forEach { it.delete() }
++        }
++    }
++
++    /** Writes the unfinished downloads out when the list's shape changes (not on every progress tick). */
++    private fun persistIfChanged(list: List<SlskTransfer>) {
++        val keep = list.filter { it.phase != SlskPhase.DONE }
++        val signature = keep.joinToString("\n") { "${it.result.key}|${it.phase == SlskPhase.FAILED}" }
++        if (signature == lastSaved) return
++        lastSaved = signature
++        runCatching {
++            val array = org.json.JSONArray()
++            keep.forEach { t ->
++                array.put(
++                    org.json.JSONObject()
++                        .put("user", t.result.user)
++                        .put("path", t.result.path)
++                        .put("size", t.result.sizeBytes)
++                        .put("bitrate", t.result.bitrateKbps ?: org.json.JSONObject.NULL)
++                        .put("length", t.result.lengthSeconds ?: org.json.JSONObject.NULL)
++                        .put("free", t.result.freeSlot)
++                        .put("queue", t.result.queueLength)
++                        .put("speed", t.result.uploadSpeed)
++                        .put("failed", if (t.phase == SlskPhase.FAILED) (t.message ?: "Failed") else org.json.JSONObject.NULL),
++                )
++            }
++            val temp = File(queueFile.path + ".tmp")
++            temp.writeText(array.toString())
++            if (!temp.renameTo(queueFile)) {
++                queueFile.writeText(array.toString())
++                temp.delete()
++            }
++        }.onFailure { log("could not save the download queue: $it") }
++    }
++
++    /** Brings back the downloads that were unfinished when the app last closed; they start again once signed in. */
++    private fun restoreQueue() {
++        runCatching {
++            val file = queueFile.takeIf { it.isFile } ?: return
++            val array = org.json.JSONArray(file.readText())
++            val restored = (0 until array.length()).mapNotNull { i ->
++                runCatching {
++                    val o = array.getJSONObject(i)
++                    val result = SlskResult(
++                        user = o.getString("user"), path = o.getString("path"), sizeBytes = o.getLong("size"),
++                        bitrateKbps = if (o.isNull("bitrate")) null else o.getInt("bitrate"),
++                        lengthSeconds = if (o.isNull("length")) null else o.getInt("length"),
++                        freeSlot = o.optBoolean("free"), queueLength = o.optInt("queue"), uploadSpeed = o.optLong("speed"),
++                    )
++                    val failed = if (o.isNull("failed")) null else o.getString("failed")
++                    val id = synchronized(this) { nextId++ }
++                    SlskTransfer(id, result, phase = if (failed != null) SlskPhase.FAILED else SlskPhase.WAITING, message = failed)
++                }.getOrNull()
++            }
++            _transfers.value = restored
++            log("restored ${restored.size} unfinished downloads")
++        }.onFailure { log("could not restore the download queue: $it") }
++    }
++
+     // ---- Saving ------------------------------------------------------------------------------
+ 
+     /** The folder downloads go to: the chosen one, else the first Local library folder. */
+diff --git a/app/src/main/java/dev/outertune/upnp/UpnpPortMapper.kt b/app/src/main/java/dev/outertune/upnp/UpnpPortMapper.kt
+new file mode 100644
+index 0000000..96928ae
+--- /dev/null
++++ b/app/src/main/java/dev/outertune/upnp/UpnpPortMapper.kt
+@@ -0,0 +1,255 @@
++package dev.outertune.upnp
++
++import java.net.DatagramPacket
++import java.net.DatagramSocket
++import java.net.HttpURLConnection
++import java.net.Inet4Address
++import java.net.InetAddress
++import java.net.InetSocketAddress
++import java.net.NetworkInterface
++import java.net.URL
++import javax.xml.parsers.DocumentBuilderFactory
++
++/**
++ * Opens a TCP port on the home router with UPnP, so other Soulseek users can connect to us.
++ *
++ * Pure JVM, no dependencies, so the same file serves Android and the desktop app. Everything blocks:
++ * call from a background thread. Written from the UPnP Internet Gateway Device spec (SSDP
++ * discovery, device description XML, SOAP `AddPortMapping`); not run against a real router from
++ * where it was written.
++ *
++ * Routers that have UPnP switched off, or that sit behind another NAT (carrier-grade NAT, a second
++ * router), simply report a failure; the caller carries on without a mapping.
++ */
++class UpnpPortMapper(private val log: (String) -> Unit = {}) {
++
++    /** Outcome of [map] or [renew]. */
++    data class Result(val ok: Boolean, val externalIp: String? = null, val message: String)
++
++    private class Gateway(val controlUrl: URL, val serviceType: String, val localAddress: String)
++
++    @Volatile private var gateway: Gateway? = null
++    @Volatile private var mappedPort = 0
++
++    /** Finds the router and maps [port] (same number outside and in). Safe to call again to renew. */
++    fun map(port: Int): Result {
++        return try {
++            val found = gateway ?: discover().also { gateway = it }
++                ?: return Result(false, message = "No UPnP router answered (UPnP may be off in the router).")
++            val error = addMapping(found, port)
++            if (error != null) {
++                // The cached router may have changed (rebooted, different network): look again once.
++                gateway = null
++                val again = discover()
++                    ?: return Result(false, message = "UPnP router stopped answering.")
++                gateway = again
++                val second = addMapping(again, port)
++                if (second != null) return Result(false, message = second)
++            }
++            mappedPort = port
++            val ip = runCatching { externalIp(gateway!!) }.getOrNull()
++            val shared = ip != null && isPrivate(ip)
++            Result(
++                ok = !shared,
++                externalIp = ip,
++                message = when {
++                    ip == null -> "Port $port opened on the router."
++                    shared -> "Router mapped port $port, but its outside address ($ip) is private: another router or your provider (CGNAT) sits in front, so peers still cannot reach you."
++                    else -> "Port $port opened on the router (outside address $ip)."
++                },
++            )
++        } catch (e: Exception) {
++            log("upnp: ${e.javaClass.simpleName}: ${e.message}")
++            Result(false, message = "UPnP failed: ${e.message ?: e.javaClass.simpleName}")
++        }
++    }
++
++    /** Re-adds the mapping so its lease does not run out. */
++    fun renew(): Result = if (mappedPort != 0) map(mappedPort) else Result(false, message = "Nothing mapped.")
++
++    /** Removes the mapping we made, if any. Best effort. */
++    fun unmap() {
++        val found = gateway ?: return
++        val port = mappedPort.takeIf { it != 0 } ?: return
++        mappedPort = 0
++        runCatching {
++            soap(
++                found, "DeletePortMapping",
++                "<NewRemoteHost></NewRemoteHost><NewExternalPort>$port</NewExternalPort><NewProtocol>TCP</NewProtocol>",
++            )
++        }
++    }
++
++    // ---- discovery ------------------------------------------------------------------------
++
++    private fun discover(): Gateway? {
++        val locations = linkedSetOf<String>()
++        val targets = listOf(
++            "urn:schemas-upnp-org:device:InternetGatewayDevice:1",
++            "urn:schemas-upnp-org:device:InternetGatewayDevice:2",
++            "urn:schemas-upnp-org:service:WANIPConnection:1",
++        )
++        val sockets = mutableListOf<DatagramSocket>()
++        try {
++            // One socket per usable interface: with a VPN or virtual adapter installed, the
++            // default route is often not the one the router is on.
++            val locals = localIpv4Addresses()
++            for (address in locals) {
++                runCatching { sockets += DatagramSocket(InetSocketAddress(address, 0)).apply { soTimeout = 400 } }
++            }
++            if (sockets.isEmpty()) sockets += DatagramSocket().apply { soTimeout = 400 }
++
++            val group = InetAddress.getByName("239.255.255.250")
++            for (target in targets) {
++                val request = ("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\n" +
++                    "MAN: \"ssdp:discover\"\r\nMX: 2\r\nST: $target\r\n\r\n").toByteArray()
++                for (socket in sockets) {
++                    runCatching { socket.send(DatagramPacket(request, request.size, group, 1900)) }
++                }
++            }
++
++            val deadline = System.currentTimeMillis() + 3000
++            val buffer = ByteArray(2048)
++            while (System.currentTimeMillis() < deadline) {
++                for (socket in sockets) {
++                    try {
++                        val packet = DatagramPacket(buffer, buffer.size)
++                        socket.receive(packet)
++                        val text = String(packet.data, 0, packet.length)
++                        text.lineSequence()
++                            .firstOrNull { it.startsWith("LOCATION:", ignoreCase = true) }
++                            ?.substringAfter(':')?.trim()?.let { locations += it }
++                    } catch (_: java.net.SocketTimeoutException) {
++                    }
++                }
++                if (locations.isNotEmpty()) break
++            }
++        } finally {
++            sockets.forEach { runCatching { it.close() } }
++        }
++
++        log("upnp: ${locations.size} candidate router(s)")
++        for (location in locations) {
++            val found = runCatching { describe(location) }.getOrNull()
++            if (found != null) return found
++        }
++        return null
++    }
++
++    private fun localIpv4Addresses(): List<InetAddress> = runCatching {
++        NetworkInterface.getNetworkInterfaces().toList()
++            .filter { it.isUp && !it.isLoopback && it.supportsMulticast() }
++            .flatMap { it.inetAddresses.toList() }
++            .filter { it is Inet4Address && !it.isLinkLocalAddress }
++    }.getOrDefault(emptyList())
++
++    private fun describe(location: String): Gateway? {
++        val url = URL(location)
++        val connection = (url.openConnection() as HttpURLConnection).apply {
++            connectTimeout = 3000
++            readTimeout = 3000
++        }
++        val xml = connection.inputStream.use { it.readBytes() }
++
++        val factory = DocumentBuilderFactory.newInstance()
++        // A router's reply is untrusted input: no DTDs, no external entities.
++        runCatching { factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
++        runCatching { factory.setFeature("http://xml.org/sax/features/external-general-entities", false) }
++        val document = factory.newDocumentBuilder().parse(xml.inputStream())
++
++        val base = document.getElementsByTagName("URLBase").item(0)?.textContent?.trim()?.ifEmpty { null }
++            ?.let { URL(it) } ?: url
++
++        val services = document.getElementsByTagName("service")
++        for (i in 0 until services.length) {
++            val node = services.item(i)
++            var type = ""
++            var control = ""
++            val children = node.childNodes
++            for (j in 0 until children.length) {
++                val child = children.item(j)
++                when (child.nodeName) {
++                    "serviceType" -> type = child.textContent.trim()
++                    "controlURL" -> control = child.textContent.trim()
++                }
++            }
++            if (control.isNotEmpty() && (type.contains("WANIPConnection") || type.contains("WANPPPConnection"))) {
++                val controlUrl = URL(base, control)
++                // The address we use to reach the router is the one it should forward to.
++                val local = DatagramSocket().use {
++                    it.connect(InetAddress.getByName(controlUrl.host), if (controlUrl.port > 0) controlUrl.port else 80)
++                    it.localAddress.hostAddress
++                }
++                log("upnp: router control ${controlUrl.host}, local address $local")
++                return Gateway(controlUrl, type, local)
++            }
++        }
++        return null
++    }
++
++    // ---- SOAP -----------------------------------------------------------------------------
++
++    /** Returns null on success, otherwise a message. */
++    private fun addMapping(found: Gateway, port: Int): String? {
++        fun body(lease: Int) =
++            "<NewRemoteHost></NewRemoteHost><NewExternalPort>$port</NewExternalPort>" +
++                "<NewProtocol>TCP</NewProtocol><NewInternalPort>$port</NewInternalPort>" +
++                "<NewInternalClient>${found.localAddress}</NewInternalClient><NewEnabled>1</NewEnabled>" +
++                "<NewPortMappingDescription>OuterTune Soulseek</NewPortMappingDescription>" +
++                "<NewLeaseDuration>$lease</NewLeaseDuration>"
++
++        var reply = soap(found, "AddPortMapping", body(LEASE_SECONDS))
++        // 725: the router only takes permanent mappings.
++        if (reply.code == 500 && reply.text.contains("725")) reply = soap(found, "AddPortMapping", body(0))
++        if (reply.code == 200) return null
++        log("upnp: AddPortMapping ${reply.code}: ${reply.text.take(300)}")
++        return when {
++            reply.text.contains("718") -> "Port $port is already mapped to another device on the network."
++            reply.text.contains("606") -> "The router does not allow this (UPnP port mapping is restricted)."
++            else -> "The router refused the port mapping (HTTP ${reply.code})."
++        }
++    }
++
++    private fun externalIp(found: Gateway): String? {
++        val reply = soap(found, "GetExternalIPAddress", "")
++        if (reply.code != 200) return null
++        return Regex("<NewExternalIPAddress>([^<]*)</NewExternalIPAddress>").find(reply.text)?.groupValues?.get(1)
++            ?.trim()?.ifEmpty { null }
++    }
++
++    private class Reply(val code: Int, val text: String)
++
++    private fun soap(found: Gateway, action: String, arguments: String): Reply {
++        val envelope = "<?xml version=\"1.0\"?>" +
++            "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" " +
++            "s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\"><s:Body>" +
++            "<u:$action xmlns:u=\"${found.serviceType}\">$arguments</u:$action></s:Body></s:Envelope>"
++        val connection = (found.controlUrl.openConnection() as HttpURLConnection).apply {
++            requestMethod = "POST"
++            connectTimeout = 3000
++            readTimeout = 4000
++            doOutput = true
++            setRequestProperty("Content-Type", "text/xml; charset=\"utf-8\"")
++            setRequestProperty("SOAPAction", "\"${found.serviceType}#$action\"")
++        }
++        connection.outputStream.use { it.write(envelope.toByteArray()) }
++        val code = connection.responseCode
++        val stream = if (code in 200..299) connection.inputStream else connection.errorStream
++        val text = stream?.use { String(it.readBytes()) }.orEmpty()
++        return Reply(code, text)
++    }
++
++    private fun isPrivate(ip: String): Boolean {
++        val parts = ip.split('.').mapNotNull { it.toIntOrNull() }
++        if (parts.size != 4) return false
++        val (a, b) = parts
++        return a == 10 || (a == 172 && b in 16..31) || (a == 192 && b == 168) ||
++            (a == 100 && b in 64..127) || a == 0 || a == 127 || (a == 169 && b == 254)
++    }
++
++    companion object {
++        /** An hour: short enough that a stale mapping does not linger if we crash. */
++        const val LEASE_SECONDS = 3600
++        const val RENEW_MILLIS = 30 * 60 * 1000L
++    }
++}
+diff --git a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+index 1ba7c01..21b9e34 100644
+--- a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
++++ b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+@@ -197,6 +197,9 @@ class SoulseekSession(
+     private var server: ServerConnection? = null
+     private var listener: PeerListener? = null
+ 
++    /** The port the peer listener actually bound (0 until signed in). OuterTune addition, for UPnP. */
++    val boundPort: Int get() = listener?.boundPort ?: 0
++
+     @Volatile
+     private var closed = false
+ 
+@@ -612,6 +615,10 @@ class SoulseekSession(
+      * by the other user and how many bytes have arrived; waiting in their queue is allowed to
+      * take [queueWaitMillis]; and a started transfer is only abandoned when it stalls, not after
+      * a fixed total time, so a big file on a slow link is not cut off.
++     *
++     * With [resume], bytes already in [destination] are kept: the other user is asked to send
++     * the file from that offset and the rest is appended. A destination that is empty, already
++     * full size or larger is started again from zero.
+      */
+     fun download(
+         username: String,
+@@ -620,8 +627,10 @@ class SoulseekSession(
+         size: Long,
+         listener: DownloadListener? = null,
+         handle: DownloadHandle? = null,
++        resume: Boolean = false,
+     ): DownloadOutcome {
+         val transfer = PendingTransfer(destination, size)
++        transfer.resume = resume
+         transfer.listener = listener
+         handle?.cancelAction = { transfer.cancel() }
+         if (handle?.isCancelled == true) transfer.cancel()
+@@ -864,12 +873,15 @@ class SoulseekSession(
+             }
+ 
+             onTrace("receiving ${transfer.size} bytes from ${session.username}")
+-            FileTransfer.requestFrom(session.outputStream(), offset = 0)
++            val have = if (transfer.resume) transfer.destination.length() else 0L
++            val offset = if (have in 1 until transfer.size) have else 0L
++            if (offset > 0) onTrace("resuming from byte $offset")
++            FileTransfer.requestFrom(session.outputStream(), offset = offset)
+ 
+             transfer.destination.parentFile?.mkdirs()
+-            val written = transfer.destination.outputStream().use { destination ->
+-                FileTransfer.copyBytes(session.inputStream(), destination, transfer.size) { copied ->
+-                    transfer.progress(copied)
++            val written = offset + java.io.FileOutputStream(transfer.destination, offset > 0).use { destination ->
++                FileTransfer.copyBytes(session.inputStream(), destination, transfer.size - offset) { copied ->
++                    transfer.progress(offset + copied)
+                 }
+             }
+ 
+@@ -1173,6 +1185,10 @@ class SoulseekSession(
+ private class PendingTransfer(val destination: File, val size: Long) {
+     val completion = CountDownLatch(1)
+ 
++    /** Whether bytes already in [destination] are kept and the download continues after them. */
++    @Volatile
++    var resume: Boolean = false
++
+     private val claimed = AtomicBoolean(false)
+ 
+     @Volatile
 -- 
 2.43.0
 
