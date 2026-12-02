@@ -1,8 +1,7 @@
 From 5e80648c172d424b37753f0535c6e2d353e074df Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:19:43 +0800
-Subject: [PATCH 01/82] Android: the Local tab gets Stats, Settings and Account
- like Home
+Subject: Android: the Local tab gets Stats, Settings and Account like Home
 
 With the Search tab on, the tabs have no bar across the top, so Home puts
 Stats / Settings / Account at the end of its chips row. The Local tab had
@@ -66,8 +65,8 @@ index 7057102..dd43b8e 100644
 From 1445e31580e458755f53d1410c921e517538311c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
-Subject: [PATCH 02/82] Android Local tab: chips stay at the top, search and
- layout move into the header
+Subject: Android Local tab: chips stay at the top, search and layout move into
+ the header
 
 With the Search tab on nothing else is across the top, so the chips (and
 Stats / Settings / Account) are the first thing on the tab. The search and
@@ -244,8 +243,7 @@ index dd43b8e..e782829 100644
 From 8bc5e3489c1eea7321d99f89325ee8835f326386 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
-Subject: [PATCH 03/82] Widget lyrics: redraw when the next word is due, not
- once a second
+Subject: Widget lyrics: redraw when the next word is due, not once a second
 
 The widget was redrawn on a fixed second, so a word lit up to a second after
 it was sung and the lyrics stepped slowly. The service now waits until the
@@ -359,8 +357,7 @@ index 305c846..e555cbd 100644
 From dececfb353d3b70d287f8e042a525ac774297b15 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:26:33 +0800
-Subject: [PATCH 04/82] Home: Stats, Settings and Account sit on the Recent
- activity row
+Subject: Home: Stats, Settings and Account sit on the Recent activity row
 
 With the Search tab on they were at the end of the chips row at the very
 top. They now share a row with the Recent activity title, level with it.
@@ -438,8 +435,8 @@ index 188dd20..2e7c44b 100644
 From fe1d90be991f7d1d35d33e5a30ae9ee3b92142a9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:27:39 +0800
-Subject: [PATCH 05/82] Home: icons move to the Recent activity row only when
- the chips are hidden
+Subject: Home: icons move to the Recent activity row only when the chips are
+ hidden
 
 With the chips shown, Stats / Settings / Account stay at the end of the
 chips row as before. With them hidden there is no row to hold the icons, so
@@ -476,8 +473,8 @@ index 2e7c44b..97265f8 100644
 From 665e3407905b79e776f41e5a4868fdb06fefb0e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:31:07 +0800
-Subject: [PATCH 06/82] Streams: try every visionOS identity, so one being
- closed does not cost the client
+Subject: Streams: try every visionOS identity, so one being closed does not
+ cost the client
 
 Only VISIONOS was in the playback chains; VISIONOS_0_1 existed but was used
 only by the desktop probe. Adds VISIONOS_APP (the Vision Pro app's own user
@@ -587,8 +584,8 @@ index 9fa09c8..b7e6b9d 100644
 From 45288afae5eedc09d15dec8a24f219f13a9b07ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:59:41 +0800
-Subject: [PATCH 07/82] Local tab: count it as a top-level page, so it gets the
- top bar or loses its height
+Subject: Local tab: count it as a top-level page, so it gets the top bar or
+ loses its height
 
 The top bar (search, Stats, Settings, Account) and its reserved height were
 decided by whether the current route was in the enabled-tabs list. A Local
@@ -694,8 +691,7 @@ index e7b8f84..1a0f38e 100644
 From 18ed6c865483771adbff0cdd8b3d36d5f696ca25 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 18 Nov 2026 21:28:57 +0800
-Subject: [PATCH 08/82] Desktop mini player lyrics follow the Fade / Sweep
- setting
+Subject: Desktop mini player lyrics follow the Fade / Sweep setting
 
 The line being sung in the mini player always lit its words with the
 sweep. It now follows Settings > Lyrics > highlight, as the full player
@@ -861,8 +857,8 @@ index 6f8516a..7c40263 100644
 From 3129581ba5730a051407789656cc3152523538dd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:24:59 +0800
-Subject: [PATCH 09/82] Widget lyrics: highlight style and smooth-word
- settings, lit by stage within a word
+Subject: Widget lyrics: highlight style and smooth-word settings, lit by stage
+ within a word
 
 The widget lit a whole word at once. Words now carry their end times, and
 the word being sung is lit in eight stages, the widget redrawn once per
@@ -1251,8 +1247,8 @@ index 4a08bf5..7b86071 100644
 From 2446dd8084d2c684b52868fa509ad1f991807523 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:30:04 +0800
-Subject: [PATCH 10/82] Add Simple reactive player background (ported from
- InterTune's Living blur)
+Subject: Add Simple reactive player background (ported from InterTune's Living
+ blur)
 
 Cover reduced to soft colour patches that move with the music, driven by an
 audio tap in front of the output sink. Costs nothing unless on screen; stands
@@ -4085,8 +4081,8 @@ index 1bd80ea..b2ab9d7 100644
 From 6efc00004937c393e91dafd102c663636991694f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:41 +0800
-Subject: [PATCH 11/82] Port InterTune radio fixes: dotted song lengths and
- signed-out account id
+Subject: Port InterTune radio fixes: dotted song lengths and signed-out
+ account id
 
 parseTime reads 3.34 as well as 3:34 (Indonesian, Finnish, Danish), so radios and
 albums no longer drop songs in those languages. Requests name an account only when
@@ -4318,8 +4314,7 @@ index 8b44a6e..55fc6f9 100644
 From 722dbcaa4932a81a7a92b879717db447649846b8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:54 +0800
-Subject: [PATCH 12/82] Radio pages add only songs the queue has not already
- had
+Subject: Radio pages add only songs the queue has not already had
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -4399,8 +4394,8 @@ index 3e0ddcd..cbd6e59 100644
 From 0eeff7214979b8dc9a67b766fac27af17e743f81 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:35:31 +0800
-Subject: [PATCH 13/82] Widget lyrics: a new line slides up into place in
- stages instead of jumping
+Subject: Widget lyrics: a new line slides up into place in stages instead of
+ jumping
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -4521,8 +4516,8 @@ index cd8c958..4064b7d 100644
 From 74e445a8e832b1ccfe0072c35b60a2445dedd921 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:01 +0800
-Subject: [PATCH 14/82] Discord presence: clear before closing and start each
- session from an empty card (from Metrolist)
+Subject: Discord presence: clear before closing and start each session from an
+ empty card (from Metrolist)
 
 Closing the app or rebuilding the connection now clears the activity first, bounded to
 800ms, so the card does not linger on the profile. A fresh READY sends an empty presence
@@ -4788,8 +4783,8 @@ index 995871d..1776e46 100644
 From 26123a4eb463919897d6e6e56a95e62c9171b8e1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:30 +0800
-Subject: [PATCH 15/82] AutoEQ: match one headphone to another (EQ Studio and
- Settings > Equaliser)
+Subject: AutoEQ: match one headphone to another (EQ Studio and Settings >
+ Equaliser)
 
 Pick the headphones in use and the pair to imitate; the difference of their AutoEQ
 corrections is fitted to up to ten peaking bands. Boost safety is the equaliser's own
@@ -5108,8 +5103,8 @@ index b2ab9d7..bbba72a 100644
 From 9dfc2bfdbf1e29313f9ea536f06794d1b51cb9e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 17:12:59 +0800
-Subject: [PATCH 16/82] Fix the Simple reactive colours string: escape the
- apostrophe (aapt refused the resource)
+Subject: Fix the Simple reactive colours string: escape the apostrophe (aapt
+ refused the resource)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -5137,8 +5132,8 @@ index bbba72a..920c0f2 100644
 From 3fd6086a13929d77938168d97cc6bc1f4c8c97f6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 18:50:10 +0800
-Subject: [PATCH 17/82] Widget lyrics style preference: EnumListPreference
- needs its icon argument
+Subject: Widget lyrics style preference: EnumListPreference needs its icon
+ argument
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -5165,7 +5160,7 @@ index bbfe850..58883cf 100644
 From 1228f794fb13cd5b836e88a7522cdd03a3eab860 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 19:39:16 +0800
-Subject: [PATCH 18/82] Default music player: MainActivity answers
+Subject: Default music player: MainActivity answers
  MAIN/MUSIC_PLAYER/APP_MUSIC and audio VIEW; scan folders compared as folders,
  not as text
 
@@ -5304,8 +5299,8 @@ index 57b2cdf..99da1fb 100644
 From d724de8ed967cfdf9e495e84c0a7086ce41328ea Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 19/82] Links: a link that starts the app is followed, and
- YouTube Music album/artist and shorts links open
+Subject: Links: a link that starts the app is followed, and YouTube Music
+ album/artist and shorts links open
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -5408,8 +5403,8 @@ index 604815d..709d82e 100644
 From ced9b87f3edadf7716cb04509e985c145b81866e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 20/82] Widget: cached cover and seek bar, eased line slide,
- and spare height on tall widgets goes to the lyrics
+Subject: Widget: cached cover and seek bar, eased line slide, and spare height
+ on tall widgets goes to the lyrics
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -5588,8 +5583,8 @@ index 0000000..0e7ab96
 From cd8a5cfaa72b761724db87156637d5283b5117e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
-Subject: [PATCH 21/82] AutoEQ matching reuses the AutoEQ search dialog instead
- of a second copy
+Subject: AutoEQ matching reuses the AutoEQ search dialog instead of a second
+ copy
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -5967,8 +5962,8 @@ index 920c0f2..ecb8dfb 100644
 From 536864aff7e04d97ae13e39260b49dd1ce6a31e4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:58:51 +0800
-Subject: [PATCH 22/82] AutoEQ: search the full database by source, add
- Databases dialog; add open-links settings entry
+Subject: AutoEQ: search the full database by source, add Databases dialog; add
+ open-links settings entry
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -6537,8 +6532,7 @@ index ecb8dfb..37e6249 100644
 From fb9e099ea590c38ba344dd324f4ca96ec8227fe8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 21:36:03 +0800
-Subject: [PATCH 23/82] Fix crash opening AutoEQ Databases: bound the list
- height
+Subject: Fix crash opening AutoEQ Databases: bound the list height
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -6566,8 +6560,8 @@ index a2a12ce..a107833 100644
 From 48813c093df86596d6083dc1b965e385e1e78356 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:47:45 +0800
-Subject: [PATCH 24/82] BetterLyrics: fall back to the older host when the new
- one has nothing
+Subject: BetterLyrics: fall back to the older host when the new one has
+ nothing
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -6661,7 +6655,7 @@ index 803d169..6f0392c 100644
 From 63b032bc02e4c44a72dc73fbb7d0b7cf7bbeb368 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:55:06 +0800
-Subject: [PATCH 25/82] BetterLyrics: log which host answered each lookup
+Subject: BetterLyrics: log which host answered each lookup
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -6721,8 +6715,8 @@ index 6f0392c..888576c 100644
 From cc4df1cc9b2463c3d72240ed0a84ec50a8795312 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:12:00 +0800
-Subject: [PATCH 26/82] Tickable, reorderable icons beside and in the search
- field; replace the identify button placement
+Subject: Tickable, reorderable icons beside and in the search field; replace
+ the identify button placement
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -7192,8 +7186,8 @@ index 37e6249..728db04 100644
 From ffa9d4f35559ab03ae2dbe31b7b9e2218d71fca0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:17:40 +0800
-Subject: [PATCH 27/82] Liquid glass: joined mini player and tabs panel, top
- bar pill, Appearance settings
+Subject: Liquid glass: joined mini player and tabs panel, top bar pill,
+ Appearance settings
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -7856,8 +7850,8 @@ index d3954fa..b65c0b4 100644
 From 14cb6b7820bddfc9d0a8f183b16880d4e63dfc7a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:20:52 +0800
-Subject: [PATCH 28/82] Liquid glass for floating buttons through a glass host,
- with its own toggle
+Subject: Liquid glass for floating buttons through a glass host, with its own
+ toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -8259,8 +8253,7 @@ index b380a56..2332d60 100644
 From 29d9a70019b04af3efa690974d6db14777ef4774 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:13:40 +0800
-Subject: [PATCH 29/82] Fix compile errors in liquid glass dialog and icon
- lists
+Subject: Fix compile errors in liquid glass dialog and icon lists
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -8323,7 +8316,7 @@ index 8a4baa9..5769e86 100644
 From 2bed81fc87cc6aec7ff6fde8d9d0687352fa347c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:15:05 +0800
-Subject: [PATCH 30/82] Liquid glass back buttons with their own toggle
+Subject: Liquid glass back buttons with their own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9400,8 +9393,8 @@ index 2332d60..7796d6c 100644
 From b7f85254e7dc63e58e4b41cb1e6b011fe23f9ec4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:11:43 +0800
-Subject: [PATCH 31/82] Liquid glass: remaining back buttons, queue bar pane
- over the list, queue toggle
+Subject: Liquid glass: remaining back buttons, queue bar pane over the list,
+ queue toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9882,7 +9875,7 @@ index 7796d6c..12aa376 100644
 From fd9788e0e05c5c5f43f941c48fa3273c96a4b772 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:29:23 +0800
-Subject: [PATCH 32/82] Fix missing imports in BottomSheet and Queue
+Subject: Fix missing imports in BottomSheet and Queue
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -9923,9 +9916,8 @@ index 07895f0..91af733 100644
 From 77c69cd1b30740dc90c1110624222fc638bd7480 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:08:42 +0800
-Subject: [PATCH 33/82] Liquid glass: queue pane above system buttons, hosted
- controls clip and fade with their screen, glass like/share, settings as a
- screen
+Subject: Liquid glass: queue pane above system buttons, hosted controls clip
+ and fade with their screen, glass like/share, settings as a screen
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -10440,7 +10432,7 @@ index 12aa376..e450437 100644
 From af858be045c5b3aa51321e61c052edef565ed4d8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:09:35 +0800
-Subject: [PATCH 34/82] Add LyricsPlus (YouLy+) as a lyrics provider
+Subject: Add LyricsPlus (YouLy+) as a lyrics provider
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -10693,8 +10685,8 @@ index 0000000..339ff43
 From 416154c4103fbd8ed69cb5097feb37f84e5d2f9e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:10:20 +0800
-Subject: [PATCH 35/82] Lyrics: search with InterTune's cleaned title, album
- and first artist; ask boidu host first
+Subject: Lyrics: search with InterTune's cleaned title, album and first
+ artist; ask boidu host first
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -10884,7 +10876,7 @@ index 888576c..aa36196 100644
 From b078b11df5066c9b6304cd50a57526c984554066 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:13:03 +0800
-Subject: [PATCH 36/82] LRCLIB: read the new word-synced lyricsfile
+Subject: LRCLIB: read the new word-synced lyricsfile
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11099,7 +11091,7 @@ index 35e4ca2..2ab36fe 100644
 From ce77d2040daef1c7d9f896e55d369fca586548da Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:21:01 +0800
-Subject: [PATCH 37/82] LRCLIB word-synced lyrics as their own provider
+Subject: LRCLIB word-synced lyrics as their own provider
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11252,8 +11244,8 @@ index 5ed5d86..aff13a2 100644
 From 3e6101c778bfd2f2658efe593e35cdd1433c9bb5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:05 +0800
-Subject: [PATCH 38/82] Liquid glass for the equalizer cards (with a settings
- toggle); denser glass back buttons with theme-coloured icons
+Subject: Liquid glass for the equalizer cards (with a settings toggle); denser
+ glass back buttons with theme-coloured icons
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11520,7 +11512,7 @@ index e450437..221240c 100644
 From 00b554477307fb3f06812701e0cea84906b6e623 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:13 +0800
-Subject: [PATCH 39/82] BackButton: dp import
+Subject: BackButton: dp import
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -11547,8 +11539,8 @@ index 1d6b719..947919f 100644
 From bd14a6da2ce7fd174cd544743a946050ce564957 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:05:24 +0800
-Subject: [PATCH 40/82] Precache the next N songs (slider, default 2) and
- smooth notification ducking
+Subject: Precache the next N songs (slider, default 2) and smooth notification
+ ducking
 
 Both under Settings > Experimental.
 
@@ -11913,8 +11905,8 @@ index a753533..724b8f5 100644
 From 1db9f4a71152dd083f3ae6f83481091950d0c106 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:07:19 +0800
-Subject: [PATCH 41/82] Retry unavailable tracks under the ID YouTube Music now
- serves (resolve_url, from innertubex 0.11.9)
+Subject: Retry unavailable tracks under the ID YouTube Music now serves
+ (resolve_url, from innertubex 0.11.9)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12035,8 +12027,7 @@ index 0000000..fd28551
 From 6da132ac1d6253b2f74d5c02b9629bef070f8ab7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:18:03 +0800
-Subject: [PATCH 42/82] Hold the next button to preview the next song (with
- optional label)
+Subject: Hold the next button to preview the next song (with optional label)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12319,8 +12310,7 @@ index 626cc45..9e4f62f 100644
 From ccb9a10362943d182a05ec6b8ca8802c4a60713d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:26:38 +0800
-Subject: [PATCH 43/82] Fix combine() arity: fold duck and preview factors into
- one flow
+Subject: Fix combine() arity: fold duck and preview factors into one flow
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12354,8 +12344,8 @@ index 169a2d8..3c42823 100644
 From 9761e33a3b322a1c81f97ce32db58aa2e5c99a19 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 10:44:29 +0800
-Subject: [PATCH 44/82] Preview label: a small translucent Previewing pill,
- like the lyrics-type tag
+Subject: Preview label: a small translucent Previewing pill, like the
+ lyrics-type tag
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12438,7 +12428,7 @@ index d365d6f..b1d4303 100644
 From b82921fd516f5d2681def9ab731a8798644bc20c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 11:09:46 +0800
-Subject: [PATCH 45/82] Liquid glass for the settings search field
+Subject: Liquid glass for the settings search field
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12505,8 +12495,7 @@ index 8ad67eb..3b606e7 100644
 From ea78f14b7c71abfe166d516c7c923d4281786111 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 11:35:45 +0800
-Subject: [PATCH 46/82] Equaliser: a draggable scrollbar over the curve for the
- band strip
+Subject: Equaliser: a draggable scrollbar over the curve for the band strip
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12669,7 +12658,7 @@ index 1485d1a..9cd2a6d 100644
 From 29bbd2fb73f5433befe2d70ef4e18539d8a5e426 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:18:35 +0800
-Subject: [PATCH 47/82] Equaliser scrollbar: a visible track behind the thumb
+Subject: Equaliser scrollbar: a visible track behind the thumb
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12706,8 +12695,7 @@ index 9cd2a6d..f686388 100644
 From ae6465ae7eb4e13571a213cd193a66d6dbaf872b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:48:15 +0800
-Subject: [PATCH 48/82] Equaliser scrollbar: sit between the curve's dotted
- lines
+Subject: Equaliser scrollbar: sit between the curve's dotted lines
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12781,9 +12769,8 @@ index f686388..9ca8a21 100644
 From c0d7b11fb00c3e3d7241203d5ef76da4d585bde5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 17:21:28 +0800
-Subject: [PATCH 49/82] Android: ducking and precache on by default, ordered
- with the slider under precache, better icons; balance works with the
- equaliser off
+Subject: Android: ducking and precache on by default, ordered with the slider
+ under precache, better icons; balance works with the equaliser off
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -12937,8 +12924,8 @@ index 9e4f62f..0363e15 100644
 From 29cd2ce527c60dd9caa8cb8607f53968b2907788 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:15:25 +0800
-Subject: [PATCH 50/82] Android: Settings can't vanish from both icon lists,
- Like in player menu, update notification that opens the updater and downloads
+Subject: Android: Settings can't vanish from both icon lists, Like in player
+ menu, update notification that opens the updater and downloads
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -13292,8 +13279,8 @@ index 221240c..c3e0dfb 100644
 From 1b96708c00d6a0862f76610cb97aaf5b86395299 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:21:01 +0800
-Subject: [PATCH 51/82] Android: player menu skips buttons already on the row;
- prompt when Settings icon is locked
+Subject: Android: player menu skips buttons already on the row; prompt when
+ Settings icon is locked
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -13473,7 +13460,7 @@ index c3e0dfb..7a63e4a 100644
 From 28afe12a7ae3a0119885dc62316ae9c3b44f499e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:25:56 +0800
-Subject: [PATCH 52/82] Android: update notification frequency slider
+Subject: Android: update notification frequency slider
  (always/30m/1h/2h/4h/never), background worker
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -13730,8 +13717,8 @@ index b6bb84b..ba5b165 100644
 From 7835b5fc15fb9c5c0e6d878fd1d7982af6616886 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 10:11:34 +0800
-Subject: [PATCH 53/82] Queue: last song clears the glass controls bar (measure
- its full footprint)
+Subject: Queue: last song clears the glass controls bar (measure its full
+ footprint)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -13772,8 +13759,7 @@ index 28acf08..632fff9 100644
 From de2fb368983f8c09f90ca8606f2940da9a380225 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 12:08:21 +0800
-Subject: [PATCH 54/82] Fix unescaped apostrophe in settings_icon_cannot_hide
- string
+Subject: Fix unescaped apostrophe in settings_icon_cannot_hide string
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -13801,8 +13787,8 @@ index 7a63e4a..0d04fd7 100644
 From d04ffb2937a10c6de757b48938c079222c6c99e0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:16:27 +0800
-Subject: [PATCH 55/82] Audio: limiter after the pitch shifter, so pitched-up
- loud tracks do not clip
+Subject: Audio: limiter after the pitch shifter, so pitched-up loud tracks do
+ not clip
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -13986,8 +13972,7 @@ index 7d9c542..c92b8f5 100644
 From 03bf00cef0aa2ae734076e7622fa7595d8eab688 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:19:44 +0800
-Subject: [PATCH 56/82] Playlist import: CSV and text, next to M3U, with
- matching shared
+Subject: Playlist import: CSV and text, next to M3U, with matching shared
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14418,8 +14403,8 @@ index 0d04fd7..3b96125 100644
 From 02b887e11b396a06e7d216c9b78287f6134c529f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:31:02 +0800
-Subject: [PATCH 57/82] Equaliser: curve in a rounded container, full-height
- scroll thumb inside it; Studio shares the panel's strip and container
+Subject: Equaliser: curve in a rounded container, full-height scroll thumb
+ inside it; Studio shares the panel's strip and container
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14644,8 +14629,7 @@ index 38b8ec9..13da3d5 100644
 From 4239b5dac9d752013af0be054c506b65019507e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 18:26:08 +0800
-Subject: [PATCH 58/82] Fix build: media3 1.8 chain interface, SongEntity
- localPath
+Subject: Fix build: media3 1.8 chain interface, SongEntity localPath
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14718,7 +14702,7 @@ index ef4e19f..136acd3 100644
 From 1f38e31c97e1c390350c26d42e835abfdbee6f22 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 22:14:56 +0800
-Subject: [PATCH 59/82] Fix build: media3 1.8 chain takes the input Format
+Subject: Fix build: media3 1.8 chain takes the input Format
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14768,8 +14752,8 @@ index 9c6eed4..793903b 100644
 From 6cc1d0afd55b096a391c857db909f515df16faec Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 10:51:37 +0800
-Subject: [PATCH 60/82] Glass: search results bar and settings search follow
- the Search and top bar toggle
+Subject: Glass: search results bar and settings search follow the Search and
+ top bar toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14847,7 +14831,7 @@ index 3b606e7..9fee308 100644
 From a6ac70fba6a71fab31fe8aba46b22ee0206d763e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:08:49 +0800
-Subject: [PATCH 61/82] Fix SearchBar import line
+Subject: Fix SearchBar import line
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14875,8 +14859,8 @@ index a325c2a..1d1871d 100644
 From 3cfdd6a769e01e883d73aa10c98c9cb323edcdc2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:23:20 +0800
-Subject: [PATCH 62/82] Glass: search bar outside the nav host uses the app
- backdrop; host also on for top-bar glass
+Subject: Glass: search bar outside the nav host uses the app backdrop; host
+ also on for top-bar glass
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14943,8 +14927,8 @@ index 1d1871d..1396afb 100644
 From 8650027aec51cef386e450defbcbd01a284142f5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 14:58:22 +0800
-Subject: [PATCH 63/82] Android EQ band editor: Q slider colour by value, green
- at 1.0 (log scale)
+Subject: Android EQ band editor: Q slider colour by value, green at 1.0 (log
+ scale)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -14984,8 +14968,8 @@ index 050415a..d7158af 100644
 From 48f4cb57046b824324e06463008375655546a06f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 18:10:59 +0800
-Subject: [PATCH 64/82] Sound curve migration: second pick limited to the
- first's source and rig
+Subject: Sound curve migration: second pick limited to the first's source and
+ rig
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -15058,8 +15042,8 @@ index 3b96125..79a0df4 100644
 From 524f9ba25d7a46e4bb43086da4fc0224d741e389 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 22:52:00 +0800
-Subject: [PATCH 65/82] Equalizer: liquid glass rounded container for the
- playback controls, with its own toggle
+Subject: Equalizer: liquid glass rounded container for the playback controls,
+ with its own toggle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -15229,8 +15213,8 @@ index 79a0df4..d271976 100644
 From 8d2562b34e9109ad634a4696fbe38e59c7326670 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:05:58 +0800
-Subject: [PATCH 66/82] Lyrics: lrc.red, BiniLyrics and Unison providers;
- translation and romanisation under each line
+Subject: Lyrics: lrc.red, BiniLyrics and Unison providers; translation and
+ romanisation under each line
 
 Translation is skipped when it only repeats the line (all-English lines), so
 mixed-language lines are translated in full while English ones are left alone.
@@ -15889,8 +15873,7 @@ index 0000000..08702f5
 From d6fde336745bcd7047bb3aa07468bfd42880f63d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:14:10 +0800
-Subject: [PATCH 67/82] Settings search: scroll to the tapped setting and pulse
- it
+Subject: Settings search: scroll to the tapped setting and pulse it
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16070,8 +16053,7 @@ index 0000000..f284ec9
 From 93e687fa6c86d751e52af1ddbe048eef575e8c40 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:01:19 +0800
-Subject: [PATCH 68/82] LyricsTranslator: import Semaphore from
- kotlinx.coroutines.sync
+Subject: LyricsTranslator: import Semaphore from kotlinx.coroutines.sync
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16099,9 +16081,8 @@ index 0a4dcc3..8dbe4f5 100644
 From 252a18e86389582ea5ed01da706d5fb7223f7360 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:24:36 +0800
-Subject: [PATCH 69/82] Lyrics translation: honour provider translations, fix
- duet lines blocking it; settings highlight: one pulse, scroll to top under
- the header
+Subject: Lyrics translation: honour provider translations, fix duet lines
+ blocking it; settings highlight: one pulse, scroll to top under the header
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16274,8 +16255,8 @@ index fcf2694..ce512e9 100644
 From 4286cd4f9f31bcfa0f10815cc0a0093c374f5400 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:55:55 +0800
-Subject: [PATCH 70/82] Lyrics: keep the word sweep on the right line when
- translated lines are inserted
+Subject: Lyrics: keep the word sweep on the right line when translated lines
+ are inserted
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16345,8 +16326,7 @@ index 21f189c..62a6bfe 100644
 From c709ae9d7beaf710cf6129bb7d0f98100312c6da Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:18:20 +0800
-Subject: [PATCH 71/82] Lyrics: declare the list-change effect after
- currentLineIndex
+Subject: Lyrics: declare the list-change effect after currentLineIndex
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16398,8 +16378,8 @@ index 62a6bfe..98823dc 100644
 From 9a31fd6ec6c77313ebce5a85bad11869be5541dd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:43:52 +0800
-Subject: [PATCH 72/82] LyricsTranslator: retry non-Latin lines the batch left
- unchanged; do not cache passes with failed requests
+Subject: LyricsTranslator: retry non-Latin lines the batch left unchanged; do
+ not cache passes with failed requests
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16526,8 +16506,8 @@ index a12572c..9c964a2 100644
 From b4d626a8abb55415d2b8c15701edbf38103a585b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:46:02 +0800
-Subject: [PATCH 73/82] LyricsTranslator: throttle requests, longer backoff on
- 429, show translation before romanisation arrives
+Subject: LyricsTranslator: throttle requests, longer backoff on 429, show
+ translation before romanisation arrives
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16642,8 +16622,8 @@ index 98823dc..63a670b 100644
 From 5e757b36920084c4740d5c2653b44c18376a18b7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 17:26:54 +0800
-Subject: [PATCH 74/82] Local tab: pull down to rescan the scan folders without
- stopping playback
+Subject: Local tab: pull down to rescan the scan folders without stopping
+ playback
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -16825,8 +16805,8 @@ index e782829..67eb185 100644
 From a2cc08403edc77df9a00ac7cbafef9761eaa8ddb Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 22:30:53 +0800
-Subject: [PATCH 75/82] Discord: OuterTune icon and Deezer cover lookup for
- local songs; Stats: merge songs whose artists cover another version's
+Subject: Discord: OuterTune icon and Deezer cover lookup for local songs;
+ Stats: merge songs whose artists cover another version's
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -17074,8 +17054,8 @@ index e6e08ed..84c9f9c 100644
 From 4c49951a0a20f5148d0cec1d4568dd9198fabce4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 22:41:00 +0800
-Subject: [PATCH 76/82] Discord: use the OuterTune application ID; no large
- image falls back to its own icon
+Subject: Discord: use the OuterTune application ID; no large image falls back
+ to its own icon
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
@@ -17142,8 +17122,8 @@ index ac9e68e..03d8ab9 100644
 From f24a37899f97662ae4ae5662b4b32672b322eac6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 09:34:46 +0800
-Subject: [PATCH 77/82] Soulseek on Android: search source, downloads into the
- Local library, sharing, settings
+Subject: Soulseek on Android: search source, downloads into the Local library,
+ sharing, settings
 
 Vendors dev.sonora.protocol (devansharora18/sonora, AGPL-3.0, modified; same patched copy as the
 Windows app) and builds on it:
@@ -22643,8 +22623,8 @@ index 013593d..f218876 100644
 From b828f1401492ab36207ce8a603daad509165e356 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 09:39:39 +0800
-Subject: [PATCH 78/82] Soulseek results: sort menu (best match, quality,
- speed, size, queue, name)
+Subject: Soulseek results: sort menu (best match, quality, speed, size, queue,
+ name)
 
 A chip above the results opens a dropdown. Picking a sort shows it best first (smallest first for
 size, shortest queue for queue, A to Z for name); picking it again flips the arrow and the order.
@@ -22841,8 +22821,7 @@ index b7d893e..c472bae 100644
 From 2ff97bb8b632fb00231f262da87cc01931d1f270 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 12:00:00 +0800
-Subject: [PATCH 79/82] Soulseek: stop the start-up hook from being able to
- crash the app
+Subject: Soulseek: stop the start-up hook from being able to crash the app
 
 SoulseekManager.autoStart runs on every launch. It does nothing until a
 Soulseek account is saved and auto-connect or sharing is on, so the first
@@ -23020,8 +22999,8 @@ index b6e46a9..4325bcd 100644
 From 2548f646b9e317d77c53afe631d59dd882f84ae4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 18:33:31 +0800
-Subject: [PATCH 80/82] Soulseek: tab, per-screen default source, sort pill,
- speeds, auto-clear
+Subject: Soulseek: tab, per-screen default source, sort pill, speeds,
+ auto-clear
 
 - Soulseek can be a main tab (arrangement in Settings > Interface). Arriving opens the search bar on
   the Soulseek source; results and downloads stay on the page after the bar closes.
@@ -23646,8 +23625,8 @@ index f218876..1316017 100644
 From 76252c5b501e0b523dfd7b714bd753629270dfc7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 10:54:13 +0800
-Subject: [PATCH 81/82] Soulseek: UPnP port mapping, saved download queue,
- resumable downloads
+Subject: Soulseek: UPnP port mapping, saved download queue, resumable
+ downloads
 
 - UpnpPortMapper (pure JVM IGD client) opens the listening port on the router while signed in (Wi-Fi only), renews it, re-asks on network change and removes it on disconnect. Setting 'Open my port on the router (UPnP)' with a status line.
 - SoulseekSession.download(resume = true) continues from the partial file; boundPort exposed.
@@ -24342,8 +24321,8 @@ index 1ba7c01..21b9e34 100644
 From 1624291bffbf3ce61603b3391332901564a11995 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 12:20:59 +0800
-Subject: [PATCH 82/82] Soulseek tab layout fix, auto-reconnect, show-password
- toggle; download liked songs automatically
+Subject: Soulseek tab layout fix, auto-reconnect, show-password toggle;
+ download liked songs automatically
 
 - Soulseek tab: back to it no longer draws its content under the status bar (it keeps the search bar, so it must not drop the top inset).
 - Lost connection retries by itself (backing off to once a minute) when connect-at-start, sharing, or waiting downloads want it; cut-off downloads resume. Not retried after a rejected login.
@@ -24732,11 +24711,12 @@ index 507055b..522784b 100644
 -- 
 2.43.0
 
-From caea21aaba42ce0a967725e3c07c712fa346fe19 Mon Sep 17 00:00:00 2001
+
+From 0d556412921ef1ed3ebb943474c6c5056f9dea29 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 13:00:00 +0800
-Subject: [PATCH 83/83] Soulseek: stop two sign-ins fighting over the account; share
- folders resolve
+Subject: Soulseek: stop two sign-ins fighting over the account; share folders
+ resolve
 
 The log shows the server dropping the connection about sixteen seconds after
 sign-in, then signing in again two or three times within thirty seconds, and
@@ -25045,11 +25025,11 @@ index 21b9e34..01f4636 100644
 -- 
 2.43.0
 
-From 11c924836f1ee07606eb7ecf43882751bbe84936 Mon Sep 17 00:00:00 2001
+
+From fa917c572dc011b8424d057ffddc51998e5a6662 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 14:00:00 +0800
-Subject: [PATCH 84/84] Soulseek: keep a search running while the app is in the
- background
+Subject: Soulseek: keep a search running while the app is in the background
 
 A search lives in SoulseekManager, which outlives any screen, but Android
 freezes or ends the process of an app nobody is looking at, and the search
@@ -25297,6 +25277,412 @@ index 0000000..eb5fcd5
 +            android:foregroundServiceType="dataSync" />
 +    </application>
 +</manifest>
+-- 
+2.43.0
+
+
+From 60cce125f54ef759d68710274d3eb3aa47667b49 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:33:58 +0800
+Subject: Soulseek: show where a search is lost; ping the server; log server
+ notices
+
+- SoulseekSession.statsLine(): relays from the server, direct inbound peers, failed dials, answers read/unreadable. Shown in the search diagnostics line and written to the log after every search.
+- Unreadable search answers are now logged (they were dropped silently).
+- Server messages we do not handle are logged once per kind, and admin messages always (the server tells restricted or outdated clients that they cannot search).
+- Ping the server every 5 minutes, as other clients do.
+
+Not compiled on Android.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../utils/soulseek/SoulseekManager.kt         |  5 +-
+ .../dev/sonora/protocol/SoulseekSession.kt    | 56 ++++++++++++++++++-
+ 2 files changed, 58 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index 968d9ab..f5470c7 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -385,7 +385,8 @@ object SoulseekManager {
+ 
+     private fun diag() {
+         _diagnostics.value = "${responses.get()} users answered with ${filesSeen.get()} files  ·  " +
+-            "${peerEvents.get()} peer connection events  ·  ${answered.get()} searches of others answered"
++            "${peerEvents.get()} peer connection events  ·  ${answered.get()} searches of others answered" +
++            (session?.statsLine()?.let { "  ·  $it" } ?: "")
+     }
+ 
+     /**
+@@ -706,7 +707,7 @@ object SoulseekManager {
+                     }
+                 }
+                 _results.value = synchronized(all) { all.toList() }
+-                log("search finished with ${all.size} files from ${responses.get()} users")
++                log("search finished with ${all.size} files from ${responses.get()} users; ${active.statsLine()}")
+             } finally {
+                 active.stopSearch(token)
+                 _searching.value = false
+diff --git a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+index 01f4636..19ad68a 100644
+--- a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
++++ b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+@@ -205,6 +205,23 @@ class SoulseekSession(
+     private var server: ServerConnection? = null
+     private var listener: PeerListener? = null
+ 
++    private val relaysSeen = java.util.concurrent.atomic.AtomicInteger()
++    private val inboundSeen = java.util.concurrent.atomic.AtomicInteger()
++    private val dialsFailed = java.util.concurrent.atomic.AtomicInteger()
++    private val responsesParsed = java.util.concurrent.atomic.AtomicInteger()
++    private val responsesBroken = java.util.concurrent.atomic.AtomicInteger()
++    private val serverCodesSeen = java.util.concurrent.ConcurrentHashMap.newKeySet<Long>()
++
++    /**
++     * Where a search's answers are getting lost, in one line (OuterTune addition): relays the server
++     * handed us (peers that could not reach us), peers that reached us directly, dials of ours that
++     * failed, and answers that arrived whole or unreadable. Zero relays and zero inbound means the
++     * server is not passing our searches on at all.
++     */
++    fun statsLine(): String =
++        "relays ${relaysSeen.get()}, inbound ${inboundSeen.get()}, dials failed ${dialsFailed.get()}, " +
++            "answers ${responsesParsed.get()} read / ${responsesBroken.get()} unreadable"
++
+     /** The port the peer listener actually bound (0 until signed in). OuterTune addition, for UPnP. */
+     val boundPort: Int get() = listener?.boundPort ?: 0
+ 
+@@ -261,9 +278,27 @@ class SoulseekSession(
+         connection.startReading(::onServerMessage)
+ 
+         server = connection
++        startKeepAlive(connection)
+         return response
+     }
+ 
++    /** The server expects a Ping every few minutes from a client that is still there. */
++    private fun startKeepAlive(connection: ServerConnection) {
++        thread(name = "sonora-ping", isDaemon = true) {
++            while (!closed && server === connection) {
++                try {
++                    Thread.sleep(PING_INTERVAL_MS)
++                    if (closed || server !== connection) return@thread
++                    connection.send(PING_CODE, ByteArray(0))
++                } catch (_: InterruptedException) {
++                    return@thread
++                } catch (_: Exception) {
++                    return@thread
++                }
++            }
++        }
++    }
++
+     /**
+      * Reports how much we share.
+      *
+@@ -334,6 +369,16 @@ class SoulseekSession(
+                 // The server only embeds messages for branch roots, which a leaf should never be.
+                 onTrace("unexpected embedded distributed message; ignoring")
+             }
++
++            else -> {
++                // Anything we do not handle is worth a line once per kind: the server explains a
++                // restriction (an outdated client "cannot search or chat") in an admin message.
++                if (message.code == ADMIN_MESSAGE_CODE || serverCodesSeen.add(message.code)) {
++                    val text = runCatching { MessageReader(message.body).readString() }.getOrNull()
++                        ?.take(300)?.takeIf { s -> s.isNotBlank() && s.all { c -> !c.isISOControl() || c == '\n' } }
++                    onTrace("server message ${message.code}" + (text?.let { ": $it" } ?: " (${message.body.size} bytes)"))
++                }
++            }
+         }
+     }
+ 
+@@ -512,6 +557,7 @@ class SoulseekSession(
+     private fun handleConnectToPeer(body: ByteArray) {
+         // Untrusted: a malformed body must not end the session.
+         val address = runCatching { ConnectToPeer.parse(body) }.getOrNull() ?: return
++        relaysSeen.incrementAndGet()
+         onTrace("relay ${address.username} ${address.connectionType} ${address.ipAddress()}:${address.port}")
+ 
+         val executor = if (address.connectionType == PeerInit.TYPE_FILE) fileDials else dials
+@@ -521,6 +567,7 @@ class SoulseekSession(
+             } catch (e: Exception) {
+                 // Sockets closed by our own shutdown are not failures — without this guard the
+                 // trace is dominated by shutdown noise and says nothing about peer health.
++                dialsFailed.incrementAndGet()
+                 if (!closed) {
+                     // Common and expected: many peers are behind NAT themselves and their
+                     // advertised port is unreachable. Only connection *establishment* failures
+@@ -960,6 +1007,7 @@ class SoulseekSession(
+     }
+ 
+     private fun acceptPeer(session: PeerSession) {
++        inboundSeen.incrementAndGet()
+         onTrace("inbound ${session.username} ${session.connectionType}")
+ 
+         if (session.connectionType == PeerInit.TYPE_FILE) {
+@@ -992,11 +1040,14 @@ class SoulseekSession(
+                 // The body is untrusted, so a malformed one must not end the connection.
+                 val response = try {
+                     FileSearchResponse.parse(message.body)
+-                } catch (_: Exception) {
++                } catch (e: Exception) {
++                    responsesBroken.incrementAndGet()
++                    onTrace("unreadable search answer from ${session.username}: ${e.javaClass.simpleName}: ${e.message}")
+                     null
+                 }
+ 
+                 if (response != null) {
++                    responsesParsed.incrementAndGet()
+                     onTrace("results ${response.files.size} from ${session.username}")
+                     searches[response.token]?.invoke(response)
+                 }
+@@ -1119,6 +1170,9 @@ class SoulseekSession(
+          * Major version 177 is the value reserved for experimental development and testing
+          * (docs/protocol-scope.md), so this does not impersonate an established client.
+          */
++        private const val PING_CODE = 32L
++        private const val PING_INTERVAL_MS = 5 * 60 * 1000L
++        private const val ADMIN_MESSAGE_CODE = 66L
+         const val MAJOR_VERSION = 177
+         const val MINOR_VERSION = 1
+ 
+-- 
+2.43.0
+
+
+From 21e3976463fa1b8b094db77ef0de4f0a588d0c8b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 13:11:40 +0800
+Subject: Soulseek: keep downloads running in the background too
+
+The foreground service that kept a search alive now also runs while a download is being sent or waiting in the other user's queue, with a notification that says what is going on (search, downloads, percent). It stops when both are done. Started when a download is queued or retried from the app.
+
+Not compiled or run.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../utils/soulseek/SoulseekManager.kt         | 42 +++++++++++++++++++
+ .../utils/soulseek/SoulseekSearchService.kt   | 12 +++---
+ 2 files changed, 49 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index f5470c7..c88ef93 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -52,7 +52,10 @@ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.SupervisorJob
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.SharingStarted
+ import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.combine
++import kotlinx.coroutines.flow.stateIn
+ import kotlinx.coroutines.flow.asStateFlow
+ import kotlinx.coroutines.flow.update
+ import kotlinx.coroutines.isActive
+@@ -644,6 +647,43 @@ object SoulseekManager {
+     val searchBusy: StateFlow<Boolean> = _searchBusy.asStateFlow()
+     private val searchGeneration = AtomicInteger()
+ 
++    /**
++     * True while a search is running or a download is being sent or waiting in the other user's queue:
++     * the reasons to keep the process alive with a foreground service while the app is in the background.
++     * Downloads still waiting for a connection do not count, or a lost network would pin a notification.
++     */
++    val backgroundBusy: StateFlow<Boolean> by lazy {
++        combine(_searchBusy, _transfers) { searching, list ->
++            searching || list.any { it.phase == SlskPhase.QUEUED || it.phase == SlskPhase.RUNNING }
++        }.stateIn(scope, SharingStarted.Eagerly, false)
++    }
++
++    /** Title and text of the background notification. */
++    fun activitySummary(): Pair<String, String> {
++        val list = _transfers.value
++        val downloading = list.count { it.phase == SlskPhase.RUNNING }
++        val waiting = list.count { it.phase == SlskPhase.QUEUED }
++        return when {
++            _searchBusy.value && downloading + waiting > 0 -> "Soulseek" to (searchSummary() + " · " + downloadSummary(downloading, waiting))
++            _searchBusy.value -> "Searching Soulseek" to searchSummary()
++            else -> "Downloading from Soulseek" to downloadSummary(downloading, waiting)
++        }
++    }
++
++    private fun downloadSummary(downloading: Int, waiting: Int): String {
++        val running = _transfers.value.filter { it.phase == SlskPhase.RUNNING }
++        val done = running.sumOf { it.doneBytes }
++        val total = running.sumOf { it.totalBytes }
++        val percent = if (total > 0) " (${done * 100 / total}%)" else ""
++        return "$downloading downloading$percent, $waiting waiting in queues"
++    }
++
++    /** Keeps the process alive for a download started or retried while the app is in front. */
++    private fun keepAliveForDownloads() {
++        if (::app.isInitialized) runCatching { SoulseekSearchService.start(app) }
++            .onFailure { log("could not keep downloads running in the background: $it") }
++    }
++
+     /** One line for the background notification: what is being searched for and how it is going. */
+     fun searchSummary(): String = "\"${_query.value}\" · ${responses.get()} users, ${filesSeen.get()} files"
+ 
+@@ -733,6 +773,7 @@ object SoulseekManager {
+         if (exists) return
+         val id = synchronized(this) { nextId++ }
+         _transfers.update { it + SlskTransfer(id, result) }
++        keepAliveForDownloads()
+         scope.launch {
+             if (_state.value !is SlskState.Connected) connect()
+             pump()
+@@ -833,6 +874,7 @@ object SoulseekManager {
+ 
+     fun retry(id: Long) {
+         change(id) { if (it.phase == SlskPhase.FAILED) it.copy(phase = SlskPhase.WAITING, message = null, doneBytes = 0) else it }
++        keepAliveForDownloads()
+         scope.launch {
+             if (_state.value !is SlskState.Connected) connect()
+             pump()
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt
+index 4992b56..c49cbbf 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekSearchService.kt
+@@ -30,7 +30,7 @@ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
+ 
+ /**
+- * Keeps a Soulseek search running while the app is in the background.
++ * Keeps a Soulseek search or download running while the app is in the background.
+  *
+  * The search itself lives in [SoulseekManager], which outlives any screen, but Android freezes or
+  * ends the process of an app nobody is looking at, and the search with it. A foreground service,
+@@ -54,7 +54,9 @@ class SoulseekSearchService : Service() {
+         }
+         if (watcher?.isActive != true) {
+             watcher = scope.launch {
+-                while (isActive && SoulseekManager.searchBusy.value) {
++                // A download just started may not have reached the manager's state yet.
++                delay(1_500)
++                while (isActive && SoulseekManager.backgroundBusy.value) {
+                     runCatching { notificationManager().notify(NOTIFICATION_ID, build()) }
+                     delay(1_000)
+                 }
+@@ -73,7 +75,7 @@ class SoulseekSearchService : Service() {
+     private fun startInForeground() {
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+             notificationManager().createNotificationChannel(
+-                NotificationChannel(CHANNEL_ID, "Soulseek search", NotificationManager.IMPORTANCE_LOW),
++                NotificationChannel(CHANNEL_ID, "Soulseek searches and downloads", NotificationManager.IMPORTANCE_LOW),
+             )
+         }
+         val notification = build()
+@@ -94,8 +96,8 @@ class SoulseekSearchService : Service() {
+         )
+         return NotificationCompat.Builder(this, CHANNEL_ID)
+             .setSmallIcon(R.drawable.small_icon)
+-            .setContentTitle("Searching Soulseek")
+-            .setContentText(SoulseekManager.searchSummary())
++            .setContentTitle(SoulseekManager.activitySummary().first)
++            .setContentText(SoulseekManager.activitySummary().second)
+             .setContentIntent(open)
+             .setOngoing(true)
+             .setOnlyAlertOnce(true)
+-- 
+2.43.0
+
+
+From 28857485edf57a8ad1f7b1e1f4e5242be10c5f56 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 14:24:49 +0800
+Subject: Soulseek: stop stale dials starving a new search, extend window while
+ answers arrive
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../utils/soulseek/SoulseekManager.kt          |  8 +++++++-
+ .../dev/sonora/protocol/SoulseekSession.kt     | 18 +++++++++++++++++-
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+index c88ef93..1e5d14e 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/soulseek/SoulseekManager.kt
+@@ -737,10 +737,16 @@ object SoulseekManager {
+             try {
+                 // Results arrive in bursts of thousands; the screen gets a snapshot a few times a
+                 // second rather than one per answer.
++                // Runs the base window, then keeps going (up to double) while answers are still arriving.
+                 var waited = 0L
+-                while (waited < SEARCH_SECONDS * 1000L) {
++                var lastCount = -1
++                var lastChange = 0L
++                while (waited < SEARCH_SECONDS * 1000L ||
++                    (waited < SEARCH_SECONDS * 2000L && waited - lastChange < 6_000L)
++                ) {
+                     delay(400)
+                     waited += 400
++                    if (responses.get() != lastCount) { lastCount = responses.get(); lastChange = waited }
+                     diag()
+                     if (dirty.getAndSet(false)) {
+                         _results.value = synchronized(all) { all.toList() }
+diff --git a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+index 19ad68a..16dc56e 100644
+--- a/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
++++ b/app/src/main/java/dev/sonora/protocol/SoulseekSession.kt
+@@ -206,6 +206,7 @@ class SoulseekSession(
+     private var listener: PeerListener? = null
+ 
+     private val relaysSeen = java.util.concurrent.atomic.AtomicInteger()
++    private val relaysStale = java.util.concurrent.atomic.AtomicInteger()
+     private val inboundSeen = java.util.concurrent.atomic.AtomicInteger()
+     private val dialsFailed = java.util.concurrent.atomic.AtomicInteger()
+     private val responsesParsed = java.util.concurrent.atomic.AtomicInteger()
+@@ -219,7 +220,7 @@ class SoulseekSession(
+      * server is not passing our searches on at all.
+      */
+     fun statsLine(): String =
+-        "relays ${relaysSeen.get()}, inbound ${inboundSeen.get()}, dials failed ${dialsFailed.get()}, " +
++        "relays ${relaysSeen.get()} (${relaysStale.get()} expired unread), inbound ${inboundSeen.get()}, dials failed ${dialsFailed.get()}, " +
+             "answers ${responsesParsed.get()} read / ${responsesBroken.get()} unreadable"
+ 
+     /** The port the peer listener actually bound (0 until signed in). OuterTune addition, for UPnP. */
+@@ -337,6 +338,12 @@ class SoulseekSession(
+         val token = nextToken.getAndIncrement() and 0xFFFF_FFFFL
+         searches[token] = onResponse
+ 
++        // Relays still queued from an earlier search are for answers nobody is waiting for any more;
++        // left in place they eat the dial workers and starve this search's own peers.
++        val stale = dials.queue.size
++        dials.queue.clear()
++        if (stale > 0) onTrace("dropped $stale queued dials from the previous search")
++
+         connection.send(FileSearch.CODE, FileSearch.request(token, query))
+         return token
+     }
+@@ -561,7 +568,14 @@ class SoulseekSession(
+         onTrace("relay ${address.username} ${address.connectionType} ${address.ipAddress()}:${address.port}")
+ 
+         val executor = if (address.connectionType == PeerInit.TYPE_FILE) fileDials else dials
++        val queuedAt = System.currentTimeMillis()
++        val isFile = address.connectionType == PeerInit.TYPE_FILE
+         executor.execute {
++            // A search answer that waited out the whole window is useless; don't spend a worker on it.
++            if (!isFile && System.currentTimeMillis() - queuedAt > STALE_RELAY_MS) {
++                relaysStale.incrementAndGet()
++                return@execute
++            }
+             try {
+                 dialPeer(address) { session, message -> onPeerMessage(session, message) }
+             } catch (e: Exception) {
+@@ -1198,6 +1212,8 @@ class SoulseekSession(
+ 
+         private const val CONNECT_TIMEOUT_MS = 15_000
+ 
++        private const val STALE_RELAY_MS = 40_000L
++
+         /**
+          * Short, because a peer that does not accept quickly is not worth holding a worker for.
+          * Search produces thousands of relays and most of the work is simply reaching them.
 -- 
 2.43.0
 
