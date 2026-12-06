@@ -25939,3 +25939,31 @@ index d27b0ea..58fccf0 100644
 -- 
 2.43.0
 
+
+From a4cbef8e738734bdcd8991eef5ce53f401ffa107 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 13:33:56 +0800
+Subject: Folders: handle the Custom sort in the directory tree's sort
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ app/src/main/java/com/dd3boh/outertune/models/DirectoryTree.kt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/models/DirectoryTree.kt b/app/src/main/java/com/dd3boh/outertune/models/DirectoryTree.kt
+index 19c4993..21db8ed 100644
+--- a/app/src/main/java/com/dd3boh/outertune/models/DirectoryTree.kt
++++ b/app/src/main/java/com/dd3boh/outertune/models/DirectoryTree.kt
+@@ -189,6 +189,8 @@ class DirectoryTree(path: String, var culmSongs: CulmSongs) {
+                 FolderSongSortType.ARTIST -> it.artists.joinToString { artist -> artist.name }.lowercase()
+                 FolderSongSortType.PLAY_COUNT -> numberToAlpha((it.playCount?.fastSumBy { it.count })?.toLong() ?: 0L)
+                 FolderSongSortType.TRACK_NUMBER -> numberToAlpha(it.song.trackNumber?.toLong() ?: Long.MAX_VALUE)
++                // Folders have no order of their own to drag; by name is the nearest thing.
++                FolderSongSortType.CUSTOM -> it.song.title.lowercase()
+             }
+         }
+ 
+-- 
+2.43.0
+
