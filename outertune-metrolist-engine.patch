@@ -25967,3 +25967,228 @@ index 19c4993..21db8ed 100644
 -- 
 2.43.0
 
+
+From 6396caacc50979e1f808c76b738cd5e6a270fe67 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 18:53:37 +0800
+Subject: Local songs: the reorder lock is always shown; tapping it outside
+ Custom switches to Custom and unlocks
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../outertune/ui/screens/library/LocalScreen.kt   | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt
+index 7eb50be..e0ae8ab 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt
+@@ -253,13 +253,22 @@ fun LocalScreen(
+                 )
+ 
+                 // Beside the chips, against the right edge: whether the songs can be dragged.
+-                if (filter == LocalFilter.SONGS && customOrder && !isSearching) {
++                // Always there on the songs list: outside the Custom sort it is a locked padlock, and
++                // tapping it switches to the Custom sort and unlocks, so there is nothing to hunt for.
++                if (filter == LocalFilter.SONGS && !isSearching) {
+                     IconButton(
+-                        onClick = { orderLocked = !orderLocked },
++                        onClick = {
++                            if (!customOrder) {
++                                onSongSortTypeChange(FolderSongSortType.CUSTOM)
++                                orderLocked = false
++                            } else {
++                                orderLocked = !orderLocked
++                            }
++                        },
+                         modifier = Modifier.padding(horizontal = 6.dp)
+                     ) {
+                         Icon(
+-                            imageVector = if (orderLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
++                            imageVector = if (!customOrder || orderLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
+                             contentDescription = null
+                         )
+                     }
+-- 
+2.43.0
+
+
+From 7c00ccfc5a32100dc6c617c65bbc41b451d37bb9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 19:27:05 +0800
+Subject: Sort controls: rounded chip and highlighted pill menu instead of
+ radio buttons
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../outertune/ui/component/SortHeader.kt      | 107 ++++++++++--------
+ 1 file changed, 58 insertions(+), 49 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt b/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt
+index f7a0bb1..495dab3 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt
+@@ -9,37 +9,40 @@
+ 
+ package com.dd3boh.outertune.ui.component
+ 
+-import androidx.compose.foundation.clickable
+-import androidx.compose.foundation.interaction.MutableInteractionSource
+-import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.background
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.widthIn
++import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.rounded.ArrowDownward
+ import androidx.compose.material.icons.rounded.ArrowUpward
+-import androidx.compose.material.icons.rounded.RadioButtonChecked
+-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
++import androidx.compose.material.icons.rounded.SwapVert
++import androidx.compose.material3.AssistChip
++import androidx.compose.material3.AssistChipDefaults
+ import androidx.compose.material3.DropdownMenu
+ import androidx.compose.material3.DropdownMenuItem
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+-import androidx.compose.material3.ripple
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+-import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.unit.dp
+-import androidx.compose.ui.unit.sp
+-import com.dd3boh.outertune.constants.PlaylistSongSortType
+-import com.dd3boh.outertune.ui.component.button.ResizableIconButton
+ 
++/**
++ * The sort control: a rounded chip naming the current sort and its direction, opening a rounded menu
++ * in which the chosen sort is a highlighted pill - the look the Soulseek sort menu has - rather than
++ * a list of radio buttons. Choosing the sort already chosen turns its direction round.
++ */
+ @Composable
+ inline fun <reified T : Enum<T>> SortHeader(
+     sortType: T,
+@@ -50,62 +53,68 @@ inline fun <reified T : Enum<T>> SortHeader(
+     modifier: Modifier = Modifier,
+ ) {
+     var menuExpanded by remember { mutableStateOf(false) }
++    // A hand-ordered list has no direction to turn.
++    fun hasDirection(type: T) = type.name != "CUSTOM"
+ 
+-    Row(
+-        verticalAlignment = Alignment.CenterVertically,
+-        modifier = modifier.padding(vertical = 8.dp)
+-    ) {
+-        Text(
+-            text = stringResource(sortTypeText(sortType)),
+-            color = MaterialTheme.colorScheme.primary,
+-            style = MaterialTheme.typography.labelLarge,
+-            modifier = Modifier
+-                .clickable(
+-                    interactionSource = remember { MutableInteractionSource() },
+-                    indication = ripple(bounded = false)
+-                ) {
+-                    menuExpanded = !menuExpanded
++    Box(modifier = modifier.padding(vertical = 4.dp)) {
++        AssistChip(
++            onClick = { menuExpanded = true },
++            shape = RoundedCornerShape(50),
++            label = { Text(stringResource(sortTypeText(sortType)), maxLines = 1) },
++            leadingIcon = { Icon(Icons.Rounded.SwapVert, null, modifier = Modifier.size(18.dp)) },
++            trailingIcon = if (hasDirection(sortType)) {
++                {
++                    Icon(
++                        if (sortDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
++                        contentDescription = null,
++                        modifier = Modifier.size(16.dp),
++                    )
+                 }
+-                .padding(horizontal = 4.dp, vertical = 8.dp)
++            } else null,
++            colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
++            border = null,
+         )
+ 
++        // Stays open on a pick so the arrow can be seen turning; a tap outside closes it.
+         DropdownMenu(
+             expanded = menuExpanded,
+             onDismissRequest = { menuExpanded = false },
+-            modifier = Modifier.widthIn(min = 172.dp)
++            shape = RoundedCornerShape(28.dp),
++            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
++            tonalElevation = 6.dp,
++            shadowElevation = 12.dp,
++            modifier = Modifier.widthIn(min = 200.dp)
+         ) {
+             enumValues<T>().forEach { type ->
++                val selected = sortType == type
+                 DropdownMenuItem(
+                     text = {
+                         Text(
+                             text = stringResource(sortTypeText(type)),
+-                            fontSize = 16.sp,
+-                            fontWeight = FontWeight.Normal
+-                        )
+-                    },
+-                    trailingIcon = {
+-                        Icon(
+-                            imageVector = if (sortType == type) Icons.Rounded.RadioButtonChecked else Icons.Rounded.RadioButtonUnchecked,
+-                            contentDescription = null
++                            style = MaterialTheme.typography.bodyLarge,
++                            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
+                         )
+                     },
++                    trailingIcon = if (selected && hasDirection(type)) {
++                        {
++                            Icon(
++                                if (sortDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
++                                contentDescription = null,
++                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
++                                modifier = Modifier.size(20.dp),
++                            )
++                        }
++                    } else null,
+                     onClick = {
+-                        onSortTypeChange(type)
+-                        menuExpanded = false
+-                    }
++                        if (selected && hasDirection(type)) onSortDescendingChange(!sortDescending) else onSortTypeChange(type)
++                    },
++                    modifier = Modifier
++                        .padding(horizontal = 8.dp, vertical = 2.dp)
++                        .clip(RoundedCornerShape(20.dp))
++                        .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
+                 )
+             }
+-        }
+-
+-        if (sortType != PlaylistSongSortType.CUSTOM) {
+-            ResizableIconButton(
+-                icon = if (sortDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
+-                color = MaterialTheme.colorScheme.primary,
+-                modifier = Modifier
+-                    .size(32.dp)
+-                    .padding(8.dp),
+-                onClick = { onSortDescendingChange(!sortDescending) }
+-            )
++            Spacer(Modifier.size(4.dp))
+         }
+     }
+ }
+-- 
+2.43.0
+
