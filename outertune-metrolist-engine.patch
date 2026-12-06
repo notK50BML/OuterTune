@@ -25686,3 +25686,256 @@ index 19ad68a..16dc56e 100644
 -- 
 2.43.0
 
+
+From 9e80a35d2fc9e1b2fdce13b621825a7e6d7b5360 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 13:27:05 +0800
+Subject: Local music: custom order for the local songs list with a lock and
+ drag handles
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../outertune/constants/PreferenceKeys.kt     |  6 ++
+ .../dd3boh/outertune/constants/Settings.kt    |  5 +-
+ .../ui/screens/library/FolderScreen.kt        |  3 +
+ .../ui/screens/library/LocalScreen.kt         | 57 ++++++++++++++++++-
+ .../outertune/viewmodels/LibraryViewModels.kt | 17 ++++--
+ 5 files changed, 81 insertions(+), 7 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+index d48ad03..9fc6649 100644
+--- a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
++++ b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+@@ -515,6 +515,12 @@ val LocalPlaylistSortDescendingKey = booleanPreferencesKey("localPlaylistSortDes
+ 
+ val PlaylistEditLockKey = booleanPreferencesKey("playlistEditLock")
+ 
++/** The local songs' own order, as song ids one per line, for the Custom sort. */
++val LocalSongOrderKey = stringPreferencesKey("localSongOrder")
++
++/** Whether the Local songs list can be dragged into a new order; locked until asked otherwise. */
++val LocalSongOrderLockKey = booleanPreferencesKey("localSongOrderLock")
++
+ val SearchSourceKey = stringPreferencesKey("searchSource")
+ 
+ val VisitorDataKey = stringPreferencesKey("visitorData")
+diff --git a/app/src/main/java/com/dd3boh/outertune/constants/Settings.kt b/app/src/main/java/com/dd3boh/outertune/constants/Settings.kt
+index ab3fa67..1cc0516 100644
+--- a/app/src/main/java/com/dd3boh/outertune/constants/Settings.kt
++++ b/app/src/main/java/com/dd3boh/outertune/constants/Settings.kt
+@@ -322,7 +322,10 @@ enum class FolderSortType {
+ }
+ 
+ enum class FolderSongSortType {
+-    CREATE_DATE, MODIFIED_DATE, RELEASE_DATE, NAME, ARTIST, PLAY_COUNT, TRACK_NUMBER
++    CREATE_DATE, MODIFIED_DATE, RELEASE_DATE, NAME, ARTIST, PLAY_COUNT, TRACK_NUMBER,
++
++    /** The order the user dragged the local songs into - see LocalSongOrderKey. */
++    CUSTOM
+ }
+ 
+ enum class PlaylistSongSortType {
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/library/FolderScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/library/FolderScreen.kt
+index cdf93e4..ace8383 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/library/FolderScreen.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/library/FolderScreen.kt
+@@ -252,6 +252,8 @@ fun FolderScreen(
+                 FolderSongSortType.ARTIST -> it.artists.joinToString { artist -> artist.name }.lowercase()
+                 FolderSongSortType.PLAY_COUNT -> numberToAlpha((it.playCount?.fastSumBy { it.count })?.toLong() ?: 0L)
+                 FolderSongSortType.TRACK_NUMBER -> numberToAlpha(it.song.trackNumber?.toLong() ?: Long.MAX_VALUE)
++                // Folders have no order of their own to drag; by name is the nearest thing.
++                FolderSongSortType.CUSTOM -> it.song.title.lowercase()
+             }
+         }
+         // sort folders
+@@ -388,6 +390,7 @@ fun FolderScreen(
+                                     FolderSongSortType.ARTIST -> R.string.sort_by_artist
+                                     FolderSongSortType.PLAY_COUNT -> R.string.sort_by_play_count
+                                     FolderSongSortType.TRACK_NUMBER -> R.string.sort_by_track_number
++                                    FolderSongSortType.CUSTOM -> R.string.sort_by_custom
+                                 }
+                             }
+                         )
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt
+index 67eb185..7eb50be 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/library/LocalScreen.kt
+@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateListOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberCoroutineScope
+@@ -115,6 +116,14 @@ import com.dd3boh.outertune.ui.component.SortHeader
+ import com.dd3boh.outertune.ui.component.button.IconButton
+ import com.dd3boh.outertune.ui.component.items.SongGridItem
+ import com.dd3boh.outertune.ui.component.items.SongListItem
++import androidx.compose.material.icons.rounded.Lock
++import androidx.compose.material.icons.rounded.LockOpen
++import com.dd3boh.outertune.constants.LocalSongOrderKey
++import com.dd3boh.outertune.constants.LocalSongOrderLockKey
++import com.dd3boh.outertune.db.entities.Song
++import com.dd3boh.outertune.extensions.move
++import sh.calvin.reorderable.ReorderableItem
++import sh.calvin.reorderable.rememberReorderableLazyListState
+ import com.dd3boh.outertune.utils.rememberEnumPreference
+ import com.dd3boh.outertune.utils.rememberPreference
+ import com.dd3boh.outertune.viewmodels.LocalLibraryViewModel
+@@ -167,6 +176,14 @@ fun LocalScreen(
+     val searchTab = Screens.hasSearchTab(enabledTabs)
+ 
+     val songs by viewModel.localSongs.collectAsState()
++
++    // Custom order: the list the user drags, and the lock that keeps it from being dragged by accident.
++    val customOrder = songSortType == FolderSongSortType.CUSTOM
++    var orderLocked by rememberPreference(LocalSongOrderLockKey, defaultValue = true)
++    var savedOrder by rememberPreference(LocalSongOrderKey, defaultValue = "")
++    // Rebuilt when the saved list changes; dragging moves entries in it, and the new order is saved when the drag ends.
++    val mutableSongs = remember(songs) { mutableStateListOf<Song>().apply { songs?.let { addAll(it) } } }
++    var songsMoved by remember { mutableStateOf(false) }
+     val albums by viewModel.localAlbums.collectAsState()
+     val artists by viewModel.localArtists.collectAsState()
+     val playlists by viewModel.localPlaylists.collectAsState()
+@@ -174,6 +191,20 @@ fun LocalScreen(
+     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
+ 
+     val lazyListState = rememberLazyListState()
++    // Two items sit above the songs in the list: the chips and the header.
++    val songsHeaderItems = 2
++    val reorderableState = rememberReorderableLazyListState(lazyListState = lazyListState) { from, to ->
++        if (to.index >= songsHeaderItems && from.index >= songsHeaderItems) {
++            mutableSongs.move(from.index - songsHeaderItems, to.index - songsHeaderItems)
++            songsMoved = true
++        }
++    }
++    LaunchedEffect(reorderableState.isAnyItemDragging) {
++        if (!reorderableState.isAnyItemDragging && songsMoved) {
++            songsMoved = false
++            savedOrder = mutableSongs.joinToString("\n") { it.id }
++        }
++    }
+     val lazyGridState = rememberLazyGridState()
+ 
+     // search
+@@ -221,6 +252,19 @@ fun LocalScreen(
+                     modifier = Modifier.weight(1f)
+                 )
+ 
++                // Beside the chips, against the right edge: whether the songs can be dragged.
++                if (filter == LocalFilter.SONGS && customOrder && !isSearching) {
++                    IconButton(
++                        onClick = { orderLocked = !orderLocked },
++                        modifier = Modifier.padding(horizontal = 6.dp)
++                    ) {
++                        Icon(
++                            imageVector = if (orderLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
++                            contentDescription = null
++                        )
++                    }
++                }
++
+                 if (searchTab) HomeShortcutIcons(navController)
+             }
+ 
+@@ -302,6 +346,7 @@ fun LocalScreen(
+                         FolderSongSortType.ARTIST -> R.string.sort_by_artist
+                         FolderSongSortType.PLAY_COUNT -> R.string.sort_by_play_count
+                         FolderSongSortType.TRACK_NUMBER -> R.string.sort_by_track_number
++                        FolderSongSortType.CUSTOM -> R.string.sort_by_custom
+                     }
+                 }
+             )
+@@ -526,7 +571,8 @@ fun LocalScreen(
+                                 songHeaderContent()
+                             }
+ 
+-                            songs?.let { songs ->
++                            // The dragged copy while the order is custom, so a drag shows as it happens.
++                            songs?.let { loaded -> if (customOrder) mutableSongs.toList() else loaded }?.let { songs ->
+                                 if (songs.isEmpty()) {
+                                     item {
+                                         EmptyPlaceholder(
+@@ -542,6 +588,11 @@ fun LocalScreen(
+                                     key = { _, item -> item.id },
+                                     contentType = { _, _ -> CONTENT_TYPE_SONG }
+                                 ) { index, song ->
++                                    ReorderableItem(
++                                        state = reorderableState,
++                                        key = song.id,
++                                        enabled = customOrder && !orderLocked
++                                    ) {
+                                     SongListItem(
+                                         song = song,
+                                         navController = navController,
+@@ -562,10 +613,12 @@ fun LocalScreen(
+                                                 )
+                                             )
+                                         },
++                                        dragHandleModifier = if (customOrder && !orderLocked) Modifier.draggableHandle() else null,
+                                         modifier = Modifier
+                                             .fillMaxWidth()
+-                                            .animateItem()
++                                            .background(MaterialTheme.colorScheme.background)
+                                     )
++                                    }
+                                 }
+                             }
+                         }
+diff --git a/app/src/main/java/com/dd3boh/outertune/viewmodels/LibraryViewModels.kt b/app/src/main/java/com/dd3boh/outertune/viewmodels/LibraryViewModels.kt
+index d27b0ea..58fccf0 100644
+--- a/app/src/main/java/com/dd3boh/outertune/viewmodels/LibraryViewModels.kt
++++ b/app/src/main/java/com/dd3boh/outertune/viewmodels/LibraryViewModels.kt
+@@ -40,6 +40,7 @@ import com.dd3boh.outertune.constants.LocalArtistSortDescendingKey
+ import com.dd3boh.outertune.constants.LocalArtistSortTypeKey
+ import com.dd3boh.outertune.constants.LocalPlaylistSortDescendingKey
+ import com.dd3boh.outertune.constants.LocalPlaylistSortTypeKey
++import com.dd3boh.outertune.constants.LocalSongOrderKey
+ import com.dd3boh.outertune.constants.LocalSongSortDescendingKey
+ import com.dd3boh.outertune.constants.LocalSongSortTypeKey
+ import com.dd3boh.outertune.constants.PlaylistFilter
+@@ -140,12 +141,13 @@ class LocalLibraryViewModel @Inject constructor(
+         database.allLocalSongsFlow(),
+         context.dataStore.data
+             .map {
+-                it[LocalSongSortTypeKey].toEnum(FolderSongSortType.TRACK_NUMBER) to
+-                        (it[LocalSongSortDescendingKey] == true)
++                val type = it[LocalSongSortTypeKey].toEnum(FolderSongSortType.TRACK_NUMBER)
++                // The saved order only matters (and only re-sorts the list) for the Custom sort.
++                Triple(type, it[LocalSongSortDescendingKey] == true, if (type == FolderSongSortType.CUSTOM) it[LocalSongOrderKey].orEmpty() else "")
+             }
+             .distinctUntilChanged()
+-    ) { songs, (sortType, descending) ->
+-        sortLocalSongs(songs, sortType, descending)
++    ) { songs, (sortType, descending, order) ->
++        sortLocalSongs(songs, sortType, descending, order)
+     }.stateIn(viewModelScope, SharingStarted.Lazily, null)
+ 
+     val localAlbums: StateFlow<List<Album>?> = context.dataStore.data
+@@ -209,7 +211,13 @@ class LocalLibraryViewModel @Inject constructor(
+         songs: List<Song>,
+         sortType: FolderSongSortType,
+         descending: Boolean,
++        order: String = "",
+     ): List<Song> {
++        if (sortType == FolderSongSortType.CUSTOM) {
++            // Songs the user has placed keep their places; new ones follow, as they were found.
++            val place = order.lineSequence().filter { it.isNotEmpty() }.withIndex().associate { (i, id) -> id to i }
++            return songs.sortedBy { place[it.id] ?: Int.MAX_VALUE }
++        }
+         val sorted = songs.sortedBy {
+             when (sortType) {
+                 FolderSongSortType.CREATE_DATE -> numberToAlpha(it.song.inLibrary?.toEpochSecond(ZoneOffset.UTC) ?: -1L)
+@@ -219,6 +227,7 @@ class LocalLibraryViewModel @Inject constructor(
+                 FolderSongSortType.ARTIST -> it.artists.joinToString { artist -> artist.name }.lowercase()
+                 FolderSongSortType.PLAY_COUNT -> numberToAlpha((it.playCount?.sumOf { pc -> pc.count })?.toLong() ?: 0L)
+                 FolderSongSortType.TRACK_NUMBER -> numberToAlpha(it.song.trackNumber?.toLong() ?: Long.MAX_VALUE)
++                FolderSongSortType.CUSTOM -> ""
+             }
+         }
+         return if (descending) sorted.reversed() else sorted
+-- 
+2.43.0
+
