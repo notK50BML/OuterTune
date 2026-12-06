@@ -26192,3 +26192,59 @@ index f7a0bb1..495dab3 100644
 -- 
 2.43.0
 
+
+From ec2c6d2a09f3b66fdc17176a7b1ab7ed47adba27 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 19:34:35 +0800
+Subject: SortHeader: no local function inside the inline composable
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../java/com/dd3boh/outertune/ui/component/SortHeader.kt | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt b/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt
+index 495dab3..b0a3392 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/component/SortHeader.kt
+@@ -53,8 +53,7 @@ inline fun <reified T : Enum<T>> SortHeader(
+     modifier: Modifier = Modifier,
+ ) {
+     var menuExpanded by remember { mutableStateOf(false) }
+-    // A hand-ordered list has no direction to turn.
+-    fun hasDirection(type: T) = type.name != "CUSTOM"
++    // A hand-ordered list ("CUSTOM") has no direction to turn.
+ 
+     Box(modifier = modifier.padding(vertical = 4.dp)) {
+         AssistChip(
+@@ -62,7 +61,7 @@ inline fun <reified T : Enum<T>> SortHeader(
+             shape = RoundedCornerShape(50),
+             label = { Text(stringResource(sortTypeText(sortType)), maxLines = 1) },
+             leadingIcon = { Icon(Icons.Rounded.SwapVert, null, modifier = Modifier.size(18.dp)) },
+-            trailingIcon = if (hasDirection(sortType)) {
++            trailingIcon = if (sortType.name != "CUSTOM") {
+                 {
+                     Icon(
+                         if (sortDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
+@@ -95,7 +94,7 @@ inline fun <reified T : Enum<T>> SortHeader(
+                             color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
+                         )
+                     },
+-                    trailingIcon = if (selected && hasDirection(type)) {
++                    trailingIcon = if (selected && type.name != "CUSTOM") {
+                         {
+                             Icon(
+                                 if (sortDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
+@@ -106,7 +105,7 @@ inline fun <reified T : Enum<T>> SortHeader(
+                         }
+                     } else null,
+                     onClick = {
+-                        if (selected && hasDirection(type)) onSortDescendingChange(!sortDescending) else onSortTypeChange(type)
++                        if (selected && type.name != "CUSTOM") onSortDescendingChange(!sortDescending) else onSortTypeChange(type)
+                     },
+                     modifier = Modifier
+                         .padding(horizontal = 8.dp, vertical = 2.dp)
+-- 
+2.43.0
+
