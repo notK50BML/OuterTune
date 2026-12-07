@@ -26248,3 +26248,525 @@ index 495dab3..b0a3392 100644
 -- 
 2.43.0
 
+From dab46608a5a6e3d1ae75b9cf6b6246829aaf7f70 Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 20:13:42 +0800
+Subject: [PATCH 1/2] Soulseek: the real bird logo, monochrome, for tab, search
+ source and settings
+
+---
+ .../com/dd3boh/outertune/ui/icons/AppIcons.kt | 62 +++++++++++++++++++
+ .../dd3boh/outertune/ui/screens/Screens.kt    |  4 +-
+ .../ui/screens/search/SearchScreen.kt         |  4 +-
+ .../ui/screens/settings/SettingsScreen.kt     |  4 +-
+ .../ui/screens/settings/SoulseekSettings.kt   |  4 +-
+ 5 files changed, 70 insertions(+), 8 deletions(-)
+ create mode 100644 app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt b/app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt
+new file mode 100644
+index 000000000..01e0b8c63
+--- /dev/null
++++ b/app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt
+@@ -0,0 +1,62 @@
++/*
++ * Copyright (C) 2026 OuterTune Project
++ *
++ * SPDX-License-Identifier: GPL-3.0
++ */
++
++package com.dd3boh.outertune.ui.icons
++
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.SolidColor
++import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.graphics.vector.PathParser
++import androidx.compose.ui.unit.dp
++
++/**
++ * OuterTune's own icons that are not part of the Material set.
++ *
++ * Each is a single filled path, filled white so that it takes the surrounding tint exactly like a
++ * Material icon: nav bars and preference rows colour an [ImageVector] with the current content
++ * colour, and a white fill means that tint is the only colour the glyph gets.
++ */
++object AppIcons {
++
++    /**
++     * The Soulseek bird, marking the Soulseek tab, the Soulseek search source and the Soulseek
++     * settings.
++     *
++     * The shape is the Soulseek logo from the selfh.st icon set (CC BY 4.0,
++     * github.com/selfhst/icons), reduced to its single outline path. The original carries a blue
++     * gradient fill, but every place this icon appears tints it to match the UI (the selected nav
++     * tab, settings rows), so the gradient is dropped and only the silhouette is kept - the same
++     * monochrome treatment the desktop build gives it. The source SVG is on a 512x512 viewport,
++     * which is kept here as-is rather than rescaled.
++     */
++    val soulseek: ImageVector = ImageVector.Builder(
++        name = "Soulseek",
++        defaultWidth = 24.dp,
++        defaultHeight = 24.dp,
++        viewportWidth = 512f,
++        viewportHeight = 512f,
++    ).apply {
++        addPath(
++            PathParser().parsePathString(SOULSEEK_PATH).toNodes(),
++            fill = SolidColor(Color.White),
++        )
++    }.build()
++
++    private const val SOULSEEK_PATH =
++        "M288.6 186.8c-4.3 23.1 30.3 30.3 30.3 30.3s21.6 5.8 87.9-31.7 96.6-69.2 96.6-69.2" +
++        "l-10.1 23.1 15.9-1.4L499 158h13l-15.9 23 7.2 4.3-18.7 20.2 4.3 8.6s-28.8 36-62 60.5" +
++        "-49 43.2-115.3 80.7C278.5 403 158.8 499.6 158.8 499.6l4.3-23.1s-13 4.3-38.9 15.9" +
++        "c-1.4-11.5 7.2-21.6 7.2-21.6s-4.3 4.3-41.8 15.9c10.1-17.3 18.7-24.5 18.7-24.5" +
++        "s-18.7 4.3-38.9 10.1c1.4-20.2 44.7-37.5 44.7-37.5s-11.5 5.8-34.6 5.8c23.1-28.8" +
++        " 100.9-59.1 100.9-59.1s25.9-27.4 4.3-34.6-30.3 1.4-30.3 1.4-17.3-5.8-36-14.4" +
++        "-50.4-39-50.4-39L0.2 214.2s-2.9-10.1 11.5-10.1C1.7 192.6 0.2 182.5 0.2 182.5" +
++        "L6 172.4v-15.9s-5.8-14.4 14.4-5.8c-13-7.2-8.6-23.1-11.5-43.2 10.1 30.3 54.8 66.3" +
++        " 54.8 66.3s4.3 7.2 51.9 27.4 103.8 15.9 103.8 15.9-1.4-1.4 2.9-14.4-15.9-10.1" +
++        "-20.2-37.5c7.2-38.9-40.4-57.7-40.4-57.7s10.1-7.2 21.6-5.8-23.1-13-17.3-15.9" +
++        " 20.2 5.8 20.2 5.8l-15.9-11.5s1.4-2.9 14.4-1.4c13 1.4-2.9-7.2-11.5-18.7 13-5.8" +
++        " 11.5 5.8 20.2 5.8-1.4-11.5-17.3-27.4-17.3-27.4s21.6 5.8 27.4 14.4c-2.9-13" +
++        "-17.3-40.4-17.3-40.4s31.7 7.2 47.6 23.1l64.9 64.9 37.5 69.2-25.9 5.8 11.5 28.8z"
++}
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt
+index 0222d21b0..f31170b43 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt
+@@ -13,7 +13,6 @@ import androidx.annotation.StringRes
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.automirrored.rounded.QueueMusic
+ import androidx.compose.material.icons.rounded.Album
+-import androidx.compose.material.icons.rounded.CloudDownload
+ import androidx.compose.material.icons.rounded.Folder
+ import androidx.compose.material.icons.rounded.Home
+ import androidx.compose.material.icons.rounded.LibraryMusic
+@@ -25,6 +24,7 @@ import androidx.compose.material.icons.rounded.Search
+ import androidx.compose.runtime.Immutable
+ import androidx.compose.ui.graphics.vector.ImageVector
+ import com.dd3boh.outertune.R
++import com.dd3boh.outertune.ui.icons.AppIcons
+ 
+ @Immutable
+ sealed class Screens(
+@@ -52,7 +52,7 @@ sealed class Screens(
+      * Soulseek as a tab, like Search: arriving opens the search bar on the Soulseek source, and the
+      * results and downloads stay on the page when the bar is closed.
+      */
+-    data object Soulseek : Screens(R.string.soulseek_title, Icons.Rounded.CloudDownload, "soulseek_tab")
++    data object Soulseek : Screens(R.string.soulseek_title, AppIcons.soulseek, "soulseek_tab")
+ 
+     enum class LibraryFilter {
+         ALL, ALBUMS, ARTISTS, PLAYLISTS, SONGS, FOLDERS
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt
+index 7a36b3fbf..bb6c09bd9 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt
+@@ -32,7 +32,6 @@ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+ import androidx.compose.material.icons.automirrored.rounded.TrendingUp
+ import androidx.compose.material.icons.rounded.Close
+-import androidx.compose.material.icons.rounded.CloudDownload
+ import androidx.compose.material.icons.rounded.Language
+ import androidx.compose.material.icons.rounded.Mic
+ import androidx.compose.material.icons.rounded.LibraryMusic
+@@ -96,6 +95,7 @@ import com.dd3boh.outertune.constants.UpdateAvailableKey
+ import com.dd3boh.outertune.db.entities.SearchHistory
+ import com.dd3boh.outertune.extensions.tabMode
+ import com.dd3boh.outertune.ui.component.AccountAvatar
++import com.dd3boh.outertune.ui.icons.AppIcons
+ import com.dd3boh.outertune.ui.component.InputFieldHeight
+ import com.dd3boh.outertune.ui.component.SearchBar
+ import com.dd3boh.outertune.ui.component.SearchBarHorizontalPadding
+@@ -350,7 +350,7 @@ fun SearchBarContainer(
+                             imageVector = when (searchSource) {
+                                 SearchSource.LOCAL -> Icons.Rounded.LibraryMusic
+                                 SearchSource.ONLINE -> Icons.Rounded.Language
+-                                SearchSource.SOULSEEK -> Icons.Rounded.CloudDownload
++                                SearchSource.SOULSEEK -> AppIcons.soulseek
+                             },
+                             contentDescription = null
+                         )
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt
+index 16426d54f..dec004e82 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt
+@@ -26,7 +26,6 @@ import androidx.compose.material.icons.rounded.SystemUpdate
+ import androidx.compose.material.icons.rounded.Lyrics
+ import androidx.compose.material.icons.rounded.Palette
+ import androidx.compose.material.icons.rounded.Cast
+-import androidx.compose.material.icons.rounded.CloudDownload
+ import androidx.compose.material.icons.rounded.PlayArrow
+ import androidx.compose.material.icons.rounded.PrivacyTip
+ import androidx.compose.material.icons.rounded.CloudSync
+@@ -68,6 +67,7 @@ import com.dd3boh.outertune.ui.component.BackButton
+ import com.dd3boh.outertune.ui.component.ColumnWithContentPadding
+ import com.dd3boh.outertune.ui.component.PreferenceEntry
+ import com.dd3boh.outertune.ui.component.button.IconButton
++import com.dd3boh.outertune.ui.icons.AppIcons
+ import com.dd3boh.outertune.ui.utils.backToMain
+ import com.dd3boh.outertune.utils.rememberPreference
+ 
+@@ -156,7 +156,7 @@ fun SettingsScreen(
+             PreferenceEntry(
+                 title = { Text(stringResource(R.string.soulseek_title)) },
+                 description = stringResource(R.string.soulseek_summary),
+-                icon = { Icon(Icons.Rounded.CloudDownload, null) },
++                icon = { Icon(AppIcons.soulseek, null) },
+                 onClick = { navController.navigate("settings/soulseek") }
+             )
+             PreferenceEntry(
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
+index 76e4a64c3..6f07e0d27 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
+@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.rounded.AccountCircle
+ import androidx.compose.material.icons.rounded.Add
+ import androidx.compose.material.icons.rounded.CleaningServices
+-import androidx.compose.material.icons.rounded.CloudDownload
+ import androidx.compose.material.icons.rounded.Close
+ import androidx.compose.material.icons.rounded.ContentCopy
+ import androidx.compose.material.icons.rounded.Folder
+@@ -80,6 +79,7 @@ import com.dd3boh.outertune.ui.component.ColumnWithContentPadding
+ import com.dd3boh.outertune.ui.component.PreferenceEntry
+ import com.dd3boh.outertune.ui.component.PreferenceGroupTitle
+ import com.dd3boh.outertune.ui.component.SwitchPreference
++import com.dd3boh.outertune.ui.icons.AppIcons
+ import com.dd3boh.outertune.utils.rememberPreference
+ import com.dd3boh.outertune.utils.scanners.stringFromUriList
+ import com.dd3boh.outertune.utils.scanners.uriIsWithin
+@@ -239,7 +239,7 @@ fun SoulseekSettings(
+             SwitchPreference(
+                 title = { Text("Connect when the app starts") },
+                 description = "Needed to stay reachable for others. Switched on automatically while sharing.",
+-                icon = { Icon(Icons.Rounded.CloudDownload, null) },
++                icon = { Icon(AppIcons.soulseek, null) },
+                 checked = autoConnect || shareEnabled,
+                 isEnabled = hasAccount && !shareEnabled,
+                 onCheckedChange = onAutoConnectChange,
+-- 
+2.53.0
+
+
+From 80d407bb6c1dc71e51c66050e9bd6bf4748b6e4c Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 20:13:48 +0800
+Subject: [PATCH 2/2] ReplayGain: two-way -14 LUFS equalisation replaces
+ one-way normalisation
+
+---
+ .../com/dd3boh/outertune/audio/ReplayGain.kt  |  41 ++++
+ .../dd3boh/outertune/playback/MusicService.kt |  22 +-
+ .../ui/screens/settings/AutoEqMatchDialog.kt  | 188 ++++++++++++++++++
+ app/src/main/res/values/strings.xml           |   2 +-
+ 4 files changed, 244 insertions(+), 9 deletions(-)
+ create mode 100644 app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
+ create mode 100644 app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt b/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
+new file mode 100644
+index 000000000..0da196a01
+--- /dev/null
++++ b/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
+@@ -0,0 +1,41 @@
++/*
++ * Copyright (C) 2026 OuterTune Project
++ *
++ * SPDX-License-Identifier: GPL-3.0
++ */
++
++package com.dd3boh.outertune.audio
++
++/**
++ * ReplayGain loudness equalisation, replacing the old one-way "audio normalisation".
++ *
++ * The old rule took a stream's loudness figure and only ever turned a loud track down. ReplayGain
++ * instead aims every track at a fixed reference - 89 dB SPL, about -14 LUFS - which means quiet
++ * tracks are boosted as well as loud ones cut. The gain is a single constant per track, so applying
++ * it is lossless: a pure scalar multiply, no dynamics touched.
++ */
++object ReplayGain {
++
++    /** ReplayGain's reference loudness: 89 dB SPL, about -14 LUFS. */
++    const val REFERENCE_LUFS = -14.0
++
++    /**
++     * Cap on a boost. A stream carries no peak figure, so there is no hard ceiling for how far a
++     * quiet track may be raised; +6 dB keeps the boost modest and leaves the output limiter (in the
++     * equaliser chain) to catch whatever still approaches full scale.
++     */
++    const val MAX_BOOST_DB = 6.0
++
++    /** Cap on a cut, so a pathologically loud figure cannot silence the track. */
++    const val MAX_CUT_DB = 30.0
++
++    /**
++     * The per-track gain for a stream whose loudness is known as decibels over YouTube's own
++     * reference (positive = louder than it). That reference sits at about -14 LUFS, so the track's
++     * loudness in LUFS is `REFERENCE_LUFS + loudnessOverReferenceDb`, and the ReplayGain gain to the
++     * reference is simply its negative: negative (a cut) for loud tracks, positive (a boost) for
++     * quiet ones.
++     */
++    fun streamGainDb(loudnessOverReferenceDb: Double): Double =
++        (-loudnessOverReferenceDb).coerceIn(-MAX_CUT_DB, MAX_BOOST_DB)
++}
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index c92b8f575..9704c3e2a 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -85,6 +85,7 @@ import com.dd3boh.outertune.constants.DiscordTokenKey
+ import com.dd3boh.outertune.audio.EqualizerAudioProcessor
+ import com.dd3boh.outertune.audio.LimitedAudioProcessorChain
+ import com.dd3boh.outertune.audio.PostPitchLimiter
++import com.dd3boh.outertune.audio.ReplayGain
+ import com.dd3boh.outertune.constants.EqualizerSettingsKey
+ import com.dd3boh.outertune.audio.HarmonicExciter
+ import com.dd3boh.outertune.constants.AudioUpscaling
+@@ -931,21 +932,26 @@ class MusicService : MediaLibraryService(),
+             ) { format, normalizeAudio ->
+                 format to normalizeAudio
+             }.collectLatest(scope) { (format, normalizeAudio) ->
++                // ReplayGain rather than one-way normalisation: the stream's loudness figure, taken
++                // against the -14 LUFS reference, gives a gain that cuts loud tracks and boosts
++                // quiet ones (boosts capped - a stream carries no peak figure, so a boost has no
++                // hard ceiling of its own).
+                 val factor = if (normalizeAudio && format?.loudnessDb != null) {
+-                    min(10f.pow(-format.loudnessDb.toFloat() / 20), 1f)
++                    10f.pow(ReplayGain.streamGainDb(format.loudnessDb!!).toFloat() / 20f)
+                 } else {
+                     1f
+                 }
+                 // Whoever applies it, it is applied exactly once.
+                 //
+-                // With the equaliser on, the attenuation is handed to the processor so a boost can
+-                // be spent into it - see EqualizerAudioProcessor.normalisationDb - and the volume
+-                // stage is left at unity. With the equaliser off there is nothing to spend it on,
+-                // and doing it at the volume stage costs nothing where doing it in the processor
+-                // would mean touching every sample of every track just to multiply it by a
+-                // constant.
++                // With the equaliser on, a cut is handed to the processor so a boost can be spent
++                // into it - see EqualizerAudioProcessor.normalisationDb - and the volume stage is
++                // left at unity. A boost cannot go there (the processor takes attenuation only), so
++                // it stays at the volume stage, as does everything when the equaliser is off: there
++                // is nothing to spend a cut into, and doing it at the volume stage costs nothing
++                // where doing it in the processor would mean touching every sample of every track
++                // just to multiply it by a constant.
+                 val normalisationDb = -20f * log10(factor.coerceAtLeast(1e-6f))
+-                if (equalizerEnabled.value) {
++                if (equalizerEnabled.value && normalisationDb > 0f) {
+                     equalizerAudioProcessor.setNormalisation(normalisationDb)
+                     normalizeFactor.value = 1f
+                 } else {
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt
+new file mode 100644
+index 000000000..87e4b5b72
+--- /dev/null
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt
+@@ -0,0 +1,188 @@
++/*
++ * Copyright (C) 2026 OuterTune Project
++ *
++ * SPDX-License-Identifier: GPL-3.0
++ */
++
++package com.dd3boh.outertune.ui.screens.settings
++
++import androidx.compose.foundation.clickable
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.heightIn
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.lazy.LazyColumn
++import androidx.compose.foundation.lazy.items
++import androidx.compose.foundation.text.KeyboardOptions
++import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.rounded.Search
++import androidx.compose.material3.CircularProgressIndicator
++import androidx.compose.material3.Icon
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.OutlinedTextField
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberCoroutineScope
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.res.stringResource
++import androidx.compose.ui.text.input.ImeAction
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.dp
++import com.dd3boh.outertune.R
++import com.dd3boh.outertune.audio.AutoEqMatch
++import com.dd3boh.outertune.models.EqualizerSettings
++import com.dd3boh.outertune.ui.dialog.DefaultDialog
++import com.dd3boh.outertune.utils.AutoEqRepository
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * "Make these headphones sound like those": pick the headphones in use, then the ones to imitate,
++ * and the difference between their AutoEQ corrections is fitted to a curve (see [AutoEqMatch]).
++ * [onApply] gets that curve, with the fit's leftover error in dB so it can be shown.
++ */
++@Composable
++fun AutoEqMatchDialog(onApply: (EqualizerSettings) -> Unit, onDismiss: () -> Unit) {
++    val context = LocalContext.current
++    val detected = remember { connectedHeadphoneName(context) }
++    var step by remember { mutableStateOf(0) }
++    var source by remember { mutableStateOf<AutoEqRepository.Result?>(null) }
++    var query by remember { mutableStateOf(detected.orEmpty()) }
++    var results by remember { mutableStateOf<List<AutoEqRepository.Result>>(emptyList()) }
++    var searching by remember { mutableStateOf(false) }
++    var working by remember { mutableStateOf(false) }
++    var error by remember { mutableStateOf<String?>(null) }
++    val scope = rememberCoroutineScope()
++    val rateLimited = stringResource(R.string.eq_settings_autoeq_rate_limited)
++    val unreachable = stringResource(R.string.eq_settings_autoeq_unreachable)
++    val failed = stringResource(R.string.eq_match_failed)
++
++    LaunchedEffect(query) {
++        val q = query.trim()
++        if (q.isEmpty()) { results = emptyList(); searching = false; error = null; return@LaunchedEffect }
++        delay(400)
++        searching = true
++        error = null
++        val outcome = runCatching { AutoEqRepository.search(q) }.getOrNull()
++        searching = false
++        when (outcome) {
++            is AutoEqRepository.SearchOutcome.Found -> results = outcome.results
++            AutoEqRepository.SearchOutcome.RateLimited -> { results = emptyList(); error = rateLimited }
++            else -> { results = emptyList(); error = unreachable }
++        }
++    }
++
++    fun picked(result: AutoEqRepository.Result) {
++        if (step == 0) {
++            source = result
++            step = 1
++            query = ""
++            results = emptyList()
++            return
++        }
++        val from = source ?: return
++        scope.launch {
++            working = true
++            error = null
++            val a = AutoEqRepository.fetchCurve(from)
++            val b = AutoEqRepository.fetchCurve(result)
++            if (a == null || b == null) {
++                working = false
++                error = failed
++                return@launch
++            }
++            val fitted = withContext(Dispatchers.Default) { AutoEqMatch.match(a.bands, b.bands) }
++            working = false
++            onApply(EqualizerSettings.DEFAULT.copy(enabled = true, bands = fitted.bands))
++            onDismiss()
++        }
++    }
++
++    DefaultDialog(
++        onDismiss = onDismiss,
++        icon = { Icon(Icons.Rounded.Search, null) },
++        title = { Text(stringResource(R.string.eq_match_title)) },
++        buttons = {
++            if (step == 1 && !working) {
++                TextButton(onClick = { step = 0; source = null; query = detected.orEmpty() }) {
++                    Text(stringResource(R.string.eq_match_back))
++                }
++            }
++            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
++        }
++    ) {
++        Text(
++            text = if (step == 0) stringResource(R.string.eq_match_step_from)
++            else stringResource(R.string.eq_match_step_to, source?.name.orEmpty()),
++            style = MaterialTheme.typography.bodyMedium,
++        )
++        Spacer(Modifier.height(8.dp))
++        OutlinedTextField(
++            value = query,
++            onValueChange = { query = it },
++            modifier = Modifier.fillMaxWidth(),
++            label = { Text(stringResource(R.string.eq_settings_autoeq_search_hint)) },
++            singleLine = true,
++            enabled = !working,
++            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
++        )
++        if (step == 0 && detected != null) {
++            Text(
++                text = stringResource(R.string.eq_settings_autoeq_detected, detected),
++                style = MaterialTheme.typography.labelSmall,
++                color = MaterialTheme.colorScheme.onSurfaceVariant,
++                modifier = Modifier.padding(top = 4.dp),
++            )
++        }
++        Spacer(Modifier.height(8.dp))
++        when {
++            working || searching -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
++                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
++                Spacer(Modifier.width(12.dp))
++                Text(stringResource(if (working) R.string.eq_match_working else R.string.eq_settings_autoeq_searching))
++            }
++            error != null -> Text(error.orEmpty(), color = MaterialTheme.colorScheme.error)
++            query.isNotBlank() && results.isEmpty() -> Text(stringResource(R.string.eq_settings_autoeq_no_results))
++        }
++        LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
++            items(results, key = { "${it.category}/${it.name}" }) { result ->
++                Column(
++                    modifier = Modifier
++                        .fillMaxWidth()
++                        .clickable(enabled = !working) { picked(result) }
++                        .padding(vertical = 10.dp)
++                ) {
++                    Text(result.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
++                    Text(
++                        result.category,
++                        style = MaterialTheme.typography.labelSmall,
++                        color = MaterialTheme.colorScheme.onSurfaceVariant,
++                    )
++                }
++            }
++        }
++        if (step == 1) {
++            Text(
++                text = stringResource(R.string.eq_match_note),
++                style = MaterialTheme.typography.labelSmall,
++                color = MaterialTheme.colorScheme.onSurfaceVariant,
++                modifier = Modifier.padding(top = 8.dp),
++            )
++        }
++    }
++}
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 7b86071ce..68cdd8ea3 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -382,7 +382,7 @@ We recycle translations from upstream, they are pulled periodically. -->
+     <string name="auto_load_more">Auto load more songs</string>
+     <string name="auto_load_more_desc">Add more songs when the queue runs out</string>
+     <string name="skip_silence">Skip silence</string>
+-    <string name="audio_normalization">Audio normalisation</string>
++    <string name="audio_normalization">ReplayGain</string>
+     <string name="auto_skip_next_on_error">Skip songs that cannot play</string>
+     <string name="auto_skip_next_on_error_desc">Move on to the next song instead of stopping</string>
+     <string name="stop_music_on_task_clear">Stop music when the app is swiped away</string>
+-- 
+2.53.0
+
