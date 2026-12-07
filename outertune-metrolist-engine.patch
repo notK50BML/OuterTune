@@ -27330,3 +27330,53 @@ index 1316017f3..7eb2055aa 100644
 -- 
 2.53.0
 
+From 9559aed574480eb88c53ea95276e60ea44e7411f Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 22:16:22 +0800
+Subject: [PATCH] Fix build: ExoPlayer is androidx.media3.exoplayer, and EQ
+ search handles RateLimited
+
+---
+ .../java/com/dd3boh/outertune/playback/OverlapCrossfader.kt  | 2 +-
+ .../outertune/ui/screens/settings/EqualizerSettings.kt       | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index 37ff7d922..9201e0b23 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -1,7 +1,7 @@
+ package com.dd3boh.outertune.playback
+ 
+ import androidx.media3.common.C
+-import androidx.media3.common.ExoPlayer
++import androidx.media3.exoplayer.ExoPlayer
+ import androidx.media3.common.Player
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Job
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt
+index af0200526..7fad1efba 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt
+@@ -422,6 +422,7 @@ internal fun AutoEqSearchDialog(
+     val sourcesPref by rememberPreference(AutoEqSourcesKey, defaultValue = AutoEqRepository.DEFAULT_SOURCE)
+     val enabledSources = remember(sourcesPref) { sourcesPref.split('|').filter { it.isNotBlank() }.toSet() }
+     val unreachableMessage = stringResource(R.string.eq_settings_autoeq_unreachable)
++    val rateLimitedMessage = stringResource(R.string.eq_settings_autoeq_rate_limited)
+ 
+     // Debounced. The first search of a session may have to fetch the index (under a megabyte, then
+     // kept for a week); after that, searching is local - see AutoEqRepository.
+@@ -454,6 +455,10 @@ internal fun AutoEqSearchDialog(
+                         results = emptyList()
+                         error = unreachableMessage
+                     }
++                    AutoEqRepository.SearchOutcome.RateLimited -> {
++                        results = emptyList()
++                        error = rateLimitedMessage
++                    }
+                 }
+             }
+             .onFailure { error = it.message }
+-- 
+2.53.0
+
