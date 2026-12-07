@@ -26770,3 +26770,563 @@ index 7b86071ce..68cdd8ea3 100644
 -- 
 2.53.0
 
+From cd008f57d7b45eb62270cc053a3b8af0418c50d2 Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 21:21:14 +0800
+Subject: [PATCH] True overlapping crossfade as its own setting (old one
+ renamed Transition fade); fix AutoEq match build (missing strings,
+ RateLimited outcome)
+
+---
+ .../outertune/constants/PreferenceKeys.kt     |   8 +
+ .../dd3boh/outertune/playback/MusicService.kt |  40 ++-
+ .../outertune/playback/OverlapCrossfader.kt   | 257 ++++++++++++++++++
+ .../screens/settings/fragments/PlayerFrag.kt  |  43 +++
+ .../outertune/utils/AutoEqRepository.kt       |  15 +-
+ app/src/main/res/values/strings-ot.xml        |  13 +-
+ 6 files changed, 368 insertions(+), 8 deletions(-)
+ create mode 100644 app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+index 9fc66499d..0635f2735 100644
+--- a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
++++ b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+@@ -217,6 +217,14 @@ val CrossfadeKey = booleanPreferencesKey("crossfade")
+ /** How long before a track ends its volume starts fading out, in seconds. */
+ val CrossfadeDurationKey = intPreferencesKey("crossfadeDuration")
+ 
++/**
++ * The real, overlapping crossfade (a second player) - unlike [CrossfadeKey], the volume-only
++ * "Transition fade". Off by default.
++ */
++val OverlapCrossfadeKey = booleanPreferencesKey("overlapCrossfade")
++/** How long the two songs play together, in seconds. */
++val OverlapCrossfadeDurationKey = intPreferencesKey("overlapCrossfadeDuration")
++
+ /**
+  * When an artist page has no "Songs" list section of its own, show its "Videos" section (if any)
+  * laid out like a song list instead of the video grid/carousel it renders as by default.
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 9704c3e2a..9adc0e82d 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -82,6 +82,8 @@ import com.dd3boh.outertune.constants.CrossfadeDefaults
+ import com.dd3boh.outertune.constants.CrossfadeDurationKey
+ import com.dd3boh.outertune.constants.CrossfadeKey
+ import com.dd3boh.outertune.constants.DiscordTokenKey
++import com.dd3boh.outertune.constants.OverlapCrossfadeDurationKey
++import com.dd3boh.outertune.constants.OverlapCrossfadeKey
+ import com.dd3boh.outertune.audio.EqualizerAudioProcessor
+ import com.dd3boh.outertune.audio.LimitedAudioProcessorChain
+ import com.dd3boh.outertune.audio.PostPitchLimiter
+@@ -353,6 +355,10 @@ class MusicService : MediaLibraryService(),
+ 
+     lateinit var sleepTimer: SleepTimer
+     lateinit var crossfader: Crossfader
++    lateinit var overlapCrossfader: OverlapCrossfader
++
++    /** The curve the main player last took, so a crossfade shadow can be given the same one. */
++    private var latestEqSettings: EqualizerSettings? = null
+ 
+     // Player vars
+     val currentMediaMetadata = MutableStateFlow<MediaMetadata?>(null)
+@@ -551,6 +557,19 @@ class MusicService : MediaLibraryService(),
+                 addListener(sleepTimer)
+                 crossfader = Crossfader(scope, this)
+                 crossfader.start()
++                overlapCrossfader = OverlapCrossfader(
++                    scope,
++                    this,
++                    // The studio-player factory gives the shadow its own equaliser, set to whatever
++                    // the main player is using, so the overlap does not change the sound.
++                    shadowFactory = {
++                        createStudioPlayer(EqualizerAudioProcessor().also { processor ->
++                            latestEqSettings?.let(processor::setSettings)
++                        })
++                    },
++                    userVolume = { playerVolume.value },
++                )
++                overlapCrossfader.start()
+                 addAnalyticsListener(PlaybackStatsListener(false, this@MusicService))
+ 
+                 // misc
+@@ -598,7 +617,10 @@ class MusicService : MediaLibraryService(),
+         // whatever the processor was constructed with. The collector below takes over from here;
+         // this is only to avoid waiting a dispatch for the first emission.
+         EqualizerSettings.parse(dataStore.get(EqualizerSettingsKey, ""))
+-            .onSuccess { equalizerAudioProcessor.setSettings(it) }
++            .onSuccess {
++                latestEqSettings = it
++                equalizerAudioProcessor.setSettings(it)
++            }
+ 
+         mediaLibrarySessionCallback.apply {
+             service = this@MusicService
+@@ -769,8 +791,10 @@ class MusicService : MediaLibraryService(),
+ 
+             combine(
+                 playerVolume, normalizeFactor, sleepTimer.fadeFactor, crossfader.fadeFactor,
+-                // combine() only has typed overloads up to five flows, so these two go in as one.
+-                combine(duckFactor, NextPreview.factor) { duck, preview -> duck * preview }
++                // combine() only has typed overloads up to five flows, so these three go in as one.
++                combine(duckFactor, NextPreview.factor, overlapCrossfader.fadeFactor) { duck, preview, overlap ->
++                    duck * preview * overlap
++                }
+             ) { playerVolume, normalizeFactor, sleepFadeFactor, crossfadeFactor, duckAndPreview ->
+                 playerVolume * normalizeFactor * sleepFadeFactor * crossfadeFactor * duckAndPreview
+             }.collectLatest(scope) {
+@@ -788,6 +812,15 @@ class MusicService : MediaLibraryService(),
+                     crossfader.durationMs = durationSeconds * 1000L
+                 }
+ 
++            dataStore.data
++                .map { (it[OverlapCrossfadeKey] ?: false) to
++                        (it[OverlapCrossfadeDurationKey] ?: CrossfadeDefaults.DURATION_SECONDS) }
++                .distinctUntilChanged()
++                .collectLatest(scope) { (enabled, durationSeconds) ->
++                    overlapCrossfader.enabled = enabled
++                    overlapCrossfader.durationMs = durationSeconds * 1000L
++                }
++
+             playerVolume.debounce(1000).collect(scope) { volume ->
+                 dataStore.edit { settings ->
+                     settings[PlayerVolumeKey] = volume
+@@ -851,6 +884,7 @@ class MusicService : MediaLibraryService(),
+             }
+                 .distinctUntilChanged()
+                 .collectLatest(scope) {
++                    latestEqSettings = it
+                     equalizerAudioProcessor.setSettings(it)
+                     // Last, so the normalisation collector never sees "enabled" before the curve
+                     // that goes with it.
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+new file mode 100644
+index 000000000..37ff7d922
+--- /dev/null
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -0,0 +1,257 @@
++package com.dd3boh.outertune.playback
++
++import androidx.media3.common.C
++import androidx.media3.common.ExoPlayer
++import androidx.media3.common.Player
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.asStateFlow
++import kotlinx.coroutines.isActive
++import kotlinx.coroutines.launch
++
++/**
++ * A real, overlapping crossfade: the next song starts on a second, private player while this one
++ * is still playing, and the two are mixed by volume - this player fading out over its last
++ * [durationMs], the other fading in from zero at the same time. At the boundary this player takes
++ * the next song over at the position the shadow reached, so the rest of playback, and everything
++ * attached to this player (notification, history, queue), carries on exactly as if it had advanced
++ * on its own.
++ *
++ * Unlike [Crossfader] - the transition fade, which only shapes this player's volume - two tracks
++ * really are audible at once here.
++ *
++ * The main player is paused just before it would advance into the shadow's song (or right after it
++ * advanced on its own), because both players playing the same next song is the one thing that must
++ * never happen. The pause is marked with [suppressPwrEvent] so it is not mistaken for the user
++ * pausing; an actual user pause or play is tracked separately through [listener].
++ */
++class OverlapCrossfader(
++    private val scope: CoroutineScope,
++    private val player: Player,
++    /** Builds the shadow player - the service's studio-player factory, so streaming, caching and
++     * the equaliser match the main player's. Owned here, released on hand-over and on cancel. */
++    private val shadowFactory: () -> ExoPlayer,
++    /** The user's own volume, so the shadow does not play louder than the main player would. */
++    private val userVolume: () -> Float,
++) {
++    @Volatile
++    var enabled: Boolean = false
++
++    /** Length of the overlap, in milliseconds. */
++    @Volatile
++    var durationMs: Long = 0L
++
++    private val _fadeFactor = MutableStateFlow(1f)
++    /** The main player's factor: 1 normally, ramping to 0 over the outgoing track's last [durationMs]. */
++    val fadeFactor: StateFlow<Float> = _fadeFactor.asStateFlow()
++
++    private var job: Job? = null
++
++    private var shadow: ExoPlayer? = null
++    private var fromIndex = -1
++    private var toIndex = -1
++    private var fading = false
++    private var pausedByMe = false
++    private var suppressPwrEvent = false
++    private var userRequestedPlay = true
++    private var stallSinceMs = 0L
++
++    private val listener = object : Player.Listener {
++        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
++            if (suppressPwrEvent) {
++                // Our own boundary pause, not the user's.
++                suppressPwrEvent = false
++                return
++            }
++            userRequestedPlay = playWhenReady
++            if (!playWhenReady) {
++                // The user paused: the shadow pauses too, and the hand-over will not resume it.
++                shadow?.playWhenReady = false
++            } else if (pausedByMe) {
++                // The user resumed while we were holding the main player at the boundary: hand over
++                // now rather than letting it run into the shadow's song.
++                shadow?.let { handOver(it) }
++            }
++        }
++    }
++
++    /** Starts the watch. Call once; the shadow is released when the scope is cancelled. */
++    fun start() {
++        if (job != null) return
++        userRequestedPlay = player.playWhenReady
++        player.addListener(listener)
++        job = scope.launch {
++            try {
++                while (isActive) {
++                    tick()
++                    delay(TICK_MS)
++                }
++            } finally {
++                player.removeListener(listener)
++                releaseShadow()
++            }
++        }
++    }
++
++    private fun tick() {
++        if (!enabled || durationMs <= 0L) {
++            if (shadow != null) reset()
++            return
++        }
++        if (player.mediaItemCount == 0) {
++            if (shadow != null) reset()
++            return
++        }
++        val currentIndex = player.currentMediaItemIndex
++
++        if (fading) {
++            driveFade(currentIndex)
++            return
++        }
++
++        // A prepared shadow the user has already moved past (pressed next, or picked another song)
++        // is stale.
++        if (shadow != null && currentIndex != fromIndex) {
++            releaseShadow()
++            return
++        }
++        // Repeat-one replays this song, not a next one - nothing to crossfade into.
++        if (player.repeatMode == Player.REPEAT_MODE_ONE) return
++        val duration = player.duration
++        if (duration == C.TIME_UNSET || duration <= 0L) return
++        val remaining = duration - player.currentPosition
++        if (remaining <= 0L) return
++        if (currentIndex < 0 || currentIndex + 1 >= player.mediaItemCount) return
++
++        if (shadow == null && remaining <= durationMs + PREPARE_MS) {
++            prepareShadow(currentIndex)
++        }
++        val sh = shadow ?: return
++        if (remaining <= durationMs) {
++            if (sh.playbackState == Player.STATE_READY) {
++                // Inside the window and the next song is ready: the overlap starts here.
++                fading = true
++                sh.playWhenReady = userRequestedPlay
++            } else if (remaining <= GIVE_UP_MS) {
++                // Not ready in time - this track simply ends without a crossfade.
++                releaseShadow()
++            }
++        }
++    }
++
++    private fun prepareShadow(index: Int) {
++        val item = player.getMediaItemAt(index + 1) ?: return
++        fromIndex = index
++        toIndex = index + 1
++        val sh = shadowFactory()
++        shadow = sh
++        sh.repeatMode = Player.REPEAT_MODE_OFF
++        sh.setMediaItem(item)
++        sh.volume = 0f
++        sh.playWhenReady = false
++        sh.prepare()
++    }
++
++    private fun driveFade(currentIndex: Int) {
++        val sh = shadow ?: run {
++            reset()
++            return
++        }
++        // A jump somewhere other than the song the fade was for: cancel, do not mix into it.
++        if (currentIndex != fromIndex && currentIndex != toIndex) {
++            reset()
++            return
++        }
++
++        val duration = player.duration
++        val remaining = if (currentIndex == fromIndex && duration != C.TIME_UNSET && duration > 0) {
++            duration - player.currentPosition
++        } else 0L
++
++        // The main player must not start the next song itself while the shadow is playing it:
++        // pause it just before the end (or right after it advanced on its own).
++        if (!pausedByMe && (currentIndex == toIndex || remaining <= PAUSE_AT_END_MS)) {
++            suppressPwrEvent = true
++            player.pause()
++            pausedByMe = true
++        }
++        sh.playWhenReady = userRequestedPlay
++
++        val fadeOut = if (currentIndex == fromIndex) {
++            (remaining.toFloat() / durationMs).coerceIn(0f, 1f)
++        } else 0f
++        _fadeFactor.value = fadeOut
++        sh.volume = (1f - fadeOut) * userVolume().coerceIn(0f, 1f)
++
++        // A shadow that stalls on the network must not leave the main player paused in silence:
++        // after a few seconds of buffering, hand over anyway - the main player will buffer itself.
++        if (pausedByMe && sh.playbackState == Player.STATE_BUFFERING) {
++            if (stallSinceMs == 0L) stallSinceMs = System.currentTimeMillis()
++        } else {
++            stallSinceMs = 0L
++        }
++
++        // Hand over once the shadow has faded all the way in and the main player is at its boundary.
++        if ((sh.currentPosition >= durationMs && (pausedByMe || currentIndex == toIndex)) ||
++            (stallSinceMs > 0L && System.currentTimeMillis() - stallSinceMs > STALL_GIVE_UP_MS)
++        ) {
++            handOver(sh)
++        }
++    }
++
++    private fun handOver(sh: ExoPlayer) {
++        val position = sh.currentPosition
++        val target = toIndex
++        releaseShadow()
++        _fadeFactor.value = 1f
++        // The main player takes the next song over at wherever the shadow got to. Its queue,
++        // notification, history and every listener carry on exactly as if it had advanced itself.
++        player.seekTo(target, position)
++        player.playWhenReady = userRequestedPlay
++        fromIndex = -1
++        toIndex = -1
++        fading = false
++        pausedByMe = false
++        suppressPwrEvent = false
++        stallSinceMs = 0L
++    }
++
++    private fun reset() {
++        releaseShadow()
++        _fadeFactor.value = 1f
++        fromIndex = -1
++        toIndex = -1
++        fading = false
++        pausedByMe = false
++        suppressPwrEvent = false
++        stallSinceMs = 0L
++        userRequestedPlay = player.playWhenReady
++    }
++
++    private fun releaseShadow() {
++        shadow?.let {
++            runCatching { it.stop() }
++            runCatching { it.release() }
++        }
++        shadow = null
++    }
++
++    companion object {
++        private const val TICK_MS = 40L
++
++        /** How far ahead of the fade the next song starts loading. */
++        private const val PREPARE_MS = 8_000L
++
++        /** Inside this much of the end, a shadow that is not ready is abandoned. */
++        private const val GIVE_UP_MS = 1_500L
++
++        /** The main player is paused this close to its end, so it cannot advance into the shadow's song. */
++        private const val PAUSE_AT_END_MS = 150L
++
++        /** How long a buffering shadow is tolerated before the main player takes over regardless. */
++        private const val STALL_GIVE_UP_MS = 8_000L
++    }
++}
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
+index 448f1abc9..db0e7e5ae 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
+@@ -10,6 +10,7 @@ import androidx.compose.material.icons.rounded.Autorenew
+ import androidx.compose.material.icons.rounded.Bedtime
+ import androidx.compose.material.icons.rounded.BlurOn
+ import androidx.compose.material.icons.rounded.Bolt
++import androidx.compose.material.icons.rounded.CallMerge
+ import androidx.compose.material.icons.rounded.ClearAll
+ import androidx.compose.material.icons.rounded.Contrast
+ import androidx.compose.material.icons.rounded.FastForward
+@@ -50,6 +51,8 @@ import com.dd3boh.outertune.constants.AudioUpscalingKey
+ import com.dd3boh.outertune.constants.CrossfadeDefaults
+ import com.dd3boh.outertune.constants.CrossfadeDurationKey
+ import com.dd3boh.outertune.constants.CrossfadeKey
++import com.dd3boh.outertune.constants.OverlapCrossfadeDurationKey
++import com.dd3boh.outertune.constants.OverlapCrossfadeKey
+ import com.dd3boh.outertune.constants.AudioQuality
+ import com.dd3boh.outertune.constants.AudioQualityKey
+ import com.dd3boh.outertune.constants.AutoLoadMoreKey
+@@ -163,6 +166,11 @@ fun PlaybackFrag() {
+     val (skipSilence, onSkipSilenceChange) = rememberPreference(key = SkipSilenceKey, defaultValue = false)
+     val (minPlaybackDur, onMinPlaybackDurChange) = rememberPreference(minPlaybackDurKey, defaultValue = 30)
+     val (skipOnErrorKey, onSkipOnErrorChange) = rememberPreference(key = SkipOnErrorKey, defaultValue = false)
++    val (overlapCrossfade, onOverlapCrossfadeChange) = rememberPreference(key = OverlapCrossfadeKey, defaultValue = false)
++    val (overlapCrossfadeDuration, onOverlapCrossfadeDurationChange) = rememberPreference(
++        OverlapCrossfadeDurationKey,
++        defaultValue = CrossfadeDefaults.DURATION_SECONDS
++    )
+     val (crossfade, onCrossfadeChange) = rememberPreference(key = CrossfadeKey, defaultValue = CrossfadeDefaults.ENABLED)
+     val (crossfadeDuration, onCrossfadeDurationChange) = rememberPreference(
+         CrossfadeDurationKey,
+@@ -175,7 +183,24 @@ fun PlaybackFrag() {
+     var showCrossfadeDuration by remember {
+         mutableStateOf(false)
+     }
++    var showOverlapCrossfadeDuration by remember {
++        mutableStateOf(false)
++    }
+ 
++    SwitchPreference(
++        title = { Text(stringResource(R.string.overlap_crossfade)) },
++        description = stringResource(R.string.overlap_crossfade_desc),
++        icon = { Icon(Icons.Rounded.CallMerge, null) },
++        checked = overlapCrossfade,
++        onCheckedChange = onOverlapCrossfadeChange
++    )
++    PreferenceEntry(
++        title = { Text(stringResource(R.string.overlap_crossfade_duration)) },
++        description = stringResource(R.string.overlap_crossfade_duration_desc),
++        icon = { Icon(Icons.Rounded.CallMerge, null) },
++        isEnabled = overlapCrossfade,
++        onClick = { showOverlapCrossfadeDuration = true }
++    )
+     SwitchPreference(
+         title = { Text(stringResource(R.string.crossfade)) },
+         description = stringResource(R.string.crossfade_desc),
+@@ -253,6 +278,24 @@ fun PlaybackFrag() {
+             }
+         )
+     }
++    if (showOverlapCrossfadeDuration) {
++        CounterDialog(
++            title = stringResource(R.string.overlap_crossfade_duration),
++            description = stringResource(R.string.overlap_crossfade_duration_desc),
++            initialValue = overlapCrossfadeDuration,
++            upperBound = CrossfadeDefaults.DURATION_RANGE.last,
++            lowerBound = CrossfadeDefaults.DURATION_RANGE.first,
++            unitDisplay = " " + stringResource(R.string.sleep_timer_second_unit),
++            onDismiss = { showOverlapCrossfadeDuration = false },
++            onConfirm = {
++                showOverlapCrossfadeDuration = false
++                onOverlapCrossfadeDurationChange(it)
++            },
++            onCancel = {
++                showOverlapCrossfadeDuration = false
++            }
++        )
++    }
+ }
+ 
+ /**
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt b/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt
+index ff65e6dab..b1eea9b8a 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt
+@@ -53,9 +53,14 @@ object AutoEqRepository {
+     /** What a search found, or why it could not look. An empty [Found] is a real "none". */
+     sealed interface SearchOutcome {
+         data class Found(val results: List<Result>) : SearchOutcome
++        data object RateLimited : SearchOutcome
+         data object Unreachable : SearchOutcome
+     }
+ 
++    /** Set when the last index download was refused with HTTP 429 - see [SearchOutcome.RateLimited]. */
++    @Volatile
++    private var lastIndexRateLimited = false
++
+     private val httpClient = OkHttpClient()
+     private var cacheDir: File? = null
+     private var entries: List<Result>? = null
+@@ -80,7 +85,7 @@ object AutoEqRepository {
+     /** Case-insensitive substring match against the names in [sources] (all of them if null). */
+     suspend fun search(query: String, sources: Set<String>? = null): SearchOutcome = withContext(Dispatchers.IO) {
+         if (query.isBlank()) return@withContext SearchOutcome.Found(emptyList())
+-        val all = index() ?: return@withContext SearchOutcome.Unreachable
++        val all = index() ?: return@withContext (if (lastIndexRateLimited) SearchOutcome.RateLimited else SearchOutcome.Unreachable)
+         SearchOutcome.Found(
+             all.filter { (sources == null || it.source in sources) && it.name.contains(query, ignoreCase = true) }
+                 .sortedWith(compareBy({ it.name.lowercase() }, { it.source }))
+@@ -97,6 +102,7 @@ object AutoEqRepository {
+         val fresh = file != null && file.exists() && System.currentTimeMillis() - file.lastModified() < INDEX_TTL_MS
+         var text = if (fresh) runCatching { file!!.readText() }.getOrNull() else null
+         if (text == null) {
++            lastIndexRateLimited = false
+             text = download("$BASE/INDEX.md")?.also { runCatching { file?.writeText(it) } }
+             // Offline, or the request failed: a stale index is still a good index.
+             if (text == null && file?.exists() == true) text = runCatching { file.readText() }.getOrNull()
+@@ -122,7 +128,12 @@ object AutoEqRepository {
+ 
+     private fun download(url: String): String? = runCatching {
+         httpClient.newCall(Request.Builder().url(url).build()).execute().use { response ->
+-            if (response.isSuccessful) response.body?.string() else null
++            if (response.isSuccessful) response.body?.string() else {
++                // The match dialog distinguishes "rate limited" from "unreachable" - see
++                // AutoEqMatchDialog. Only the index fetch is tracked; curves are just null on failure.
++                if (response.code == 429 && url.endsWith("/INDEX.md")) lastIndexRateLimited = true
++                null
++            }
+         }
+     }.onFailure { Log.w(TAG, "Failed to fetch $url", it) }.getOrNull()
+ 
+diff --git a/app/src/main/res/values/strings-ot.xml b/app/src/main/res/values/strings-ot.xml
+index 1316017f3..7eb2055aa 100644
+--- a/app/src/main/res/values/strings-ot.xml
++++ b/app/src/main/res/values/strings-ot.xml
+@@ -190,6 +190,9 @@ while also allowing users to translate our app as well. New, specific strings to
+     <string name="eq_match_step_to">2 of 2 - the headphones to sound like (from %1$s)</string>
+     <string name="eq_match_same_group">Only headphones from the same source and rig (%1$s, %2$s) are offered: each source tunes to its own target, so a match across sources would be wrong.</string>
+     <string name="eq_match_note">Matches frequency response only, from AutoEQ measurements. Distortion, isolation and soundstage stay the same.</string>
++    <string name="eq_match_failed">Could not fetch both curves to fit the match. Check the connection and try again.</string>
++    <string name="eq_match_back">Back</string>
++    <string name="eq_match_working">Matching…</string>
+     <string name="player_background_simple_reactive">Simple reactive</string>
+     <string name="simple_reactive_colours">Colours</string>
+     <string name="simple_reactive_colours_main">Cover\'s main colours</string>
+@@ -292,10 +295,14 @@ while also allowing users to translate our app as well. New, specific strings to
+     <string name="persistent_queue_desc_ot">Restore previous open queue(s) when the app starts</string>
+     <string name="min_playback_duration">Count a play after</string>
+     <string name="min_playback_duration_description">How much of a song must play to count</string>
+-    <string name="crossfade">Crossfade</string>
+-    <string name="crossfade_desc">Fade from the end of one track into the next</string>
+-    <string name="crossfade_duration">Crossfade duration</string>
++    <string name="crossfade">Transition fade</string>
++    <string name="crossfade_desc">Fade out at the end of a song and fade in at the start of the next, without playing them at the same time</string>
++    <string name="crossfade_duration">Transition fade duration</string>
+     <string name="crossfade_duration_desc">How long before the end the fade starts</string>
++    <string name="overlap_crossfade">Crossfade</string>
++    <string name="overlap_crossfade_desc">Really overlap songs: the next one starts while this one is still playing, one fading out as the other fades in</string>
++    <string name="overlap_crossfade_duration">Crossfade duration</string>
++    <string name="overlap_crossfade_duration_desc">How long the two songs play together</string>
+     <string name="auto_backup_title">Automatic backup</string>
+     <string name="auto_backup_description">Back up settings and library to Downloads/OuterTune Backup</string>
+     <string name="auto_backup_unavailable">Needs Android 10 or newer</string>
+-- 
+2.53.0
+
