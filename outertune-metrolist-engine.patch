@@ -27504,3 +27504,31 @@ index db0e7e5ae..8a319e30a 100644
 -- 
 2.53.0
 
+From e14510877ccdf582770b8b2443a9518f54d317bf Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 20:10:22 +0800
+Subject: [PATCH] ReplayGain: cap the volume-stage boost at +3.5 dB so hot
+ tracks cannot clip
+
+---
+ .../main/java/com/dd3boh/outertune/playback/MusicService.kt   | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 33b28e8f8..02dee98a6 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -990,7 +990,9 @@ class MusicService : MediaLibraryService(),
+                     normalizeFactor.value = 1f
+                 } else {
+                     equalizerAudioProcessor.setNormalisation(0f)
+-                    normalizeFactor.value = factor
++                    // Capped at ~+3.5 dB: a boost is applied at the player volume, past the
++                    // processor's peak limiter, so an uncapped one could clip a hot track.
++                    normalizeFactor.value = factor.coerceAtMost(1.5f)
+                 }
+             }
+ 
+-- 
+2.53.0
+
