@@ -27380,3 +27380,127 @@ index af0200526..7fad1efba 100644
 -- 
 2.53.0
 
+From f3323818f8f655500a2df3e47e69ba56785b1c41 Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 17:42:54 +0800
+Subject: [PATCH] Crossfade defaults to 3s; hold the shadow alive briefly after
+ hand-over so there is no gap
+
+---
+ .../dd3boh/outertune/playback/MusicService.kt |  2 +-
+ .../outertune/playback/OverlapCrossfader.kt   | 23 ++++++++++++++++---
+ .../screens/settings/fragments/PlayerFrag.kt  |  3 ++-
+ 3 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 9adc0e82d..33b28e8f8 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -814,7 +814,7 @@ class MusicService : MediaLibraryService(),
+ 
+             dataStore.data
+                 .map { (it[OverlapCrossfadeKey] ?: false) to
+-                        (it[OverlapCrossfadeDurationKey] ?: CrossfadeDefaults.DURATION_SECONDS) }
++                        (it[OverlapCrossfadeDurationKey] ?: OverlapCrossfader.OVERLAP_DEFAULT_SECONDS) }
+                 .distinctUntilChanged()
+                 .collectLatest(scope) { (enabled, durationSeconds) ->
+                     overlapCrossfader.enabled = enabled
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index 9201e0b23..635ce07cf 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -58,6 +58,7 @@ class OverlapCrossfader(
+     private var suppressPwrEvent = false
+     private var userRequestedPlay = true
+     private var stallSinceMs = 0L
++    private var releaseShadowAtMs = 0L
+ 
+     private val listener = object : Player.Listener {
+         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+@@ -97,6 +98,12 @@ class OverlapCrossfader(
+     }
+ 
+     private fun tick() {
++        // The shadow's release is deliberately late: stopping it before the main player had started
++        // was the audible hole at the hand-over. See handOver.
++        if (releaseShadowAtMs > 0L && System.currentTimeMillis() >= releaseShadowAtMs) {
++            releaseShadowAtMs = 0L
++            releaseShadow()
++        }
+         if (!enabled || durationMs <= 0L) {
+             if (shadow != null) reset()
+             return
+@@ -113,8 +120,9 @@ class OverlapCrossfader(
+         }
+ 
+         // A prepared shadow the user has already moved past (pressed next, or picked another song)
+-        // is stale.
+-        if (shadow != null && currentIndex != fromIndex) {
++        // is stale. Not while a hand-over release is pending: that shadow is being kept alive on
++        // purpose until the main player has taken over.
++        if (releaseShadowAtMs == 0L && shadow != null && currentIndex != fromIndex) {
+             releaseShadow()
+             return
+         }
+@@ -205,7 +213,9 @@ class OverlapCrossfader(
+     private fun handOver(sh: ExoPlayer) {
+         val position = sh.currentPosition
+         val target = toIndex
+-        releaseShadow()
++        // Keep the shadow alive for a moment after the main player starts: releasing it first left
++        // a gap you could hear. It is stopped shortly after, in tick().
++        releaseShadowAtMs = System.currentTimeMillis() + HANDOVER_RELEASE_MS
+         _fadeFactor.value = 1f
+         // The main player takes the next song over at wherever the shadow got to. Its queue,
+         // notification, history and every listener carry on exactly as if it had advanced itself.
+@@ -220,6 +230,7 @@ class OverlapCrossfader(
+     }
+ 
+     private fun reset() {
++        releaseShadowAtMs = 0L
+         releaseShadow()
+         _fadeFactor.value = 1f
+         fromIndex = -1
+@@ -240,6 +251,9 @@ class OverlapCrossfader(
+     }
+ 
+     companion object {
++        /** The default overlap, in seconds - the new crossfade setting starts here. */
++        const val OVERLAP_DEFAULT_SECONDS = 3
++
+         private const val TICK_MS = 40L
+ 
+         /** How far ahead of the fade the next song starts loading. */
+@@ -253,5 +267,8 @@ class OverlapCrossfader(
+ 
+         /** How long a buffering shadow is tolerated before the main player takes over regardless. */
+         private const val STALL_GIVE_UP_MS = 8_000L
++
++        /** How long the shadow stays alive after the main player starts, so there is no audible gap. */
++        private const val HANDOVER_RELEASE_MS = 250L
+     }
+ }
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
+index db0e7e5ae..8a319e30a 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
+@@ -53,6 +53,7 @@ import com.dd3boh.outertune.constants.CrossfadeDurationKey
+ import com.dd3boh.outertune.constants.CrossfadeKey
+ import com.dd3boh.outertune.constants.OverlapCrossfadeDurationKey
+ import com.dd3boh.outertune.constants.OverlapCrossfadeKey
++import com.dd3boh.outertune.playback.OverlapCrossfader
+ import com.dd3boh.outertune.constants.AudioQuality
+ import com.dd3boh.outertune.constants.AudioQualityKey
+ import com.dd3boh.outertune.constants.AutoLoadMoreKey
+@@ -169,7 +170,7 @@ fun PlaybackFrag() {
+     val (overlapCrossfade, onOverlapCrossfadeChange) = rememberPreference(key = OverlapCrossfadeKey, defaultValue = false)
+     val (overlapCrossfadeDuration, onOverlapCrossfadeDurationChange) = rememberPreference(
+         OverlapCrossfadeDurationKey,
+-        defaultValue = CrossfadeDefaults.DURATION_SECONDS
++        defaultValue = OverlapCrossfader.OVERLAP_DEFAULT_SECONDS
+     )
+     val (crossfade, onCrossfadeChange) = rememberPreference(key = CrossfadeKey, defaultValue = CrossfadeDefaults.ENABLED)
+     val (crossfadeDuration, onCrossfadeDurationChange) = rememberPreference(
+-- 
+2.53.0
+
