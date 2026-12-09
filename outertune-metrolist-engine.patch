@@ -27532,16 +27532,16 @@ index 33b28e8f8..02dee98a6 100644
 -- 
 2.53.0
 
-From e72c0e464c27c80955c8de4b797058e626ec79cb Mon Sep 17 00:00:00 2001
+From fbeff323830429bf729593e7e5a358afee3458e8 Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 16:06:32 +0800
 Subject: [PATCH] Crossfade: no pause at hand-over, lead the shadow's position
  to stop the repeat, sleep timer stops the shadow too
 
 ---
- .../dd3boh/outertune/playback/MusicService.kt |  7 +++-
- .../outertune/playback/OverlapCrossfader.kt   | 33 ++++++++-----------
- 2 files changed, 20 insertions(+), 20 deletions(-)
+ .../dd3boh/outertune/playback/MusicService.kt |  7 ++-
+ .../outertune/playback/OverlapCrossfader.kt   | 52 +++++++------------
+ 2 files changed, 26 insertions(+), 33 deletions(-)
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 index 02dee98a6..8216f6655 100644
@@ -27562,10 +27562,23 @@ index 02dee98a6..8216f6655 100644
                  crossfader = Crossfader(scope, this)
                  crossfader.start()
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
-index 635ce07cf..6dc543b7e 100644
+index 635ce07cf..9fff28dea 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
-@@ -54,8 +54,6 @@ class OverlapCrossfader(
+@@ -23,10 +23,8 @@ import kotlinx.coroutines.launch
+  * Unlike [Crossfader] - the transition fade, which only shapes this player's volume - two tracks
+  * really are audible at once here.
+  *
+- * The main player is paused just before it would advance into the shadow's song (or right after it
+- * advanced on its own), because both players playing the same next song is the one thing that must
+- * never happen. The pause is marked with [suppressPwrEvent] so it is not mistaken for the user
+- * pausing; an actual user pause or play is tracked separately through [listener].
++ * At the boundary the main player seeks directly to the shadow's position, without a pause and
++ * restart. An actual user pause or play is tracked separately through [listener].
+  */
+ class OverlapCrossfader(
+     private val scope: CoroutineScope,
+@@ -54,27 +52,16 @@ class OverlapCrossfader(
      private var fromIndex = -1
      private var toIndex = -1
      private var fading = false
@@ -27574,7 +27587,15 @@ index 635ce07cf..6dc543b7e 100644
      private var userRequestedPlay = true
      private var stallSinceMs = 0L
      private var releaseShadowAtMs = 0L
-@@ -71,10 +69,6 @@ class OverlapCrossfader(
+ 
+     private val listener = object : Player.Listener {
+         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+-            if (suppressPwrEvent) {
+-                // Our own boundary pause, not the user's.
+-                suppressPwrEvent = false
+-                return
+-            }
+             userRequestedPlay = playWhenReady
              if (!playWhenReady) {
                  // The user paused: the shadow pauses too, and the hand-over will not resume it.
                  shadow?.playWhenReady = false
@@ -27585,7 +27606,7 @@ index 635ce07cf..6dc543b7e 100644
              }
          }
      }
-@@ -179,13 +173,8 @@ class OverlapCrossfader(
+@@ -179,13 +166,8 @@ class OverlapCrossfader(
              duration - player.currentPosition
          } else 0L
  
@@ -27601,7 +27622,19 @@ index 635ce07cf..6dc543b7e 100644
          sh.playWhenReady = userRequestedPlay
  
          val fadeOut = if (currentIndex == fromIndex) {
-@@ -203,7 +192,7 @@ class OverlapCrossfader(
+@@ -194,16 +176,16 @@ class OverlapCrossfader(
+         _fadeFactor.value = fadeOut
+         sh.volume = (1f - fadeOut) * userVolume().coerceIn(0f, 1f)
+ 
+-        // A shadow that stalls on the network must not leave the main player paused in silence:
+-        // after a few seconds of buffering, hand over anyway - the main player will buffer itself.
+-        if (pausedByMe && sh.playbackState == Player.STATE_BUFFERING) {
++        // A shadow that stalls on the network must not hold the hand-over forever: after a few
++        // seconds of buffering, hand over anyway - the main player will buffer itself.
++        if (sh.playbackState == Player.STATE_BUFFERING) {
+             if (stallSinceMs == 0L) stallSinceMs = System.currentTimeMillis()
+         } else {
+             stallSinceMs = 0L
          }
  
          // Hand over once the shadow has faded all the way in and the main player is at its boundary.
@@ -27610,7 +27643,7 @@ index 635ce07cf..6dc543b7e 100644
              (stallSinceMs > 0L && System.currentTimeMillis() - stallSinceMs > STALL_GIVE_UP_MS)
          ) {
              handOver(sh)
-@@ -211,7 +200,10 @@ class OverlapCrossfader(
+@@ -211,7 +193,10 @@ class OverlapCrossfader(
      }
  
      private fun handOver(sh: ExoPlayer) {
@@ -27622,7 +27655,7 @@ index 635ce07cf..6dc543b7e 100644
          val target = toIndex
          // Keep the shadow alive for a moment after the main player starts: releasing it first left
          // a gap you could hear. It is stopped shortly after, in tick().
-@@ -219,13 +211,12 @@ class OverlapCrossfader(
+@@ -219,13 +204,12 @@ class OverlapCrossfader(
          _fadeFactor.value = 1f
          // The main player takes the next song over at wherever the shadow got to. Its queue,
          // notification, history and every listener carry on exactly as if it had advanced itself.
@@ -27637,7 +27670,7 @@ index 635ce07cf..6dc543b7e 100644
          stallSinceMs = 0L
      }
  
-@@ -236,12 +227,13 @@ class OverlapCrossfader(
+@@ -236,12 +220,13 @@ class OverlapCrossfader(
          fromIndex = -1
          toIndex = -1
          fading = false
@@ -27653,7 +27686,16 @@ index 635ce07cf..6dc543b7e 100644
      private fun releaseShadow() {
          shadow?.let {
              runCatching { it.stop() }
-@@ -270,5 +262,8 @@ class OverlapCrossfader(
+@@ -262,7 +247,7 @@ class OverlapCrossfader(
+         /** Inside this much of the end, a shadow that is not ready is abandoned. */
+         private const val GIVE_UP_MS = 1_500L
+ 
+-        /** The main player is paused this close to its end, so it cannot advance into the shadow's song. */
++        /** Hand over this close to the outgoing song's end, once the shadow has faded fully in. */
+         private const val PAUSE_AT_END_MS = 150L
+ 
+         /** How long a buffering shadow is tolerated before the main player takes over regardless. */
+@@ -270,5 +255,8 @@ class OverlapCrossfader(
  
          /** How long the shadow stays alive after the main player starts, so there is no audible gap. */
          private const val HANDOVER_RELEASE_MS = 250L
