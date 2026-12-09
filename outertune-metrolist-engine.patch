@@ -27532,3 +27532,136 @@ index 33b28e8f8..02dee98a6 100644
 -- 
 2.53.0
 
+From e72c0e464c27c80955c8de4b797058e626ec79cb Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 16:06:32 +0800
+Subject: [PATCH] Crossfade: no pause at hand-over, lead the shadow's position
+ to stop the repeat, sleep timer stops the shadow too
+
+---
+ .../dd3boh/outertune/playback/MusicService.kt |  7 +++-
+ .../outertune/playback/OverlapCrossfader.kt   | 33 ++++++++-----------
+ 2 files changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 02dee98a6..8216f6655 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -553,7 +553,12 @@ class MusicService : MediaLibraryService(),
+                 // listeners
+                 addListener(this@MusicService)
+                 sleepTimer = SleepTimer(scope, this)
+-                sleepTimer.onFinish = { this@MusicService.pauseAllPlayersAndStopSelf() }
++                sleepTimer.onFinish = {
++                    // The crossfade's second player is not the one the sleep timer stops: stop it
++                    // too, or it keeps playing after the timer has ended everything else.
++                    overlapCrossfader.stop()
++                    this@MusicService.pauseAllPlayersAndStopSelf()
++                }
+                 addListener(sleepTimer)
+                 crossfader = Crossfader(scope, this)
+                 crossfader.start()
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index 635ce07cf..6dc543b7e 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -54,8 +54,6 @@ class OverlapCrossfader(
+     private var fromIndex = -1
+     private var toIndex = -1
+     private var fading = false
+-    private var pausedByMe = false
+-    private var suppressPwrEvent = false
+     private var userRequestedPlay = true
+     private var stallSinceMs = 0L
+     private var releaseShadowAtMs = 0L
+@@ -71,10 +69,6 @@ class OverlapCrossfader(
+             if (!playWhenReady) {
+                 // The user paused: the shadow pauses too, and the hand-over will not resume it.
+                 shadow?.playWhenReady = false
+-            } else if (pausedByMe) {
+-                // The user resumed while we were holding the main player at the boundary: hand over
+-                // now rather than letting it run into the shadow's song.
+-                shadow?.let { handOver(it) }
+             }
+         }
+     }
+@@ -179,13 +173,8 @@ class OverlapCrossfader(
+             duration - player.currentPosition
+         } else 0L
+ 
+-        // The main player must not start the next song itself while the shadow is playing it:
+-        // pause it just before the end (or right after it advanced on its own).
+-        if (!pausedByMe && (currentIndex == toIndex || remaining <= PAUSE_AT_END_MS)) {
+-            suppressPwrEvent = true
+-            player.pause()
+-            pausedByMe = true
+-        }
++        // No pause at the boundary: the main player seeks in place (or straight to the next item),
++        // which is what stopped the click from a pause-then-restart.
+         sh.playWhenReady = userRequestedPlay
+ 
+         val fadeOut = if (currentIndex == fromIndex) {
+@@ -203,7 +192,7 @@ class OverlapCrossfader(
+         }
+ 
+         // Hand over once the shadow has faded all the way in and the main player is at its boundary.
+-        if ((sh.currentPosition >= durationMs && (pausedByMe || currentIndex == toIndex)) ||
++        if ((sh.currentPosition >= durationMs && (currentIndex == toIndex || remaining <= PAUSE_AT_END_MS)) ||
+             (stallSinceMs > 0L && System.currentTimeMillis() - stallSinceMs > STALL_GIVE_UP_MS)
+         ) {
+             handOver(sh)
+@@ -211,7 +200,10 @@ class OverlapCrossfader(
+     }
+ 
+     private fun handOver(sh: ExoPlayer) {
+-        val position = sh.currentPosition
++        // The shadow decodes ahead of what it has actually played, so taking its raw position would
++        // restart the main player a few milliseconds back - the little repeat you could hear. A
++        // small lead starts it at (or just past) where the shadow had been heard.
++        val position = sh.currentPosition + HANDOVER_LEAD_MS
+         val target = toIndex
+         // Keep the shadow alive for a moment after the main player starts: releasing it first left
+         // a gap you could hear. It is stopped shortly after, in tick().
+@@ -219,13 +211,12 @@ class OverlapCrossfader(
+         _fadeFactor.value = 1f
+         // The main player takes the next song over at wherever the shadow got to. Its queue,
+         // notification, history and every listener carry on exactly as if it had advanced itself.
++        // No pause: seek in place, which is what stopped the restart click.
+         player.seekTo(target, position)
+         player.playWhenReady = userRequestedPlay
+         fromIndex = -1
+         toIndex = -1
+         fading = false
+-        pausedByMe = false
+-        suppressPwrEvent = false
+         stallSinceMs = 0L
+     }
+ 
+@@ -236,12 +227,13 @@ class OverlapCrossfader(
+         fromIndex = -1
+         toIndex = -1
+         fading = false
+-        pausedByMe = false
+-        suppressPwrEvent = false
+         stallSinceMs = 0L
+         userRequestedPlay = player.playWhenReady
+     }
+ 
++    /** Stops the shadow player, as the sleep timer or the service ending must also stop. */
++    fun stop() = reset()
++
+     private fun releaseShadow() {
+         shadow?.let {
+             runCatching { it.stop() }
+@@ -270,5 +262,8 @@ class OverlapCrossfader(
+ 
+         /** How long the shadow stays alive after the main player starts, so there is no audible gap. */
+         private const val HANDOVER_RELEASE_MS = 250L
++
++        /** Lead over the shadow's decode-ahead position, so the hand-over does not repeat a few ms. */
++        private const val HANDOVER_LEAD_MS = 150L
+     }
+ }
+-- 
+2.53.0
+
