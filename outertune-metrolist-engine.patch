@@ -1,4 +1,4 @@
-From 5e80648c172d424b37753f0535c6e2d353e074df Mon Sep 17 00:00:00 2001
+From 4af4e7c4fcbbf58498ba1f8390bd2a0803df623e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:19:43 +0800
 Subject: Android: the Local tab gets Stats, Settings and Account like Home
@@ -62,7 +62,7 @@ index 7057102..dd43b8e 100644
 2.43.0
 
 
-From 1445e31580e458755f53d1410c921e517538311c Mon Sep 17 00:00:00 2001
+From 58d73940149ad42b49319d8bc36b78791b55b94b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
 Subject: Android Local tab: chips stay at the top, search and layout move into
@@ -240,7 +240,7 @@ index dd43b8e..e782829 100644
 2.43.0
 
 
-From 8bc5e3489c1eea7321d99f89325ee8835f326386 Mon Sep 17 00:00:00 2001
+From 2df6771412d76bbebab1dc397be7e6038bad2f1e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:24:29 +0800
 Subject: Widget lyrics: redraw when the next word is due, not once a second
@@ -354,7 +354,7 @@ index 305c846..e555cbd 100644
 2.43.0
 
 
-From dececfb353d3b70d287f8e042a525ac774297b15 Mon Sep 17 00:00:00 2001
+From 7f2b0471670e80434ff302316cc227abdba0e210 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:26:33 +0800
 Subject: Home: Stats, Settings and Account sit on the Recent activity row
@@ -432,7 +432,7 @@ index 188dd20..2e7c44b 100644
 2.43.0
 
 
-From fe1d90be991f7d1d35d33e5a30ae9ee3b92142a9 Mon Sep 17 00:00:00 2001
+From 8851faf78e0bc16175744434e7669be6c2ba82ac Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:27:39 +0800
 Subject: Home: icons move to the Recent activity row only when the chips are
@@ -470,7 +470,7 @@ index 2e7c44b..97265f8 100644
 2.43.0
 
 
-From 665e3407905b79e776f41e5a4868fdb06fefb0e0 Mon Sep 17 00:00:00 2001
+From 2b88af5bb950545f784422b9b9634b18ff747a8b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:31:07 +0800
 Subject: Streams: try every visionOS identity, so one being closed does not
@@ -581,7 +581,7 @@ index 9fa09c8..b7e6b9d 100644
 2.43.0
 
 
-From 45288afae5eedc09d15dec8a24f219f13a9b07ff Mon Sep 17 00:00:00 2001
+From f8b7d689e4901ce2a6fc10f757422fac3ea7047b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 18:59:41 +0800
 Subject: Local tab: count it as a top-level page, so it gets the top bar or
@@ -688,7 +688,7 @@ index e7b8f84..1a0f38e 100644
 2.43.0
 
 
-From 18ed6c865483771adbff0cdd8b3d36d5f696ca25 Mon Sep 17 00:00:00 2001
+From a3e2774eb2544a89a91fd9b3485906e95dc436d9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 18 Nov 2026 21:28:57 +0800
 Subject: Desktop mini player lyrics follow the Fade / Sweep setting
@@ -854,7 +854,7 @@ index 6f8516a..7c40263 100644
 2.43.0
 
 
-From 3129581ba5730a051407789656cc3152523538dd Mon Sep 17 00:00:00 2001
+From becbdcc0e4cfc5441b28c6b47074f9bff3fb7eca Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:24:59 +0800
 Subject: Widget lyrics: highlight style and smooth-word settings, lit by stage
@@ -1244,7 +1244,7 @@ index 4a08bf5..7b86071 100644
 2.43.0
 
 
-From 2446dd8084d2c684b52868fa509ad1f991807523 Mon Sep 17 00:00:00 2001
+From a675bd7d0fbc1a34a25dc9f167dc4237fe0667b8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:30:04 +0800
 Subject: Add Simple reactive player background (ported from InterTune's Living
@@ -4078,7 +4078,7 @@ index 1bd80ea..b2ab9d7 100644
 2.43.0
 
 
-From 6efc00004937c393e91dafd102c663636991694f Mon Sep 17 00:00:00 2001
+From be07fc1a2bf27c9eebeed7f0b165b325fa4e7a74 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:41 +0800
 Subject: Port InterTune radio fixes: dotted song lengths and signed-out
@@ -4311,7 +4311,7 @@ index 8b44a6e..55fc6f9 100644
 2.43.0
 
 
-From 722dbcaa4932a81a7a92b879717db447649846b8 Mon Sep 17 00:00:00 2001
+From 189e36c0c8f7e6edd51664c0d82c85b2e0eaeaba Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:34:54 +0800
 Subject: Radio pages add only songs the queue has not already had
@@ -4391,7 +4391,7 @@ index 3e0ddcd..cbd6e59 100644
 2.43.0
 
 
-From 0eeff7214979b8dc9a67b766fac27af17e743f81 Mon Sep 17 00:00:00 2001
+From 4b53d3e8e9e491ccad02751596bd5ef7cbc81ea4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 10:35:31 +0800
 Subject: Widget lyrics: a new line slides up into place in stages instead of
@@ -4513,7 +4513,7 @@ index cd8c958..4064b7d 100644
 2.43.0
 
 
-From 74e445a8e832b1ccfe0072c35b60a2445dedd921 Mon Sep 17 00:00:00 2001
+From 1d982689eb37f8fa0483620ff6c5f371fe12d5b6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:01 +0800
 Subject: Discord presence: clear before closing and start each session from an
@@ -4780,7 +4780,7 @@ index 995871d..1776e46 100644
 2.43.0
 
 
-From 26123a4eb463919897d6e6e56a95e62c9171b8e1 Mon Sep 17 00:00:00 2001
+From 05bca5472c18b032a3666606e61eaf9163fff3bd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 15:41:30 +0800
 Subject: AutoEQ: match one headphone to another (EQ Studio and Settings >
@@ -5100,7 +5100,7 @@ index b2ab9d7..bbba72a 100644
 2.43.0
 
 
-From 9dfc2bfdbf1e29313f9ea536f06794d1b51cb9e0 Mon Sep 17 00:00:00 2001
+From b6bf3122eb29c2aa3be96b72819169f983d8b8c8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 17:12:59 +0800
 Subject: Fix the Simple reactive colours string: escape the apostrophe (aapt
@@ -5129,7 +5129,7 @@ index bbba72a..920c0f2 100644
 2.43.0
 
 
-From 3fd6086a13929d77938168d97cc6bc1f4c8c97f6 Mon Sep 17 00:00:00 2001
+From 4baea4eb2ee213af8df2903fc1e43274bd9dd624 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 18:50:10 +0800
 Subject: Widget lyrics style preference: EnumListPreference needs its icon
@@ -5157,7 +5157,7 @@ index bbfe850..58883cf 100644
 2.43.0
 
 
-From 1228f794fb13cd5b836e88a7522cdd03a3eab860 Mon Sep 17 00:00:00 2001
+From e12154254b55a39d31c6e0fceaf2aa1874aae040 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 19:39:16 +0800
 Subject: Default music player: MainActivity answers
@@ -5296,7 +5296,7 @@ index 57b2cdf..99da1fb 100644
 2.43.0
 
 
-From d724de8ed967cfdf9e495e84c0a7086ce41328ea Mon Sep 17 00:00:00 2001
+From 819218cc4b3374d9cc1fcef3e9a5ba513c92b451 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
 Subject: Links: a link that starts the app is followed, and YouTube Music
@@ -5400,7 +5400,7 @@ index 604815d..709d82e 100644
 2.43.0
 
 
-From ced9b87f3edadf7716cb04509e985c145b81866e Mon Sep 17 00:00:00 2001
+From 3f69c717607b000b1941ee0b47fa3e8d6b565e8c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
 Subject: Widget: cached cover and seek bar, eased line slide, and spare height
@@ -5580,7 +5580,7 @@ index 0000000..0e7ab96
 2.43.0
 
 
-From cd8a5cfaa72b761724db87156637d5283b5117e7 Mon Sep 17 00:00:00 2001
+From c2bc30c2d0b4e17b624650c02007c7875a5b3457 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:46:21 +0800
 Subject: AutoEQ matching reuses the AutoEQ search dialog instead of a second
@@ -5959,7 +5959,7 @@ index 920c0f2..ecb8dfb 100644
 2.43.0
 
 
-From 536864aff7e04d97ae13e39260b49dd1ce6a31e4 Mon Sep 17 00:00:00 2001
+From bf415aab52c7f66bda4090d0284e261368e855eb Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 20:58:51 +0800
 Subject: AutoEQ: search the full database by source, add Databases dialog; add
@@ -6529,7 +6529,7 @@ index ecb8dfb..37e6249 100644
 2.43.0
 
 
-From fb9e099ea590c38ba344dd324f4ca96ec8227fe8 Mon Sep 17 00:00:00 2001
+From 12d50e5c718f09971b87141cb9e392e7a7ffd281 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 19 Nov 2026 21:36:03 +0800
 Subject: Fix crash opening AutoEQ Databases: bound the list height
@@ -6557,7 +6557,7 @@ index a2a12ce..a107833 100644
 2.43.0
 
 
-From 48813c093df86596d6083dc1b965e385e1e78356 Mon Sep 17 00:00:00 2001
+From a92d45da28e55f6f119f652f47bcb3b50bfd547d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:47:45 +0800
 Subject: BetterLyrics: fall back to the older host when the new one has
@@ -6652,7 +6652,7 @@ index 803d169..6f0392c 100644
 2.43.0
 
 
-From 63b032bc02e4c44a72dc73fbb7d0b7cf7bbeb368 Mon Sep 17 00:00:00 2001
+From f690df560455c273a19dd0f6faee98d148eb32fa Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 18:55:06 +0800
 Subject: BetterLyrics: log which host answered each lookup
@@ -6712,7 +6712,7 @@ index 6f0392c..888576c 100644
 2.43.0
 
 
-From cc4df1cc9b2463c3d72240ed0a84ec50a8795312 Mon Sep 17 00:00:00 2001
+From ced3ab303988dbb5210ede423f91ec3df6c9957b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:12:00 +0800
 Subject: Tickable, reorderable icons beside and in the search field; replace
@@ -7183,7 +7183,7 @@ index 37e6249..728db04 100644
 2.43.0
 
 
-From ffa9d4f35559ab03ae2dbe31b7b9e2218d71fca0 Mon Sep 17 00:00:00 2001
+From 54839e462be7924fa48d9ef344aed6daefa6275d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:17:40 +0800
 Subject: Liquid glass: joined mini player and tabs panel, top bar pill,
@@ -7847,7 +7847,7 @@ index d3954fa..b65c0b4 100644
 2.43.0
 
 
-From 14cb6b7820bddfc9d0a8f183b16880d4e63dfc7a Mon Sep 17 00:00:00 2001
+From 32017c8986593fc762cd5e818c7c0ee51608f7b4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 20 Nov 2026 19:20:52 +0800
 Subject: Liquid glass for floating buttons through a glass host, with its own
@@ -8250,7 +8250,7 @@ index b380a56..2332d60 100644
 2.43.0
 
 
-From 29d9a70019b04af3efa690974d6db14777ef4774 Mon Sep 17 00:00:00 2001
+From 5448417396d5c8a5bddc6f4986859bccabae7c40 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:13:40 +0800
 Subject: Fix compile errors in liquid glass dialog and icon lists
@@ -8313,7 +8313,7 @@ index 8a4baa9..5769e86 100644
 2.43.0
 
 
-From 2bed81fc87cc6aec7ff6fde8d9d0687352fa347c Mon Sep 17 00:00:00 2001
+From 10be9ac8d51bf75153c19ecc9ef949e0c1928c29 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 10:15:05 +0800
 Subject: Liquid glass back buttons with their own toggle
@@ -9390,7 +9390,7 @@ index 2332d60..7796d6c 100644
 2.43.0
 
 
-From b7f85254e7dc63e58e4b41cb1e6b011fe23f9ec4 Mon Sep 17 00:00:00 2001
+From 4eaf6006c892e7a923d41bc14649c0e5e99c8665 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:11:43 +0800
 Subject: Liquid glass: remaining back buttons, queue bar pane over the list,
@@ -9872,7 +9872,7 @@ index 7796d6c..12aa376 100644
 2.43.0
 
 
-From fd9788e0e05c5c5f43f941c48fa3273c96a4b772 Mon Sep 17 00:00:00 2001
+From 46a64aa15fb43cc072d367e1950a3c390087881a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 11:29:23 +0800
 Subject: Fix missing imports in BottomSheet and Queue
@@ -9913,7 +9913,7 @@ index 07895f0..91af733 100644
 2.43.0
 
 
-From 77c69cd1b30740dc90c1110624222fc638bd7480 Mon Sep 17 00:00:00 2001
+From 95020eeddc398c598e1e81efffc711a185bb1eab Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:08:42 +0800
 Subject: Liquid glass: queue pane above system buttons, hosted controls clip
@@ -10429,7 +10429,7 @@ index 12aa376..e450437 100644
 2.43.0
 
 
-From af858be045c5b3aa51321e61c052edef565ed4d8 Mon Sep 17 00:00:00 2001
+From 21db09b30d9c236fb6fca4d93c3e48b80bd9d3ce Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:09:35 +0800
 Subject: Add LyricsPlus (YouLy+) as a lyrics provider
@@ -10682,7 +10682,7 @@ index 0000000..339ff43
 2.43.0
 
 
-From 416154c4103fbd8ed69cb5097feb37f84e5d2f9e Mon Sep 17 00:00:00 2001
+From 86923d6fd3e95915457b0ff22843a7e725f3246f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 18:10:20 +0800
 Subject: Lyrics: search with InterTune's cleaned title, album and first
@@ -10873,7 +10873,7 @@ index 888576c..aa36196 100644
 2.43.0
 
 
-From b078b11df5066c9b6304cd50a57526c984554066 Mon Sep 17 00:00:00 2001
+From a135f72aa4b046a087f7a518e346bb06bc3354d7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:13:03 +0800
 Subject: LRCLIB: read the new word-synced lyricsfile
@@ -11088,7 +11088,7 @@ index 35e4ca2..2ab36fe 100644
 2.43.0
 
 
-From ce77d2040daef1c7d9f896e55d369fca586548da Mon Sep 17 00:00:00 2001
+From 0928f013183613e86efb62bdbf5d0944c134e8b2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 19:21:01 +0800
 Subject: LRCLIB word-synced lyrics as their own provider
@@ -11241,7 +11241,7 @@ index 5ed5d86..aff13a2 100644
 2.43.0
 
 
-From 3e6101c778bfd2f2658efe593e35cdd1433c9bb5 Mon Sep 17 00:00:00 2001
+From 9cd5be2bc1b0b87eff416cfd91c8afd87da4c90a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:05 +0800
 Subject: Liquid glass for the equalizer cards (with a settings toggle); denser
@@ -11509,7 +11509,7 @@ index e450437..221240c 100644
 2.43.0
 
 
-From 00b554477307fb3f06812701e0cea84906b6e623 Mon Sep 17 00:00:00 2001
+From 00eaf3713809ae5b4063c34561d8c542afb7c910 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 16:56:13 +0800
 Subject: BackButton: dp import
@@ -11536,7 +11536,7 @@ index 1d6b719..947919f 100644
 2.43.0
 
 
-From bd14a6da2ce7fd174cd544743a946050ce564957 Mon Sep 17 00:00:00 2001
+From 6b1f57e2ba2424032ce7ff6e2515db13108c5f0e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:05:24 +0800
 Subject: Precache the next N songs (slider, default 2) and smooth notification
@@ -11902,7 +11902,7 @@ index a753533..724b8f5 100644
 2.43.0
 
 
-From 1db9f4a71152dd083f3ae6f83481091950d0c106 Mon Sep 17 00:00:00 2001
+From 31f570dd3aaa2db85a8da624a6c1bc39d20626aa Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:07:19 +0800
 Subject: Retry unavailable tracks under the ID YouTube Music now serves
@@ -12024,7 +12024,7 @@ index 0000000..fd28551
 2.43.0
 
 
-From 6da132ac1d6253b2f74d5c02b9629bef070f8ab7 Mon Sep 17 00:00:00 2001
+From 67c51015a63b2dc204a9d8fd0c70003b56010934 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:18:03 +0800
 Subject: Hold the next button to preview the next song (with optional label)
@@ -12307,7 +12307,7 @@ index 626cc45..9e4f62f 100644
 2.43.0
 
 
-From ccb9a10362943d182a05ec6b8ca8802c4a60713d Mon Sep 17 00:00:00 2001
+From 9c4179a7915726590931ffabebbc9a18c9334720 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 22 Nov 2026 22:26:38 +0800
 Subject: Fix combine() arity: fold duck and preview factors into one flow
@@ -12341,7 +12341,7 @@ index 169a2d8..3c42823 100644
 2.43.0
 
 
-From 9761e33a3b322a1c81f97ce32db58aa2e5c99a19 Mon Sep 17 00:00:00 2001
+From 25a54f9f5daae751fdef9cec0fc73a3719196be9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 10:44:29 +0800
 Subject: Preview label: a small translucent Previewing pill, like the
@@ -12425,7 +12425,7 @@ index d365d6f..b1d4303 100644
 2.43.0
 
 
-From b82921fd516f5d2681def9ab731a8798644bc20c Mon Sep 17 00:00:00 2001
+From fbaa69843dbf58e2bea08cdf97092fbe8a33bbd7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 23 Nov 2026 11:09:46 +0800
 Subject: Liquid glass for the settings search field
@@ -12492,7 +12492,7 @@ index 8ad67eb..3b606e7 100644
 2.43.0
 
 
-From ea78f14b7c71abfe166d516c7c923d4281786111 Mon Sep 17 00:00:00 2001
+From e5b303acd37fab5b288997780a9ae67fe03480d9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 11:35:45 +0800
 Subject: Equaliser: a draggable scrollbar over the curve for the band strip
@@ -12655,7 +12655,7 @@ index 1485d1a..9cd2a6d 100644
 2.43.0
 
 
-From 29bbd2fb73f5433befe2d70ef4e18539d8a5e426 Mon Sep 17 00:00:00 2001
+From 4f6676ac86e06a66bf9f08ddbc54f451ce4f5b63 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:18:35 +0800
 Subject: Equaliser scrollbar: a visible track behind the thumb
@@ -12692,7 +12692,7 @@ index 9cd2a6d..f686388 100644
 2.43.0
 
 
-From ae6465ae7eb4e13571a213cd193a66d6dbaf872b Mon Sep 17 00:00:00 2001
+From de0a2efaad66dcb81451f43b8553b8394c467608 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 12:48:15 +0800
 Subject: Equaliser scrollbar: sit between the curve's dotted lines
@@ -12766,7 +12766,7 @@ index f686388..9ca8a21 100644
 2.43.0
 
 
-From c0d7b11fb00c3e3d7241203d5ef76da4d585bde5 Mon Sep 17 00:00:00 2001
+From 9549f39c2d07b68cec2c2ddc724755c9a40cc72c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 24 Nov 2026 17:21:28 +0800
 Subject: Android: ducking and precache on by default, ordered with the slider
@@ -12921,7 +12921,7 @@ index 9e4f62f..0363e15 100644
 2.43.0
 
 
-From 29cd2ce527c60dd9caa8cb8607f53968b2907788 Mon Sep 17 00:00:00 2001
+From 027245b9a8616f1f2e168541766016ebf39bc0a3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:15:25 +0800
 Subject: Android: Settings can't vanish from both icon lists, Like in player
@@ -13276,7 +13276,7 @@ index 221240c..c3e0dfb 100644
 2.43.0
 
 
-From 1b96708c00d6a0862f76610cb97aaf5b86395299 Mon Sep 17 00:00:00 2001
+From 8ca0c64cc190d5c9f01d6038dbd383e78702bcc9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:21:01 +0800
 Subject: Android: player menu skips buttons already on the row; prompt when
@@ -13457,7 +13457,7 @@ index c3e0dfb..7a63e4a 100644
 2.43.0
 
 
-From 28afe12a7ae3a0119885dc62316ae9c3b44f499e Mon Sep 17 00:00:00 2001
+From b626fea6a72565ae1fb407fe21f2d5040952cb45 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 09:25:56 +0800
 Subject: Android: update notification frequency slider
@@ -13714,7 +13714,7 @@ index b6bb84b..ba5b165 100644
 2.43.0
 
 
-From 7835b5fc15fb9c5c0e6d878fd1d7982af6616886 Mon Sep 17 00:00:00 2001
+From dd821cdd0b02b3a584acda643d50d5f05c76bbfc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 10:11:34 +0800
 Subject: Queue: last song clears the glass controls bar (measure its full
@@ -13756,7 +13756,7 @@ index 28acf08..632fff9 100644
 2.43.0
 
 
-From de2fb368983f8c09f90ca8606f2940da9a380225 Mon Sep 17 00:00:00 2001
+From efccaae134fced5bb2fbbc44ba0f85f9d959172c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 12:08:21 +0800
 Subject: Fix unescaped apostrophe in settings_icon_cannot_hide string
@@ -13784,7 +13784,7 @@ index 7a63e4a..0d04fd7 100644
 2.43.0
 
 
-From d04ffb2937a10c6de757b48938c079222c6c99e0 Mon Sep 17 00:00:00 2001
+From 718eebc29d42093b124f41d8a0c32cc78960935b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:16:27 +0800
 Subject: Audio: limiter after the pitch shifter, so pitched-up loud tracks do
@@ -13969,7 +13969,7 @@ index 7d9c542..c92b8f5 100644
 2.43.0
 
 
-From 03bf00cef0aa2ae734076e7622fa7595d8eab688 Mon Sep 17 00:00:00 2001
+From 121f4dfce318b499021795165c9a9912339a187b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:19:44 +0800
 Subject: Playlist import: CSV and text, next to M3U, with matching shared
@@ -14400,7 +14400,7 @@ index 0d04fd7..3b96125 100644
 2.43.0
 
 
-From 02b887e11b396a06e7d216c9b78287f6134c529f Mon Sep 17 00:00:00 2001
+From 878bf162268e13fa77a16138364886545007e825 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 17:31:02 +0800
 Subject: Equaliser: curve in a rounded container, full-height scroll thumb
@@ -14626,7 +14626,7 @@ index 38b8ec9..13da3d5 100644
 2.43.0
 
 
-From 4239b5dac9d752013af0be054c506b65019507e7 Mon Sep 17 00:00:00 2001
+From e315086f235e8699bf23638037eea3ab8c6224f5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 18:26:08 +0800
 Subject: Fix build: media3 1.8 chain interface, SongEntity localPath
@@ -14699,7 +14699,7 @@ index ef4e19f..136acd3 100644
 2.43.0
 
 
-From 1f38e31c97e1c390350c26d42e835abfdbee6f22 Mon Sep 17 00:00:00 2001
+From 20c99bd52eb9e41ba86bf74493de97dc344146ae Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 25 Nov 2026 22:14:56 +0800
 Subject: Fix build: media3 1.8 chain takes the input Format
@@ -14749,7 +14749,7 @@ index 9c6eed4..793903b 100644
 2.43.0
 
 
-From 6cc1d0afd55b096a391c857db909f515df16faec Mon Sep 17 00:00:00 2001
+From d406a9494db10f68abeb20f170d253ac2e203a0f Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 10:51:37 +0800
 Subject: Glass: search results bar and settings search follow the Search and
@@ -14828,7 +14828,7 @@ index 3b606e7..9fee308 100644
 2.43.0
 
 
-From a6ac70fba6a71fab31fe8aba46b22ee0206d763e Mon Sep 17 00:00:00 2001
+From 7c90f522e0874548f9180c14861b46bac68ffd35 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:08:49 +0800
 Subject: Fix SearchBar import line
@@ -14856,7 +14856,7 @@ index a325c2a..1d1871d 100644
 2.43.0
 
 
-From 3cfdd6a769e01e883d73aa10c98c9cb323edcdc2 Mon Sep 17 00:00:00 2001
+From ca4c62758a067b3176116fb2143d14a77286cbaf Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 26 Nov 2026 12:23:20 +0800
 Subject: Glass: search bar outside the nav host uses the app backdrop; host
@@ -14924,7 +14924,7 @@ index 1d1871d..1396afb 100644
 2.43.0
 
 
-From 8650027aec51cef386e450defbcbd01a284142f5 Mon Sep 17 00:00:00 2001
+From 5cb38aa4513a2778a0d90bf238b5c7768e3f4541 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 14:58:22 +0800
 Subject: Android EQ band editor: Q slider colour by value, green at 1.0 (log
@@ -14965,7 +14965,7 @@ index 050415a..d7158af 100644
 2.43.0
 
 
-From 48f4cb57046b824324e06463008375655546a06f Mon Sep 17 00:00:00 2001
+From 6e36ec9b14cdfdfa3bec8a23c2a0dc61a5c63115 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 18:10:59 +0800
 Subject: Sound curve migration: second pick limited to the first's source and
@@ -15039,7 +15039,7 @@ index 3b96125..79a0df4 100644
 2.43.0
 
 
-From 524f9ba25d7a46e4bb43086da4fc0224d741e389 Mon Sep 17 00:00:00 2001
+From 1f7741da50bb693c8370f81b0665492b6a6e1f4d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 28 Nov 2026 22:52:00 +0800
 Subject: Equalizer: liquid glass rounded container for the playback controls,
@@ -15210,7 +15210,7 @@ index 79a0df4..d271976 100644
 2.43.0
 
 
-From 8d2562b34e9109ad634a4696fbe38e59c7326670 Mon Sep 17 00:00:00 2001
+From 444c31029c01a1752395f2bf3982df12ae362ed1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:05:58 +0800
 Subject: Lyrics: lrc.red, BiniLyrics and Unison providers; translation and
@@ -15870,7 +15870,7 @@ index 0000000..08702f5
 2.43.0
 
 
-From d6fde336745bcd7047bb3aa07468bfd42880f63d Mon Sep 17 00:00:00 2001
+From 68012e121054ebaf9f5ad0d8bd0bde651c77a487 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 11:14:10 +0800
 Subject: Settings search: scroll to the tapped setting and pulse it
@@ -16050,7 +16050,7 @@ index 0000000..f284ec9
 2.43.0
 
 
-From 93e687fa6c86d751e52af1ddbe048eef575e8c40 Mon Sep 17 00:00:00 2001
+From 4a18c849fd4da2cac5667a01203a21f89b5170d0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:01:19 +0800
 Subject: LyricsTranslator: import Semaphore from kotlinx.coroutines.sync
@@ -16078,7 +16078,7 @@ index 0a4dcc3..8dbe4f5 100644
 2.43.0
 
 
-From 252a18e86389582ea5ed01da706d5fb7223f7360 Mon Sep 17 00:00:00 2001
+From 33872e1a1e007f482cd37491c626055d521a26ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:24:36 +0800
 Subject: Lyrics translation: honour provider translations, fix duet lines
@@ -16252,7 +16252,7 @@ index fcf2694..ce512e9 100644
 2.43.0
 
 
-From 4286cd4f9f31bcfa0f10815cc0a0093c374f5400 Mon Sep 17 00:00:00 2001
+From d7c43a2af1f5beeaf9b9646fc6aac343abde0fae Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 12:55:55 +0800
 Subject: Lyrics: keep the word sweep on the right line when translated lines
@@ -16323,7 +16323,7 @@ index 21f189c..62a6bfe 100644
 2.43.0
 
 
-From c709ae9d7beaf710cf6129bb7d0f98100312c6da Mon Sep 17 00:00:00 2001
+From c828022c03f5aee0b000a771feeea229139ef098 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:18:20 +0800
 Subject: Lyrics: declare the list-change effect after currentLineIndex
@@ -16375,7 +16375,7 @@ index 62a6bfe..98823dc 100644
 2.43.0
 
 
-From 9a31fd6ec6c77313ebce5a85bad11869be5541dd Mon Sep 17 00:00:00 2001
+From 38e623b8e8205442a28b93ac6b1bb69198090029 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:43:52 +0800
 Subject: LyricsTranslator: retry non-Latin lines the batch left unchanged; do
@@ -16503,7 +16503,7 @@ index a12572c..9c964a2 100644
 2.43.0
 
 
-From b4d626a8abb55415d2b8c15701edbf38103a585b Mon Sep 17 00:00:00 2001
+From e462b0322dfde767e20f305805c30b77e3f3ebb6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 13:46:02 +0800
 Subject: LyricsTranslator: throttle requests, longer backoff on 429, show
@@ -16619,7 +16619,7 @@ index 98823dc..63a670b 100644
 2.43.0
 
 
-From 5e757b36920084c4740d5c2653b44c18376a18b7 Mon Sep 17 00:00:00 2001
+From c3c2f2a1f39faf40d1c420100eeb1fe83a217bba Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 17:26:54 +0800
 Subject: Local tab: pull down to rescan the scan folders without stopping
@@ -16802,7 +16802,7 @@ index e782829..67eb185 100644
 2.43.0
 
 
-From a2cc08403edc77df9a00ac7cbafef9761eaa8ddb Mon Sep 17 00:00:00 2001
+From 4129f7aa7adaa1a9b6ff04fb3e8f63948d1cf21d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 22:30:53 +0800
 Subject: Discord: OuterTune icon and Deezer cover lookup for local songs;
@@ -17051,7 +17051,7 @@ index e6e08ed..84c9f9c 100644
 2.43.0
 
 
-From 4c49951a0a20f5148d0cec1d4568dd9198fabce4 Mon Sep 17 00:00:00 2001
+From 50e5e58bdf152beb9407590da6af2acf04af7378 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 22:41:00 +0800
 Subject: Discord: use the OuterTune application ID; no large image falls back
@@ -17119,7 +17119,7 @@ index ac9e68e..03d8ab9 100644
 2.43.0
 
 
-From f24a37899f97662ae4ae5662b4b32672b322eac6 Mon Sep 17 00:00:00 2001
+From 97deaed449ca6e11f336911fd093febdb0370466 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 09:34:46 +0800
 Subject: Soulseek on Android: search source, downloads into the Local library,
@@ -22620,7 +22620,7 @@ index 013593d..f218876 100644
 2.43.0
 
 
-From b828f1401492ab36207ce8a603daad509165e356 Mon Sep 17 00:00:00 2001
+From 58d28c8b89d349555780b1a05ce44ecc712bdabe Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 09:39:39 +0800
 Subject: Soulseek results: sort menu (best match, quality, speed, size, queue,
@@ -22818,7 +22818,7 @@ index b7d893e..c472bae 100644
 2.43.0
 
 
-From 2ff97bb8b632fb00231f262da87cc01931d1f270 Mon Sep 17 00:00:00 2001
+From 128dcc90342d2fdb72990fa91167ae5b2ec6c745 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 12:00:00 +0800
 Subject: Soulseek: stop the start-up hook from being able to crash the app
@@ -22996,7 +22996,7 @@ index b6e46a9..4325bcd 100644
 2.43.0
 
 
-From 2548f646b9e317d77c53afe631d59dd882f84ae4 Mon Sep 17 00:00:00 2001
+From 598f891838a7eb44695b72435f677c8b31804a6e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 18:33:31 +0800
 Subject: Soulseek: tab, per-screen default source, sort pill, speeds,
@@ -23622,7 +23622,7 @@ index f218876..1316017 100644
 2.43.0
 
 
-From 76252c5b501e0b523dfd7b714bd753629270dfc7 Mon Sep 17 00:00:00 2001
+From 9e0a602973d08d987a77cc7734bca83e3052cc96 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 10:54:13 +0800
 Subject: Soulseek: UPnP port mapping, saved download queue, resumable
@@ -24318,7 +24318,7 @@ index 1ba7c01..21b9e34 100644
 2.43.0
 
 
-From 1624291bffbf3ce61603b3391332901564a11995 Mon Sep 17 00:00:00 2001
+From 41cd4054ac1290013dd9fc30fdbd6e0c1faa34ac Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 12:20:59 +0800
 Subject: Soulseek tab layout fix, auto-reconnect, show-password toggle;
@@ -24712,7 +24712,7 @@ index 507055b..522784b 100644
 2.43.0
 
 
-From 0d556412921ef1ed3ebb943474c6c5056f9dea29 Mon Sep 17 00:00:00 2001
+From 6c9b47a9165eeffbecb995dfa7d463ffeede0da3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 13:00:00 +0800
 Subject: Soulseek: stop two sign-ins fighting over the account; share folders
@@ -25026,7 +25026,7 @@ index 21b9e34..01f4636 100644
 2.43.0
 
 
-From fa917c572dc011b8424d057ffddc51998e5a6662 Mon Sep 17 00:00:00 2001
+From bc5a460d5ee1cde6a0fcbb4aacde1d0d9a9040cc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 14:00:00 +0800
 Subject: Soulseek: keep a search running while the app is in the background
@@ -25281,7 +25281,7 @@ index 0000000..eb5fcd5
 2.43.0
 
 
-From 60cce125f54ef759d68710274d3eb3aa47667b49 Mon Sep 17 00:00:00 2001
+From 72bf18c9522011b8f7e59f2685e35015509606e3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 16:33:58 +0800
 Subject: Soulseek: show where a search is lost; ping the server; log server
@@ -25451,7 +25451,7 @@ index 01f4636..19ad68a 100644
 2.43.0
 
 
-From 21e3976463fa1b8b094db77ef0de4f0a588d0c8b Mon Sep 17 00:00:00 2001
+From aee400f42e424be034278126b684b355824494c8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 2 Dec 2026 13:11:40 +0800
 Subject: Soulseek: keep downloads running in the background too
@@ -25590,7 +25590,7 @@ index 4992b56..c49cbbf 100644
 2.43.0
 
 
-From 28857485edf57a8ad1f7b1e1f4e5242be10c5f56 Mon Sep 17 00:00:00 2001
+From c969aeabc2bf58538dcd539472737ff03384f3a3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 2 Dec 2026 14:24:49 +0800
 Subject: Soulseek: stop stale dials starving a new search, extend window while
@@ -25687,7 +25687,7 @@ index 19ad68a..16dc56e 100644
 2.43.0
 
 
-From 9e80a35d2fc9e1b2fdce13b621825a7e6d7b5360 Mon Sep 17 00:00:00 2001
+From 39df10d378af6d805e309285d2fd98dcc9e02815 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 13:27:05 +0800
 Subject: Local music: custom order for the local songs list with a lock and
@@ -25940,7 +25940,7 @@ index d27b0ea..58fccf0 100644
 2.43.0
 
 
-From a4cbef8e738734bdcd8991eef5ce53f401ffa107 Mon Sep 17 00:00:00 2001
+From 37205f0cfb76ecee02fc75b892bff34ddc2cb8ce Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 13:33:56 +0800
 Subject: Folders: handle the Custom sort in the directory tree's sort
@@ -25968,7 +25968,7 @@ index 19c4993..21db8ed 100644
 2.43.0
 
 
-From 6396caacc50979e1f808c76b738cd5e6a270fe67 Mon Sep 17 00:00:00 2001
+From 5bcc7cc0908a19b4bf39c97c87105a92b2c551e1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 18:53:37 +0800
 Subject: Local songs: the reorder lock is always shown; tapping it outside
@@ -26014,7 +26014,7 @@ index 7eb50be..e0ae8ab 100644
 2.43.0
 
 
-From 7c00ccfc5a32100dc6c617c65bbc41b451d37bb9 Mon Sep 17 00:00:00 2001
+From 41b5b2e503cc4f08fc981c88db030cb363db2191 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 19:27:05 +0800
 Subject: Sort controls: rounded chip and highlighted pill menu instead of
@@ -26193,7 +26193,7 @@ index f7a0bb1..495dab3 100644
 2.43.0
 
 
-From ec2c6d2a09f3b66fdc17176a7b1ab7ed47adba27 Mon Sep 17 00:00:00 2001
+From 903e47f5b53df571a4df470a1a580fee20dda72c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 6 Dec 2026 19:34:35 +0800
 Subject: SortHeader: no local function inside the inline composable
@@ -26248,11 +26248,12 @@ index 495dab3..b0a3392 100644
 -- 
 2.43.0
 
-From dab46608a5a6e3d1ae75b9cf6b6246829aaf7f70 Mon Sep 17 00:00:00 2001
+
+From c879dbc741f78094241d04baf6623b8e61120aa8 Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Mon, 7 Dec 2026 20:13:42 +0800
-Subject: [PATCH 1/2] Soulseek: the real bird logo, monochrome, for tab, search
- source and settings
+Subject: Soulseek: the real bird logo, monochrome, for tab, search source and
+ settings
 
 ---
  .../com/dd3boh/outertune/ui/icons/AppIcons.kt | 62 +++++++++++++++++++
@@ -26265,7 +26266,7 @@ Subject: [PATCH 1/2] Soulseek: the real bird logo, monochrome, for tab, search
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt b/app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt
 new file mode 100644
-index 000000000..01e0b8c63
+index 0000000..01e0b8c
 --- /dev/null
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/icons/AppIcons.kt
 @@ -0,0 +1,62 @@
@@ -26332,7 +26333,7 @@ index 000000000..01e0b8c63
 +        "-17.3-40.4-17.3-40.4s31.7 7.2 47.6 23.1l64.9 64.9 37.5 69.2-25.9 5.8 11.5 28.8z"
 +}
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt
-index 0222d21b0..f31170b43 100644
+index 0222d21..f31170b 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/Screens.kt
 @@ -13,7 +13,6 @@ import androidx.annotation.StringRes
@@ -26361,7 +26362,7 @@ index 0222d21b0..f31170b43 100644
      enum class LibraryFilter {
          ALL, ALBUMS, ARTISTS, PLAYLISTS, SONGS, FOLDERS
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt
-index 7a36b3fbf..bb6c09bd9 100644
+index 7a36b3f..bb6c09b 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/search/SearchScreen.kt
 @@ -32,7 +32,6 @@ import androidx.compose.material.icons.Icons
@@ -26390,7 +26391,7 @@ index 7a36b3fbf..bb6c09bd9 100644
                              contentDescription = null
                          )
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt
-index 16426d54f..dec004e82 100644
+index 16426d5..dec004e 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SettingsScreen.kt
 @@ -26,7 +26,6 @@ import androidx.compose.material.icons.rounded.SystemUpdate
@@ -26419,7 +26420,7 @@ index 16426d54f..dec004e82 100644
              )
              PreferenceEntry(
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
-index 76e4a64c3..6f07e0d27 100644
+index 76e4a64..6f07e0d 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/SoulseekSettings.kt
 @@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
@@ -26448,14 +26449,14 @@ index 76e4a64c3..6f07e0d27 100644
                  isEnabled = hasAccount && !shareEnabled,
                  onCheckedChange = onAutoConnectChange,
 -- 
-2.53.0
+2.43.0
 
 
-From 80d407bb6c1dc71e51c66050e9bd6bf4748b6e4c Mon Sep 17 00:00:00 2001
+From 8c8fe1cc3f5439983138b5ef190059c05d400d7c Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Mon, 7 Dec 2026 20:13:48 +0800
-Subject: [PATCH 2/2] ReplayGain: two-way -14 LUFS equalisation replaces
- one-way normalisation
+Subject: ReplayGain: two-way -14 LUFS equalisation replaces one-way
+ normalisation
 
 ---
  .../com/dd3boh/outertune/audio/ReplayGain.kt  |  41 ++++
@@ -26468,7 +26469,7 @@ Subject: [PATCH 2/2] ReplayGain: two-way -14 LUFS equalisation replaces
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt b/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
 new file mode 100644
-index 000000000..0da196a01
+index 0000000..0da196a
 --- /dev/null
 +++ b/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
 @@ -0,0 +1,41 @@
@@ -26514,7 +26515,7 @@ index 000000000..0da196a01
 +        (-loudnessOverReferenceDb).coerceIn(-MAX_CUT_DB, MAX_BOOST_DB)
 +}
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
-index c92b8f575..9704c3e2a 100644
+index c92b8f5..9704c3e 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 @@ -85,6 +85,7 @@ import com.dd3boh.outertune.constants.DiscordTokenKey
@@ -26562,7 +26563,7 @@ index c92b8f575..9704c3e2a 100644
                  } else {
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt
 new file mode 100644
-index 000000000..87e4b5b72
+index 0000000..87e4b5b
 --- /dev/null
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/AutoEqMatchDialog.kt
 @@ -0,0 +1,188 @@
@@ -26755,7 +26756,7 @@ index 000000000..87e4b5b72
 +    }
 +}
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 7b86071ce..68cdd8ea3 100644
+index 7b86071..68cdd8e 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -382,7 +382,7 @@ We recycle translations from upstream, they are pulled periodically. -->
@@ -26768,14 +26769,15 @@ index 7b86071ce..68cdd8ea3 100644
      <string name="auto_skip_next_on_error_desc">Move on to the next song instead of stopping</string>
      <string name="stop_music_on_task_clear">Stop music when the app is swiped away</string>
 -- 
-2.53.0
+2.43.0
 
-From cd008f57d7b45eb62270cc053a3b8af0418c50d2 Mon Sep 17 00:00:00 2001
+
+From 3fe09fddce8f16f9954bcc210b119b2d2574a243 Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Mon, 7 Dec 2026 21:21:14 +0800
-Subject: [PATCH] True overlapping crossfade as its own setting (old one
- renamed Transition fade); fix AutoEq match build (missing strings,
- RateLimited outcome)
+Subject: True overlapping crossfade as its own setting (old one renamed
+ Transition fade); fix AutoEq match build (missing strings, RateLimited
+ outcome)
 
 ---
  .../outertune/constants/PreferenceKeys.kt     |   8 +
@@ -26788,7 +26790,7 @@ Subject: [PATCH] True overlapping crossfade as its own setting (old one
  create mode 100644 app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
-index 9fc66499d..0635f2735 100644
+index 9fc6649..0635f27 100644
 --- a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
 @@ -217,6 +217,14 @@ val CrossfadeKey = booleanPreferencesKey("crossfade")
@@ -26807,7 +26809,7 @@ index 9fc66499d..0635f2735 100644
   * When an artist page has no "Songs" list section of its own, show its "Videos" section (if any)
   * laid out like a song list instead of the video grid/carousel it renders as by default.
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
-index 9704c3e2a..9adc0e82d 100644
+index 9704c3e..9adc0e8 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 @@ -82,6 +82,8 @@ import com.dd3boh.outertune.constants.CrossfadeDefaults
@@ -26901,7 +26903,7 @@ index 9704c3e2a..9adc0e82d 100644
                      // that goes with it.
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 new file mode 100644
-index 000000000..37ff7d922
+index 0000000..37ff7d9
 --- /dev/null
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 @@ -0,0 +1,257 @@
@@ -27163,7 +27165,7 @@ index 000000000..37ff7d922
 +    }
 +}
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
-index 448f1abc9..db0e7e5ae 100644
+index 448f1ab..db0e7e5 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
 @@ -10,6 +10,7 @@ import androidx.compose.material.icons.rounded.Autorenew
@@ -27246,7 +27248,7 @@ index 448f1abc9..db0e7e5ae 100644
  
  /**
 diff --git a/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt b/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt
-index ff65e6dab..b1eea9b8a 100644
+index ff65e6d..b1eea9b 100644
 --- a/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/utils/AutoEqRepository.kt
 @@ -53,9 +53,14 @@ object AutoEqRepository {
@@ -27296,7 +27298,7 @@ index ff65e6dab..b1eea9b8a 100644
      }.onFailure { Log.w(TAG, "Failed to fetch $url", it) }.getOrNull()
  
 diff --git a/app/src/main/res/values/strings-ot.xml b/app/src/main/res/values/strings-ot.xml
-index 1316017f3..7eb2055aa 100644
+index 1316017..7eb2055 100644
 --- a/app/src/main/res/values/strings-ot.xml
 +++ b/app/src/main/res/values/strings-ot.xml
 @@ -190,6 +190,9 @@ while also allowing users to translate our app as well. New, specific strings to
@@ -27328,13 +27330,14 @@ index 1316017f3..7eb2055aa 100644
      <string name="auto_backup_description">Back up settings and library to Downloads/OuterTune Backup</string>
      <string name="auto_backup_unavailable">Needs Android 10 or newer</string>
 -- 
-2.53.0
+2.43.0
 
-From 9559aed574480eb88c53ea95276e60ea44e7411f Mon Sep 17 00:00:00 2001
+
+From 7b8cb9c00ae756d3c9f483bef3173cce772d82b3 Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Mon, 7 Dec 2026 22:16:22 +0800
-Subject: [PATCH] Fix build: ExoPlayer is androidx.media3.exoplayer, and EQ
- search handles RateLimited
+Subject: Fix build: ExoPlayer is androidx.media3.exoplayer, and EQ search
+ handles RateLimited
 
 ---
  .../java/com/dd3boh/outertune/playback/OverlapCrossfader.kt  | 2 +-
@@ -27342,7 +27345,7 @@ Subject: [PATCH] Fix build: ExoPlayer is androidx.media3.exoplayer, and EQ
  2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
-index 37ff7d922..9201e0b23 100644
+index 37ff7d9..9201e0b 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 @@ -1,7 +1,7 @@
@@ -27355,7 +27358,7 @@ index 37ff7d922..9201e0b23 100644
  import kotlinx.coroutines.CoroutineScope
  import kotlinx.coroutines.Job
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt
-index af0200526..7fad1efba 100644
+index af02005..7fad1ef 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/EqualizerSettings.kt
 @@ -422,6 +422,7 @@ internal fun AutoEqSearchDialog(
@@ -27378,12 +27381,13 @@ index af0200526..7fad1efba 100644
              }
              .onFailure { error = it.message }
 -- 
-2.53.0
+2.43.0
 
-From f3323818f8f655500a2df3e47e69ba56785b1c41 Mon Sep 17 00:00:00 2001
+
+From b9511e07f1c16a6d33fe30ca0117ff99ce622284 Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 17:42:54 +0800
-Subject: [PATCH] Crossfade defaults to 3s; hold the shadow alive briefly after
+Subject: Crossfade defaults to 3s; hold the shadow alive briefly after
  hand-over so there is no gap
 
 ---
@@ -27393,7 +27397,7 @@ Subject: [PATCH] Crossfade defaults to 3s; hold the shadow alive briefly after
  3 files changed, 23 insertions(+), 5 deletions(-)
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
-index 9adc0e82d..33b28e8f8 100644
+index 9adc0e8..33b28e8 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 @@ -814,7 +814,7 @@ class MusicService : MediaLibraryService(),
@@ -27406,7 +27410,7 @@ index 9adc0e82d..33b28e8f8 100644
                  .collectLatest(scope) { (enabled, durationSeconds) ->
                      overlapCrossfader.enabled = enabled
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
-index 9201e0b23..635ce07cf 100644
+index 9201e0b..635ce07 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 @@ -58,6 +58,7 @@ class OverlapCrossfader(
@@ -27481,7 +27485,7 @@ index 9201e0b23..635ce07cf 100644
      }
  }
 diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
-index db0e7e5ae..8a319e30a 100644
+index db0e7e5..8a319e3 100644
 --- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/PlayerFrag.kt
 @@ -53,6 +53,7 @@ import com.dd3boh.outertune.constants.CrossfadeDurationKey
@@ -27502,20 +27506,21 @@ index db0e7e5ae..8a319e30a 100644
      val (crossfade, onCrossfadeChange) = rememberPreference(key = CrossfadeKey, defaultValue = CrossfadeDefaults.ENABLED)
      val (crossfadeDuration, onCrossfadeDurationChange) = rememberPreference(
 -- 
-2.53.0
+2.43.0
 
-From e14510877ccdf582770b8b2443a9518f54d317bf Mon Sep 17 00:00:00 2001
+
+From 09a8980cd62481881ca6c3070d90e51f5aa1871b Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 20:10:22 +0800
-Subject: [PATCH] ReplayGain: cap the volume-stage boost at +3.5 dB so hot
- tracks cannot clip
+Subject: ReplayGain: cap the volume-stage boost at +3.5 dB so hot tracks
+ cannot clip
 
 ---
  .../main/java/com/dd3boh/outertune/playback/MusicService.kt   | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
-index 33b28e8f8..02dee98a6 100644
+index 33b28e8..02dee98 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 @@ -990,7 +990,9 @@ class MusicService : MediaLibraryService(),
@@ -27530,13 +27535,14 @@ index 33b28e8f8..02dee98a6 100644
              }
  
 -- 
-2.53.0
+2.43.0
 
-From fbeff323830429bf729593e7e5a358afee3458e8 Mon Sep 17 00:00:00 2001
+
+From 7d7ca802842b3863a95c6489a7948cb978c605f3 Mon Sep 17 00:00:00 2001
 From: notK50BML <notK50BML@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 16:06:32 +0800
-Subject: [PATCH] Crossfade: no pause at hand-over, lead the shadow's position
- to stop the repeat, sleep timer stops the shadow too
+Subject: Crossfade: no pause at hand-over, lead the shadow's position to stop
+ the repeat, sleep timer stops the shadow too
 
 ---
  .../dd3boh/outertune/playback/MusicService.kt |  7 ++-
@@ -27544,7 +27550,7 @@ Subject: [PATCH] Crossfade: no pause at hand-over, lead the shadow's position
  2 files changed, 26 insertions(+), 33 deletions(-)
 
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
-index 02dee98a6..8216f6655 100644
+index 02dee98..8216f66 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
 @@ -553,7 +553,12 @@ class MusicService : MediaLibraryService(),
@@ -27562,7 +27568,7 @@ index 02dee98a6..8216f6655 100644
                  crossfader = Crossfader(scope, this)
                  crossfader.start()
 diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
-index 635ce07cf..9fff28dea 100644
+index 635ce07..9fff28d 100644
 --- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 +++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
 @@ -23,10 +23,8 @@ import kotlinx.coroutines.launch
@@ -27705,5 +27711,862 @@ index 635ce07cf..9fff28dea 100644
      }
  }
 -- 
-2.53.0
+2.43.0
+
+
+From 8da608c33996948cf3c7583fae129621db12eec2 Mon Sep 17 00:00:00 2001
+From: c <c@c>
+Date: Thu, 10 Dec 2026 09:47:52 +0800
+Subject: Android: lyrics translation fade, rounded menus, local file
+ delete/remove, same-song fold matching
+
+Work from this session that the series did not yet carry: translation and romanisation
+fade in across their line; every dropdown takes a rounded corner from the theme; a
+local song can be deleted from the device or removed from the library and scans, with a
+restore row in the local media settings; same-song matching ignores accents, punctuation,
+spacing and a (feat. ...) in the title.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../outertune/constants/PreferenceKeys.kt     |  2 +
+ .../dd3boh/outertune/ui/component/Lyrics.kt   | 17 +++-
+ .../com/dd3boh/outertune/ui/menu/SongMenu.kt  | 82 +++++++++++++++++++
+ .../fragments/LocalMediaSettingsFrag.kt       | 12 +++
+ .../com/dd3boh/outertune/ui/theme/Theme.kt    |  6 ++
+ .../dd3boh/outertune/utils/SameSongMerge.kt   | 24 +++++-
+ .../utils/scanners/LocalMediaScanner.kt       |  6 ++
+ app/src/main/res/values/strings.xml           |  7 ++
+ 8 files changed, 151 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+index 0635f27..c6bacb5 100644
+--- a/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
++++ b/app/src/main/java/com/dd3boh/outertune/constants/PreferenceKeys.kt
+@@ -450,6 +450,8 @@ val ScannerStrictExtKey = booleanPreferencesKey("scannerStrictExt")
+ //val LookupYtmArtistsKey = booleanPreferencesKey("lookupYtmArtists") // removed key
+ 
+ val ScanPathsKey = stringPreferencesKey("inclScanPaths") // previously "scanPaths"
++/** Single local files taken out of the library by hand, one path a line: scans pass over them. */
++val ExcludedSongPathsKey = stringPreferencesKey("exclSongPaths")
+ val ExcludedScanPathsKey = stringPreferencesKey("exclScanPaths") // previously "excludedScanPaths"
+ val LastLocalScanKey = longPreferencesKey("lastLocalScan")
+ 
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/component/Lyrics.kt b/app/src/main/java/com/dd3boh/outertune/ui/component/Lyrics.kt
+index 63a670b..5aaa566 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/component/Lyrics.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/component/Lyrics.kt
+@@ -62,6 +62,7 @@ import androidx.compose.runtime.withFrameMillis
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.alpha
++import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+@@ -575,7 +576,18 @@ fun Lyrics(
+                                 fontWeight = FontWeight.Bold,
+                                 // The consumed colour already carries its own alpha, so a consumed
+                                 // line must not be faded a second time on top of it.
+-                                modifier = Modifier.alpha(
++                                modifier = if (item.isTranslated && isHighlighted && isSynced && karaokeEnabled &&
++                                    displayedCurrentLineIndex >= 0
++                                ) {
++                                    // A translation / romanisation rises into view across the line
++                                    // as it is sung, instead of lighting at the instant the line does.
++                                    val mainStart = lines[displayedCurrentLineIndex].start.toLong()
++                                    Modifier.graphicsLayer {
++                                        val through = ((karaokePosition.longValue - mainStart).toFloat() /
++                                            TRANSLATION_FADE_MS).coerceIn(0f, 1f)
++                                        this.alpha = UNSUNG_ALPHA + (1f - UNSUNG_ALPHA) * through
++                                    }
++                                } else Modifier.alpha(
+                                     if (!isSynced || isHighlighted || isConsumed) 1f else UNSUNG_ALPHA
+                                 )
+                             )
+@@ -771,6 +783,9 @@ private fun SemanticLyrics?.forDisplay(estimateWords: Boolean): SemanticLyrics?
+ 
+ private const val UNSUNG_ALPHA = 0.5f
+ 
++/** How long a translation takes to fade in once its line starts being sung. */
++private const val TRANSLATION_FADE_MS = 900f
++
+ /** How dim a line that has already been sung is. Kept above [UNSUNG_ALPHA] so the two read apart. */
+ private const val CONSUMED_ALPHA = 0.65f
+ 
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/menu/SongMenu.kt b/app/src/main/java/com/dd3boh/outertune/ui/menu/SongMenu.kt
+index 3e225fd..7fb59a0 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/menu/SongMenu.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/menu/SongMenu.kt
+@@ -26,6 +26,8 @@ import androidx.compose.material.icons.rounded.Radio
+ import androidx.compose.material.icons.rounded.Share
+ import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.material3.Icon
++import androidx.compose.foundation.layout.padding
++import androidx.compose.material3.TextButton
+ import androidx.compose.material3.LocalContentColor
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+@@ -82,6 +84,15 @@ import com.dd3boh.outertune.utils.syncCoroutine
+ import com.zionhuang.innertube.YouTube
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.launch
++import android.media.MediaScannerConnection
++import android.widget.Toast
++import androidx.datastore.preferences.core.edit
++import com.dd3boh.outertune.constants.ExcludedSongPathsKey
++import com.dd3boh.outertune.ui.dialog.DefaultDialog
++import com.dd3boh.outertune.utils.dataStore
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.withContext
++import java.io.File
+ import kotlin.math.roundToInt
+ 
+ @Composable
+@@ -146,6 +157,9 @@ fun SongMenu(
+     var showDetailsDialog by rememberSaveable {
+         mutableStateOf(false)
+     }
++    var showDeleteFileDialog by rememberSaveable {
++        mutableStateOf(false)
++    }
+ 
+     ListItem(
+         title = song.song.title,
+@@ -341,6 +355,31 @@ fun SongMenu(
+         ) {
+             showDetailsDialog = true
+         }
++        if (song.song.isLocal) {
++            // Out of the library and out of every later scan; the file stays where it is.
++            GridMenuItem(
++                icon = Icons.Rounded.LibraryAddCheck,
++                title = R.string.remove_local_from_library
++            ) {
++                val path = song.song.localPath
++                onDismiss()
++                coroutineScope.launch {
++                    if (path != null) {
++                        context.dataStore.edit { prefs ->
++                            prefs[ExcludedSongPathsKey] = (prefs[ExcludedSongPathsKey].orEmpty().lines() + path)
++                                .filter { it.isNotBlank() }.distinct().joinToString("\n")
++                        }
++                    }
++                    database.disableLocalSong(song.id)
++                }
++            }
++            GridMenuItem(
++                icon = Icons.Rounded.Delete,
++                title = R.string.delete_file
++            ) {
++                showDeleteFileDialog = true
++            }
++        }
+         if (!song.song.isLocal) {
+             if (song.song.inLibrary == null) {
+                 GridMenuItem(
+@@ -430,6 +469,49 @@ fun SongMenu(
+         )
+     }
+ 
++    if (showDeleteFileDialog) {
++        DefaultDialog(
++            onDismiss = { showDeleteFileDialog = false },
++            icon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
++            title = { Text(stringResource(R.string.delete_file_title)) },
++            content = {
++                Text(
++                    text = stringResource(R.string.delete_file_confirm, song.song.title),
++                    style = MaterialTheme.typography.bodyLarge,
++                    modifier = Modifier.padding(horizontal = 18.dp)
++                )
++            },
++            buttons = {
++                TextButton(onClick = { showDeleteFileDialog = false }) {
++                    Text(text = stringResource(android.R.string.cancel))
++                }
++                TextButton(
++                    onClick = {
++                        showDeleteFileDialog = false
++                        val path = song.song.localPath
++                        onDismiss()
++                        coroutineScope.launch(Dispatchers.IO) {
++                            val gone = path != null && runCatching {
++                                File(path).let { !it.exists() || it.delete() }
++                            }.getOrDefault(false)
++                            if (gone) {
++                                // So the media index forgets it too, and a scan does not find it again.
++                                runCatching { MediaScannerConnection.scanFile(context, arrayOf(path), null, null) }
++                                database.disableLocalSong(song.id)
++                            } else {
++                                withContext(Dispatchers.Main) {
++                                    Toast.makeText(context, R.string.delete_file_failed, Toast.LENGTH_LONG).show()
++                                }
++                            }
++                        }
++                    }
++                ) {
++                    Text(text = stringResource(R.string.delete_file))
++                }
++            }
++        )
++    }
++
+     if (showDetailsDialog) {
+         DetailsDialog(
+             mediaMetadata = song.toMediaMetadata(),
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/LocalMediaSettingsFrag.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/LocalMediaSettingsFrag.kt
+index b7f95a1..4d48c34 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/LocalMediaSettingsFrag.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/settings/fragments/LocalMediaSettingsFrag.kt
+@@ -70,6 +70,7 @@ import com.dd3boh.outertune.R
+ import com.dd3boh.outertune.constants.DownloadExtraPathKey
+ import com.dd3boh.outertune.constants.DownloadPathKey
+ import com.dd3boh.outertune.constants.ExcludedScanPathsKey
++import com.dd3boh.outertune.constants.ExcludedSongPathsKey
+ import com.dd3boh.outertune.constants.LastLocalScanKey
+ import com.dd3boh.outertune.constants.SCANNER_OWNER_LM
+ import com.dd3boh.outertune.constants.ScanPathsKey
+@@ -373,6 +374,17 @@ fun ColumnScope.LocalScannerFrag() {
+     }
+ 
+     // file path selector
++    // Songs removed one at a time from their menu: how many, and a way to let a scan have them back.
++    val (keptOutSongs, onKeptOutSongsChange) = rememberPreference(ExcludedSongPathsKey, defaultValue = "")
++    val keptOutCount = keptOutSongs.lines().count { it.isNotBlank() }
++    if (keptOutCount > 0) {
++        PreferenceEntry(
++            title = { Text(stringResource(R.string.removed_songs_title)) },
++            description = stringResource(R.string.removed_songs_desc, keptOutCount),
++            onClick = { onKeptOutSongsChange("") },
++        )
++    }
++
+     PreferenceEntry(
+         title = { Text(stringResource(R.string.scan_paths_title)) },
+         onClick = {
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/theme/Theme.kt b/app/src/main/java/com/dd3boh/outertune/ui/theme/Theme.kt
+index 2d3fc6c..f999c24 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/theme/Theme.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/theme/Theme.kt
+@@ -8,6 +8,7 @@
+  */
+ package com.dd3boh.outertune.ui.theme
+ 
++import androidx.compose.ui.unit.dp
+ import android.app.UiModeManager
+ import android.content.Context
+ import android.graphics.Bitmap
+@@ -186,6 +187,11 @@ fun OuterTuneTheme(
+     MaterialTheme(
+         colorScheme = colorScheme,
+         typography = MaterialTheme.typography,
++        // Menus take the "extra small" corner, which is nearly square; rounding it rounds every
++        // dropdown at once.
++        shapes = androidx.compose.material3.Shapes(
++            extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
++        ),
+         content = content
+     )
+ }
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt b/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt
+index 202af6a..1d65385 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/SameSongMerge.kt
+@@ -18,16 +18,19 @@ import com.dd3boh.outertune.db.entities.SongPlayStats
+  * have an artist the other lacks stay apart, as does one with no artists at all unless the other
+  * has none either.
+  *
+- * Titles are compared without case or surrounding spaces, and otherwise exactly, so a different
+- * version or the same title by someone else stays apart. Plays and listening time are added
++ * Titles and names are compared without case, accents, punctuation or spacing - "Beyoncé" is
++ * "Beyonce", "Move  With Me!" is "move with me" - and a "(feat. ...)" tacked on to one title is
++ * ignored, since the credits say who is on it. Any other difference ("Live", "Remix", a different
++ * song with the same title by someone else) keeps them apart. Plays and listening time are added
+  * together, and the id played most stands for the group, so its cover and the page it opens are the
+  * version actually listened to. The desktop's Stats does the same - see its mergeSameSongs.
+  */
+ fun mergeSameSongs(rows: List<SongPlayStats>): List<SongPlayStats> {
+-    fun names(stats: SongPlayStats) = stats.song.artists.map { it.name.trim().lowercase() }.toSet()
++    fun names(stats: SongPlayStats) = stats.song.artists.map { foldForMatch(it.name.removeSuffix(" - Topic")) }
++        .filter { it.isNotEmpty() }.toSet()
+ 
+     val merged = ArrayList<List<SongPlayStats>>()
+-    rows.groupBy { it.song.song.title.trim().lowercase() }.values.forEach { sameTitle ->
++    rows.groupBy { foldTitleForMatch(it.song.song.title) }.values.forEach { sameTitle ->
+         // Fullest credits first, so each version meets the version that covers it before it can
+         // start a group of its own; the id breaks ties so the outcome does not follow row order.
+         val clusters = ArrayList<MutableList<SongPlayStats>>()
+@@ -61,3 +64,16 @@ fun mergeSameSongs(rows: List<SongPlayStats>): List<SongPlayStats> {
+         )
+     }
+ }
++
++/** [text] reduced to letters and digits, lower-case, accents removed, single-spaced: what two spellings of one name share. */
++fun foldForMatch(text: String): String =
++    java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFKD)
++        .filter { it.isLetterOrDigit() || it.isWhitespace() }
++        .lowercase()
++        .trim()
++        .replace(Regex("\\s+"), " ")
++
++private val FEATURING_SUFFIX = Regex("""\s*[(\[]\s*(?:feat|ft|featuring|with)\b[^)\]]*[)\]]""", RegexOption.IGNORE_CASE)
++
++/** A title as compared for the same song: folded, with a "(feat. ...)" left out. */
++fun foldTitleForMatch(title: String): String = foldForMatch(title.replace(FEATURING_SUFFIX, ""))
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/scanners/LocalMediaScanner.kt b/app/src/main/java/com/dd3boh/outertune/utils/scanners/LocalMediaScanner.kt
+index a7f5398..0142a18 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/scanners/LocalMediaScanner.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/scanners/LocalMediaScanner.kt
+@@ -49,6 +49,8 @@ import com.dd3boh.outertune.ui.utils.ARTIST_SEPARATORS
+ import com.dd3boh.outertune.utils.closestAlbumMatch
+ import com.dd3boh.outertune.utils.closestMatch
+ import com.dd3boh.outertune.utils.dataStore
++import com.dd3boh.outertune.utils.get
++import com.dd3boh.outertune.constants.ExcludedSongPathsKey
+ import com.dd3boh.outertune.utils.lmScannerCoroutine
+ import com.dd3boh.outertune.utils.reportException
+ import com.zionhuang.innertube.YouTube
+@@ -212,6 +214,10 @@ class LocalMediaScanner(context: Context, scannerImpl: ScannerImpl) {
+             return
+         }
+         Log.i(TAG, "------------ SYNC: Starting Local Library Sync ------------")
++        // Songs taken out of the library one by one are passed over, not brought back by the next scan.
++        val keptOut = context.dataStore.get(ExcludedSongPathsKey, defaultValue = "")
++            .lines().filter { it.isNotBlank() }.toSet()
++        if (keptOut.isNotEmpty()) newSongs.removeAll { it.song.song.localPath in keptOut }
+         scannerState.value = 3
+         scannerProgressCurrent.value = 0
+         scannerProgressProbe.value = 0
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 68cdd8e..eeeef62 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -617,4 +617,11 @@ We recycle translations from upstream, they are pulled periodically. -->
+     <string name="mark_saved_playlists_title">Mark saved playlists</string>
+     <string name="mark_saved_playlists_description">Show a \"Saved\" label on playlists someone else made that you saved to your library</string>
+     <string name="saved_playlist_label">Saved</string>
++    <string name="remove_local_from_library">Remove from library (keep file)</string>
++    <string name="delete_file">Delete file</string>
++    <string name="delete_file_title">Delete this file?</string>
++    <string name="delete_file_confirm">\"%1$s\" will be deleted from your device. This cannot be undone.</string>
++    <string name="delete_file_failed">Could not delete the file. Android may not allow this app to delete it; delete it in a file manager instead.</string>
++    <string name="removed_songs_title">Songs removed from the library</string>
++    <string name="removed_songs_desc">%1$d songs are kept out of scans. Tap to restore them all.</string>
+ </resources>
+-- 
+2.43.0
+
+
+From 490b2ada09835e3a2c3dd4ced92a204ce8300d4e Mon Sep 17 00:00:00 2001
+From: c <c@c>
+Date: Thu, 10 Dec 2026 09:50:14 +0800
+Subject: Crossfade hand-over by measurement, follows shuffle and repeat-all,
+ drops a stale shadow
+
+The hand-over seeked the main player to the shadow's position plus a fixed 150 ms, which
+repeated or skipped a few milliseconds whenever the seek took a different time. The main
+player now takes the song over silently, the gap to the shadow is read once it is playing,
+and it runs a little fast or slow until level before the two are swapped.
+
+The next song is the player's own next item, not the one after in the list, so shuffle and
+repeat-all work; the shadow is dropped when something is queued to play next; it takes the
+main player's tempo and pitch.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../outertune/playback/OverlapCrossfader.kt   | 166 +++++++++++++++---
+ 1 file changed, 146 insertions(+), 20 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index 9fff28d..e0be6ad 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -1,6 +1,7 @@
+ package com.dd3boh.outertune.playback
+ 
+ import androidx.media3.common.C
++import androidx.media3.common.PlaybackParameters
+ import androidx.media3.exoplayer.ExoPlayer
+ import androidx.media3.common.Player
+ import kotlinx.coroutines.CoroutineScope
+@@ -51,11 +52,21 @@ class OverlapCrossfader(
+     private var shadow: ExoPlayer? = null
+     private var fromIndex = -1
+     private var toIndex = -1
++    private var shadowId: String? = null
+     private var fading = false
+     private var userRequestedPlay = true
+     private var stallSinceMs = 0L
+     private var releaseShadowAtMs = 0L
+ 
++    // The hand-over is a measured alignment, not a guess - see [handOver]. While [aligning], the
++    // main player has taken the next song over silently and is catching up to the shadow, which is
++    // still the one being heard.
++    private var aligning = false
++    private var alignStartedMs = 0L
++    private var alignReseeks = 0
++    private var swapStep = -1
++    private var restoreParams: PlaybackParameters? = null
++
+     private val listener = object : Player.Listener {
+         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+             userRequestedPlay = playWhenReady
+@@ -101,6 +112,10 @@ class OverlapCrossfader(
+         }
+         val currentIndex = player.currentMediaItemIndex
+ 
++        if (aligning) {
++            driveAlign()
++            return
++        }
+         if (fading) {
+             driveFade(currentIndex)
+             return
+@@ -109,7 +124,7 @@ class OverlapCrossfader(
+         // A prepared shadow the user has already moved past (pressed next, or picked another song)
+         // is stale. Not while a hand-over release is pending: that shadow is being kept alive on
+         // purpose until the main player has taken over.
+-        if (releaseShadowAtMs == 0L && shadow != null && currentIndex != fromIndex) {
++        if (releaseShadowAtMs == 0L && shadow != null && (currentIndex != fromIndex || nextItemId() != shadowId)) {
+             releaseShadow()
+             return
+         }
+@@ -119,10 +134,13 @@ class OverlapCrossfader(
+         if (duration == C.TIME_UNSET || duration <= 0L) return
+         val remaining = duration - player.currentPosition
+         if (remaining <= 0L) return
+-        if (currentIndex < 0 || currentIndex + 1 >= player.mediaItemCount) return
++        // The player's own idea of what comes next, so shuffle and repeat-all are followed: the
++        // item after this one in the list is only the next song in neither of those.
++        val nextIndex = player.nextMediaItemIndex
++        if (currentIndex < 0 || nextIndex == C.INDEX_UNSET || nextIndex == currentIndex) return
+ 
+         if (shadow == null && remaining <= durationMs + PREPARE_MS) {
+-            prepareShadow(currentIndex)
++            prepareShadow(currentIndex, nextIndex)
+         }
+         val sh = shadow ?: return
+         if (remaining <= durationMs) {
+@@ -137,13 +155,23 @@ class OverlapCrossfader(
+         }
+     }
+ 
+-    private fun prepareShadow(index: Int) {
+-        val item = player.getMediaItemAt(index + 1) ?: return
++    /** The id of whatever the player would play next, or null: a song queued to play next changes it. */
++    private fun nextItemId(): String? {
++        val next = player.nextMediaItemIndex
++        return if (next == C.INDEX_UNSET) null else player.getMediaItemAt(next).mediaId
++    }
++
++    private fun prepareShadow(index: Int, nextIndex: Int) {
++        val item = player.getMediaItemAt(nextIndex)
++        shadowId = item.mediaId
+         fromIndex = index
+-        toIndex = index + 1
++        toIndex = nextIndex
+         val sh = shadowFactory()
+         shadow = sh
+         sh.repeatMode = Player.REPEAT_MODE_OFF
++        // The same tempo and pitch as the main player, or the shadow would play the next song at
++        // another speed than the one it is about to be handed to.
++        sh.playbackParameters = player.playbackParameters
+         sh.setMediaItem(item)
+         sh.volume = 0f
+         sh.playWhenReady = false
+@@ -192,28 +220,109 @@ class OverlapCrossfader(
+         }
+     }
+ 
++    /**
++     * Hands the next song to the main player - silently, then by measurement.
++     *
++     * Seeking the main player to "where the shadow is" can only be a guess: how long the seek takes
++     * before the first sound comes out depends on the stream, the cache and the device, and any
++     * fixed allowance (the previous fix was 150 ms) leaves the song a few milliseconds repeated or
++     * skipped on every hand-over that takes a different time. So the main player seeks, stays muted,
++     * and the shadow carries on being heard. Once the main player is playing, the gap between the
++     * two is read off, and the main player runs a little fast or slow until the gap is gone; only
++     * then are they swapped, over a few tens of milliseconds, on the same audio. See [driveAlign].
++     */
+     private fun handOver(sh: ExoPlayer) {
+-        // The shadow decodes ahead of what it has actually played, so taking its raw position would
+-        // restart the main player a few milliseconds back - the little repeat you could hear. A
+-        // small lead starts it at (or just past) where the shadow had been heard.
+-        val position = sh.currentPosition + HANDOVER_LEAD_MS
+         val target = toIndex
+-        // Keep the shadow alive for a moment after the main player starts: releasing it first left
+-        // a gap you could hear. It is stopped shortly after, in tick().
+-        releaseShadowAtMs = System.currentTimeMillis() + HANDOVER_RELEASE_MS
+-        _fadeFactor.value = 1f
+-        // The main player takes the next song over at wherever the shadow got to. Its queue,
+-        // notification, history and every listener carry on exactly as if it had advanced itself.
+-        // No pause: seek in place, which is what stopped the restart click.
+-        player.seekTo(target, position)
++        _fadeFactor.value = 0f
++        sh.volume = userVolume().coerceIn(0f, 1f)
++        val lead = if (userRequestedPlay) HANDOVER_LEAD_MS else 0L
++        player.seekTo(target, sh.currentPosition + lead)
+         player.playWhenReady = userRequestedPlay
+         fromIndex = -1
+-        toIndex = -1
+         fading = false
+         stallSinceMs = 0L
++        aligning = true
++        alignStartedMs = System.currentTimeMillis()
++        alignReseeks = 0
++        swapStep = -1
++    }
++
++    private fun driveAlign() {
++        val sh = shadow
++        // Anything that moves the main player off this song, or takes the shadow away, ends the
++        // alignment: whatever is left is the main player's alone.
++        if (sh == null || player.currentMediaItemIndex != toIndex) {
++            finishAlign(release = true)
++            return
++        }
++        sh.playWhenReady = userRequestedPlay
++        sh.volume = userVolume().coerceIn(0f, 1f) * (if (swapStep >= 0) 0.5f else 1f)
++
++        // Mid-swap: one tick of both at half, then the main player alone.
++        if (swapStep >= 0) {
++            swapStep++
++            if (swapStep >= 2) finishAlign(release = true)
++            return
++        }
++
++        // Paused: nothing is heard, so just put the main player exactly where the shadow is.
++        if (!userRequestedPlay) {
++            player.seekTo(toIndex, sh.currentPosition)
++            finishAlign(release = true)
++            return
++        }
++
++        val ready = player.playbackState == Player.STATE_READY && player.isPlaying
++        if (!ready) {
++            // A main player that never gets going must not hold the shadow forever.
++            if (System.currentTimeMillis() - alignStartedMs > ALIGN_TIMEOUT_MS) finishAlign(release = true)
++            return
++        }
++
++        // Positive: the main player is behind what is being heard.
++        val offset = sh.currentPosition - player.currentPosition
++        val base = restoreParams ?: player.playbackParameters.also { restoreParams = it }
++        // Never longer than this, however far out it still is: a swap a little off beats the
++        // shadow being heard for ever.
++        val overdue = System.currentTimeMillis() - alignStartedMs > ALIGN_MAX_MS
++        if (kotlin.math.abs(offset) <= SWAP_TOLERANCE_MS || overdue) {
++            // Level: swap over a few tens of milliseconds, the same audio on both.
++            swapStep = 0
++            player.playbackParameters = base
++            _fadeFactor.value = 0.5f
++            sh.volume = userVolume().coerceIn(0f, 1f) * 0.5f
++            return
++        }
++        if (kotlin.math.abs(offset) > RESEEK_OFFSET_MS && alignReseeks < MAX_RESEEKS) {
++            // Too far out to run into step: seek again, now that the real start-up time is known.
++            alignReseeks++
++            player.seekTo(toIndex, sh.currentPosition + offset.coerceIn(0L, RESEEK_OFFSET_MS * 3))
++            return
++        }
++        // Run fast to catch up, slow to let the shadow get ahead; the main player is silent.
++        val steer = if (offset > 0) CATCH_UP else SLOW_DOWN
++        player.playbackParameters = PlaybackParameters(base.speed * steer, base.pitch)
++    }
++
++    /** Ends the alignment: the main player is heard from here, and the shadow is released. */
++    private fun finishAlign(release: Boolean) {
++        restoreParams?.let { player.playbackParameters = it }
++        restoreParams = null
++        aligning = false
++        swapStep = -1
++        _fadeFactor.value = 1f
++        fromIndex = -1
++        toIndex = -1
++        stallSinceMs = 0L
++        // Kept a moment past the swap so the last of it is not cut - see tick().
++        if (release) releaseShadowAtMs = System.currentTimeMillis() + HANDOVER_RELEASE_MS
+     }
+ 
+     private fun reset() {
++        restoreParams?.let { player.playbackParameters = it }
++        restoreParams = null
++        aligning = false
++        swapStep = -1
+         releaseShadowAtMs = 0L
+         releaseShadow()
+         _fadeFactor.value = 1f
+@@ -256,7 +365,24 @@ class OverlapCrossfader(
+         /** How long the shadow stays alive after the main player starts, so there is no audible gap. */
+         private const val HANDOVER_RELEASE_MS = 250L
+ 
+-        /** Lead over the shadow's decode-ahead position, so the hand-over does not repeat a few ms. */
++        /** Where the silent main player first seeks, ahead of the shadow; the measurement corrects it. */
+         private const val HANDOVER_LEAD_MS = 150L
++
++        /** How close the two must be, in milliseconds, before they are swapped. */
++        private const val SWAP_TOLERANCE_MS = 25L
++
++        /** Further out than this the main player seeks again instead of running to catch up. */
++        private const val RESEEK_OFFSET_MS = 600L
++        private const val MAX_RESEEKS = 2
++
++        /** Speeds, relative to the user's own, that the silent main player uses to close the gap. */
++        private const val CATCH_UP = 1.3f
++        private const val SLOW_DOWN = 0.75f
++
++        /** How long a main player that has not started playing is waited for. */
++        private const val ALIGN_TIMEOUT_MS = 6_000L
++
++        /** The longest the silent main player is given to catch up once it is playing. */
++        private const val ALIGN_MAX_MS = 10_000L
+     }
+ }
+-- 
+2.43.0
+
+
+From 6c5357fa95e8e3d8f3355cbcae163ad733eeea85 Mon Sep 17 00:00:00 2001
+From: c <c@c>
+Date: Thu, 10 Dec 2026 16:03:23 +0800
+Subject: Crossfade: equal-power curves instead of linear
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../com/dd3boh/outertune/playback/OverlapCrossfader.kt     | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index e0be6ad..1be99be 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -201,8 +201,11 @@ class OverlapCrossfader(
+         val fadeOut = if (currentIndex == fromIndex) {
+             (remaining.toFloat() / durationMs).coerceIn(0f, 1f)
+         } else 0f
+-        _fadeFactor.value = fadeOut
+-        sh.volume = (1f - fadeOut) * userVolume().coerceIn(0f, 1f)
++        // Equal-power curves - cosine out, sine in - not straight lines: two linear fades sum to
++        // a dip in loudness at the halfway point (each is at half volume), where these keep it level.
++        val through = (1f - fadeOut) * (Math.PI / 2).toFloat()
++        _fadeFactor.value = kotlin.math.cos(through)
++        sh.volume = kotlin.math.sin(through) * userVolume().coerceIn(0f, 1f)
+ 
+         // A shadow that stalls on the network must not hold the hand-over forever: after a few
+         // seconds of buffering, hand over anyway - the main player will buffer itself.
+-- 
+2.43.0
+
+
+From e45275a3ec71a045326f08358cc080e7535be015 Mon Sep 17 00:00:00 2001
+From: c <c@c>
+Date: Thu, 10 Dec 2026 16:13:34 +0800
+Subject: ReplayGain: apply boosts with a LoudnessEnhancer; the player volume
+ clamps at 1
+
+ExoPlayer's volume stops at 1.0, so a boost factor above 1 multiplied into it was clamped
+away and a quiet track was never raised; only cuts worked. Boosts (capped at +3.5 dB) now go
+to a LoudnessEnhancer on the player's audio session, rebuilt when the session changes and
+released with the service.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../dd3boh/outertune/playback/MusicService.kt | 41 +++++++++++++++++--
+ 1 file changed, 38 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 8216f66..2afc966 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -17,6 +17,7 @@ import android.content.Context
+ import android.content.Intent
+ import android.database.SQLException
+ import android.media.audiofx.AudioEffect
++import android.media.audiofx.LoudnessEnhancer
+ import android.net.ConnectivityManager
+ import android.os.Binder
+ import android.util.Log
+@@ -993,11 +994,15 @@ class MusicService : MediaLibraryService(),
+                 if (equalizerEnabled.value && normalisationDb > 0f) {
+                     equalizerAudioProcessor.setNormalisation(normalisationDb)
+                     normalizeFactor.value = 1f
++                    applyBoost(0f)
+                 } else {
+                     equalizerAudioProcessor.setNormalisation(0f)
+-                    // Capped at ~+3.5 dB: a boost is applied at the player volume, past the
+-                    // processor's peak limiter, so an uncapped one could clip a hot track.
+-                    normalizeFactor.value = factor.coerceAtMost(1.5f)
++                    // A cut is the player volume; a boost cannot be. ExoPlayer's volume stops at 1,
++                    // so a factor above 1 here was clamped away and a quiet track was never raised.
++                    // A boost goes to a LoudnessEnhancer on the output instead, capped at ~+3.5 dB
++                    // because a stream carries no peak figure to say how far a track can be raised.
++                    normalizeFactor.value = factor.coerceAtMost(1f)
++                    applyBoost(if (factor > 1f) (20f * log10(factor)).coerceAtMost(MAX_STREAM_BOOST_DB) else 0f)
+                 }
+             }
+ 
+@@ -2233,6 +2238,31 @@ class MusicService : MediaLibraryService(),
+         }
+     }
+ 
++    // The boost half of ReplayGain, which the player volume cannot do - see where it is chosen.
++    private var loudnessEnhancer: LoudnessEnhancer? = null
++    private var boostDb = 0f
++
++    private fun applyBoost(db: Float) {
++        boostDb = db
++        runCatching {
++            if (db <= 0.05f) {
++                loudnessEnhancer?.enabled = false
++                return
++            }
++            val enhancer = loudnessEnhancer
++                ?: LoudnessEnhancer(player.audioSessionId).also { loudnessEnhancer = it }
++            enhancer.setTargetGain((db * 100f).toInt())
++            enhancer.enabled = true
++        }.onFailure { Log.w(TAG, "ReplayGain boost unavailable", it) }
++    }
++
++    // The effect belongs to an audio session; when the player gets a new one, rebuild it on that.
++    override fun onAudioSessionIdChanged(audioSessionId: Int) {
++        runCatching { loudnessEnhancer?.release() }
++        loudnessEnhancer = null
++        if (boostDb > 0.05f) applyBoost(boostDb)
++    }
++
+     override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
+         val q = queueBoard.value.getCurrentQueue()
+         player.setShuffleOrder(ShuffleOrder.UnshuffledShuffleOrder(player.mediaItemCount))
+@@ -2260,6 +2290,8 @@ class MusicService : MediaLibraryService(),
+     override fun onDestroy() {
+         if (SERVICE_DEBUG) Log.i(TAG, "Terminating MusicService.")
+         serviceJob.cancel()
++        runCatching { loudnessEnhancer?.release() }
++        loudnessEnhancer = null
+         // Unregister before deInitQueue: cancelling the collector leaves the ConnectivityManager
+         // callback registered. isInitialized guards a teardown before onCreate's async init assigned it.
+         if (::connectivityObserver.isInitialized) {
+@@ -2311,6 +2343,9 @@ class MusicService : MediaLibraryService(),
+     }
+ 
+     companion object {
++        /** Most a stream may be boosted by ReplayGain, in dB: it has no peak figure to go on. */
++        private const val MAX_STREAM_BOOST_DB = 3.5f
++
+         /** How long to wait for a just-queued track's database row before giving up on it. */
+         private const val DISCORD_SONG_ROW_TIMEOUT_MS = 5_000L
+ 
+-- 
+2.43.0
+
+
+From 158aae5965b7331281ed1e633031415db7e8cb4d Mon Sep 17 00:00:00 2001
+From: c <c@c>
+Date: Thu, 10 Dec 2026 16:15:52 +0800
+Subject: ReplayGain: read the tags of local files
+
+The TagLib scan now picks up REPLAYGAIN_TRACK/ALBUM_GAIN and _PEAK and stores the song's gain in
+its format row, in the loudness form the player already reads for streams, so a tagged local
+file is normalised by the same path. Track tags win over album tags, a boost is limited by the
+file's peak, and tags that cannot be parsed are ignored.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../com/dd3boh/outertune/audio/ReplayGain.kt  | 31 +++++++++++++++++++
+ .../outertune/utils/scanners/TagLibScanner.kt | 13 ++++++++
+ 2 files changed, 44 insertions(+)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt b/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
+index 0da196a..29c598a 100644
+--- a/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
++++ b/app/src/main/java/com/dd3boh/outertune/audio/ReplayGain.kt
+@@ -38,4 +38,35 @@ object ReplayGain {
+      */
+     fun streamGainDb(loudnessOverReferenceDb: Double): Double =
+         (-loudnessOverReferenceDb).coerceIn(-MAX_CUT_DB, MAX_BOOST_DB)
++
++    private val DB_VALUE = Regex("""^([+-]?\d+(?:[.,]\d+)?)\s*(?:dB)?$""", RegexOption.IGNORE_CASE)
++
++    /** Parses a ReplayGain gain tag like `"-7.83 dB"`, `"+3.2 dB"` or `"-7,83"` to a plain dB figure. */
++    fun parseTagDb(value: String?): Double? =
++        value?.let { DB_VALUE.matchEntire(it.trim())?.groupValues?.get(1)?.replace(',', '.')?.toDoubleOrNull() }
++
++    /** Parses a ReplayGain peak tag: a bare linear number (`"0.988553"`, 1.0 = full scale). */
++    fun parseTagPeak(value: String?): Double? =
++        value?.trim()?.replace(',', '.')?.toDoubleOrNull()?.takeIf { it > 0.0 }
++
++    /**
++     * A file's gain, in dB to apply, from its ReplayGain tags: the track's gain and peak, or - only
++     * when the file has no track gain - the album's, kept as pairs so an album peak is never applied
++     * to a track gain. A boost is limited by the peak so it cannot take the loudest sample past full
++     * scale; a cut never is. Null when the file carries no usable gain.
++     */
++    fun fromTags(trackGain: String?, trackPeak: String?, albumGain: String?, albumPeak: String?): Double? {
++        val track = parseTagDb(trackGain)
++        val (gain, peak) = if (track != null) track to parseTagPeak(trackPeak)
++        else (parseTagDb(albumGain) ?: return null) to parseTagPeak(albumPeak)
++        val limited = if (gain > 0.0 && peak != null) minOf(gain, -20.0 * kotlin.math.log10(peak)) else gain
++        return limited.coerceIn(-MAX_CUT_DB, MAX_BOOST_DB)
++    }
++
++    /**
++     * The same gain as a "loudness over reference" figure, the form the playback code already reads
++     * from a stream (it negates it to get the gain), so a tagged local file needs no path of its own.
++     */
++    fun loudnessFromTags(trackGain: String?, trackPeak: String?, albumGain: String?, albumPeak: String?): Double? =
++        fromTags(trackGain, trackPeak, albumGain, albumPeak)?.let { -it }
+ }
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/scanners/TagLibScanner.kt b/app/src/main/java/com/dd3boh/outertune/utils/scanners/TagLibScanner.kt
+index be4e0fd..80d9f60 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/scanners/TagLibScanner.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/scanners/TagLibScanner.kt
+@@ -8,6 +8,7 @@
+ 
+ package com.dd3boh.outertune.utils.scanners
+ 
++import com.dd3boh.outertune.audio.ReplayGain
+ import android.media.MediaExtractor
+ import android.media.MediaFormat
+ import android.os.ParcelFileDescriptor
+@@ -60,6 +61,10 @@ class TagLibScanner : MetadataScanner {
+             var year: Int? = null
+             var date: LocalDateTime? = null
+             var bitsPerSample: Int? = null
++            var rgTrackGain: String? = null
++            var rgTrackPeak: String? = null
++            var rgAlbumGain: String? = null
++            var rgAlbumPeak: String? = null
+ 
+             var extraData = "" // extra data field
+             var allData = "" // for debugging
+@@ -95,6 +100,13 @@ class TagLibScanner : MetadataScanner {
+                             if (bp != null && bp > 0) bitsPerSample = bp
+                         }
+ 
++                        // ReplayGain, which the player reads back as the song's loudness. Also kept in
++                        // the details text, where these tags have always shown up.
++                        "REPLAYGAIN_TRACK_GAIN", "replaygain_track_gain" -> { rgTrackGain = it; extraData += "$key: $it\n" }
++                        "REPLAYGAIN_TRACK_PEAK", "replaygain_track_peak" -> { rgTrackPeak = it; extraData += "$key: $it\n" }
++                        "REPLAYGAIN_ALBUM_GAIN", "replaygain_album_gain" -> { rgAlbumGain = it; extraData += "$key: $it\n" }
++                        "REPLAYGAIN_ALBUM_PEAK", "replaygain_album_peak" -> { rgAlbumPeak = it; extraData += "$key: $it\n" }
++
+                         "ALBUM", "album" -> albumName = it
+                         "TITLE", "title" -> rawTitle = it
+                         "GENRE", "genre" -> {
+@@ -206,6 +218,7 @@ class TagLibScanner : MetadataScanner {
+                     bitsPerSample = bitsPerSample,
+                     contentLength = duration,
+                     extraComment = if (extraData.isNotBlank()) extraData else null,
++                    loudnessDb = ReplayGain.loudnessFromTags(rgTrackGain, rgTrackPeak, rgAlbumGain, rgAlbumPeak),
+                 )
+             )
+         }
+-- 
+2.43.0
 
