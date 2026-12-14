@@ -29208,3 +29208,60 @@ index 09f711fad..50fb1ef53 100644
 -- 
 2.43.0
 
+
+From 8a711d802e37f4229da8113ea1ac551b55175564 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 19:35:03 +0800
+Subject: Playlist lock: locked by default, unlocked only in custom order
+
+The unlock-to-custom-order check read the lock back right after writing it, so it ran on the
+old value and switched to custom order when locking instead of when unlocking.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013jYn4VRuj8hDnUMoGaHYVa
+---
+ .../screens/playlist/LocalPlaylistScreen.kt   | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/ui/screens/playlist/LocalPlaylistScreen.kt b/app/src/main/java/com/dd3boh/outertune/ui/screens/playlist/LocalPlaylistScreen.kt
+index 7d4105708..9d11a1c17 100644
+--- a/app/src/main/java/com/dd3boh/outertune/ui/screens/playlist/LocalPlaylistScreen.kt
++++ b/app/src/main/java/com/dd3boh/outertune/ui/screens/playlist/LocalPlaylistScreen.kt
+@@ -180,7 +180,13 @@ fun LocalPlaylistScreen(
+ 
+     val (sortType, onSortTypeChange) = rememberEnumPreference(PlaylistSongSortTypeKey, PlaylistSongSortType.CUSTOM)
+     val (sortDescending, onSortDescendingChange) = rememberPreference(PlaylistSongSortDescendingKey, true)
+-    var locked by rememberPreference(PlaylistEditLockKey, defaultValue = false)
++    // Locked whenever this screen opens, and unlocked only while the songs are in their own order:
++    // there is nowhere for a dragged song to go in any other. Kept here rather than as a setting so
++    // that leaving the screen locks it again, which a saved setting would not.
++    var locked by remember { mutableStateOf(true) }
++    LaunchedEffect(sortType) {
++        if (sortType != PlaylistSongSortType.CUSTOM) locked = true
++    }
+     val swipeEnabled by rememberPreference(SwipeToQueueKey, true)
+     val syncMode by rememberEnumPreference(key = YtmSyncModeKey, defaultValue = SyncMode.RW)
+ 
+@@ -483,12 +489,14 @@ fun LocalPlaylistScreen(
+                             if (editable && !(inSelectMode || isSearching)) {
+                                 IconButton(
+                                     onClick = {
+-                                        locked = !locked
+-                                        // Unlocking is asking to rearrange the songs, which only means
+-                                        // something in the playlist's own order: sorted by name, say,
+-                                        // there is nowhere for a dragged song to go. So it goes there.
+-                                        if (!locked && sortType != PlaylistSongSortType.CUSTOM) {
++                                        // Unlocking is asking to rearrange the songs, so it also puts them
++                                        // in their own order. (Judged from the lock as it is now: a state
++                                        // written just above is not yet what it reads back as.)
++                                        if (locked) {
+                                             onSortTypeChange(PlaylistSongSortType.CUSTOM)
++                                            locked = false
++                                        } else {
++                                            locked = true
+                                         }
+                                     },
+                                     modifier = Modifier.padding(horizontal = 6.dp)
+-- 
+2.43.0
+
