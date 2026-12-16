@@ -29265,3 +29265,136 @@ index 7d4105708..9d11a1c17 100644
 -- 
 2.43.0
 
+From b3d7bac8a21bfe25932a55bc33dc5f04e4bf939e Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 22:15:23 +0800
+Subject: [PATCH] Crossfade: keep gain level with no double fade and matching
+ shadow boost
+
+---
+ .../dd3boh/outertune/playback/MusicService.kt | 27 ++++++++++++++++---
+ .../outertune/playback/OverlapCrossfader.kt   | 21 ++++++++++++++-
+ 2 files changed, 43 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 50fb1ef53..dc84593d4 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -581,10 +581,13 @@ class MusicService : MediaLibraryService(),
+                             latestEqSettings?.let(processor::setSettings)
+                         })
+                     },
+-                    userVolume = { playerVolume.value },
++                    // Sleep fading, focus ducking and previews belong to both players, not only
++                    // the main one; normalisation itself is per song below.
++                    userVolume = {
++                        playerVolume.value * sleepTimer.fadeFactor.value * duckFactor.value * NextPreview.factor.value
++                    },
+                     gainFor = { mediaId ->
+-                        // The same ReplayGain-style cut the main player applies once the song is
+-                        // current (a boost is the output enhancer's, which the shadow lacks).
++                        // The same ReplayGain-style cut the main player applies once the song is current.
+                         if (!dataStore.get(AudioNormalizationKey, true)) {
+                             1f
+                         } else {
+@@ -593,6 +596,17 @@ class MusicService : MediaLibraryService(),
+                             else 10f.pow(ReplayGain.streamGainDb(loudness).toFloat() / 20f).coerceAtMost(1f)
+                         }
+                     },
++                    boostFor = { mediaId ->
++                        // The shadow has its own audio session, so it needs the same boost as the
++                        // main player's LoudnessEnhancer; volume alone clamps at 1 and loses it.
++                        if (!dataStore.get(AudioNormalizationKey, true)) {
++                            0f
++                        } else {
++                            val loudness = database.format(mediaId).first()?.loudnessDb ?: loudnessStore.get(mediaId)
++                            if (loudness == null) 0f
++                            else ReplayGain.streamGainDb(loudness).toFloat().coerceIn(0f, MAX_STREAM_BOOST_DB)
++                        }
++                    },
+                 )
+                 overlapCrossfader.start()
+                 addAnalyticsListener(PlaybackStatsListener(false, this@MusicService))
+@@ -833,7 +847,9 @@ class MusicService : MediaLibraryService(),
+                         (it[CrossfadeDurationKey] ?: CrossfadeDefaults.DURATION_SECONDS) }
+                 .distinctUntilChanged()
+                 .collectLatest(scope) { (enabled, durationSeconds) ->
+-                    crossfader.enabled = enabled
++                    // Overlap already shapes the outgoing gain. Letting the old transition envelope
++                    // run as well multiplies the two curves and makes the middle of the fade dip.
++                    crossfader.enabled = enabled && !(overlapCrossfader.enabled && overlapCrossfader.durationMs > 0L)
+                     crossfader.durationMs = durationSeconds * 1000L
+                 }
+ 
+@@ -844,6 +860,9 @@ class MusicService : MediaLibraryService(),
+                 .collectLatest(scope) { (enabled, durationSeconds) ->
+                     overlapCrossfader.enabled = enabled
+                     overlapCrossfader.durationMs = durationSeconds * 1000L
++                    // The two fades are alternatives in the volume chain, never multipliers.
++                    crossfader.enabled = dataStore.get(CrossfadeKey, CrossfadeDefaults.ENABLED) &&
++                        !(enabled && durationSeconds > 0)
+                 }
+ 
+             playerVolume.debounce(1000).collect(scope) { volume ->
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index b8ca8a413..5da0cec60 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -1,5 +1,6 @@
+ package com.dd3boh.outertune.playback
+ 
++import android.media.audiofx.LoudnessEnhancer
+ import androidx.media3.common.C
+ import androidx.media3.common.PlaybackParameters
+ import androidx.media3.exoplayer.ExoPlayer
+@@ -39,6 +40,8 @@ class OverlapCrossfader(
+     /** The cut, 1 or below, the next song gets from normalisation - so the shadow plays it as loud
+      * as the main player will, and the hand-over is not a change of level. Called off the main thread. */
+     private val gainFor: suspend (mediaId: String) -> Float = { 1f },
++    /** The boost in dB the main output's LoudnessEnhancer gives the next song. */
++    private val boostFor: suspend (mediaId: String) -> Float = { 0f },
+ ) {
+     @Volatile
+     var enabled: Boolean = false
+@@ -59,6 +62,7 @@ class OverlapCrossfader(
+     private var shadowId: String? = null
+     @Volatile
+     private var shadowGain = 1f
++    private var shadowEnhancer: LoudnessEnhancer? = null
+     private var fading = false
+     private var userRequestedPlay = true
+     private var stallSinceMs = 0L
+@@ -186,7 +190,20 @@ class OverlapCrossfader(
+         val id = item.mediaId
+         scope.launch(Dispatchers.IO) {
+             val gain = runCatching { gainFor(id) }.getOrDefault(1f).coerceIn(0f, 1f)
+-            if (shadowId == id) shadowGain = gain
++            val boost = runCatching { boostFor(id) }.getOrDefault(0f).coerceAtLeast(0f)
++            if (shadowId == id && shadow === sh) {
++                shadowGain = gain
++                runCatching { shadowEnhancer?.release() }
++                shadowEnhancer = null
++                if (boost > 0.05f) {
++                    shadowEnhancer = runCatching {
++                        LoudnessEnhancer(sh.audioSessionId).apply {
++                            setTargetGain((boost * 100f).toInt())
++                            enabled = true
++                        }
++                    }.getOrNull()
++                }
++            }
+         }
+     }
+ 
+@@ -356,6 +373,8 @@ class OverlapCrossfader(
+     fun stop() = reset()
+ 
+     private fun releaseShadow() {
++        runCatching { shadowEnhancer?.release() }
++        shadowEnhancer = null
+         shadow?.let {
+             runCatching { it.stop() }
+             runCatching { it.release() }
+-- 
+2.53.0
+
