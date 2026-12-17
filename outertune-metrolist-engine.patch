@@ -29482,3 +29482,123 @@ index 5da0cec60..002108908 100644
 -- 
 2.53.0
 
+From 58d7814bdec0487c38a97bba8537376e1d156137 Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 19:01:46 +0800
+Subject: [PATCH] Discord: match local-song covers on YouTube Music
+
+---
+ .../com/dd3boh/outertune/utils/DiscordRPC.kt  |  3 +-
+ .../outertune/utils/LocalCoverLookup.kt       | 65 +++++++------------
+ 2 files changed, 24 insertions(+), 44 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt b/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt
+index ceefba627..8a675a4e1 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/DiscordRPC.kt
+@@ -119,8 +119,7 @@ class DiscordRPC(
+     private suspend fun coverUrl(song: Song): String? {
+         val own = song.song.thumbnailUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
+         if (own != null) return own
+-        val artist = song.artists.firstOrNull()?.name
+-        return LocalCoverLookup.find(song.song.title, artist)
++        return LocalCoverLookup.find(song.song.title, song.artists.map { it.name })
+     }
+ 
+     companion object {
+diff --git a/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt b/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt
+index a1049a8b9..5f8c51462 100644
+--- a/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt
++++ b/app/src/main/java/com/dd3boh/outertune/utils/LocalCoverLookup.kt
+@@ -1,65 +1,46 @@
+ package com.dd3boh.outertune.utils
+ 
++import com.zionhuang.innertube.YouTube
++import com.zionhuang.innertube.models.SongItem
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.withContext
+-import org.json.JSONObject
+-import java.net.HttpURLConnection
+-import java.net.URL
+-import java.net.URLEncoder
+ import java.util.concurrent.ConcurrentHashMap
+ 
+ /**
+- * Finds a public cover picture for a song that only exists on this phone, for the Discord card.
++ * Finds a public YouTube Music cover for a local song's Discord card.
+  *
+- * Asks Deezer's keyless search for the title and artist and accepts a hit only when its title is
+- * the song's, so a loose match does not put the wrong album on the card. Answers, including "none",
+- * are remembered for the session so a song is looked up once.
++ * A hit must have the same title after case, accents, spacing and a featuring suffix are folded
++ * away, and at least one artist in common with the file's credits. That keeps a same-titled cover
++ * by somebody else off the card. Hits and genuine misses are remembered for the session; a failed
++ * request is retried the next time the song is shown.
+  *
+- * Only used while rich presence is on and only for songs with no cover Discord can fetch; the
+- * title and artist are sent to Deezer to do it.
++ * Only used while rich presence is on and only when the song has no public cover already. The
++ * title and artists are sent to YouTube Music to perform the lookup.
+  */
+ object LocalCoverLookup {
+     private val cache = ConcurrentHashMap<String, String>()
+     private const val NONE = ""
+ 
+-    suspend fun find(title: String, artist: String?): String? {
++    suspend fun find(title: String, artists: List<String>): String? {
+         if (title.isBlank()) return null
+-        val key = norm(title) + "|" + norm(artist.orEmpty())
++        val wantedArtists = artists.map { artistKey(it) }.filter { it.isNotEmpty() }.toSet()
++        val key = foldTitleForMatch(title) + "|" + wantedArtists.sorted().joinToString(",")
+         cache[key]?.let { return it.takeIf { u -> u.isNotEmpty() } }
+-        val found = runCatching { withContext(Dispatchers.IO) { search(title, artist) } }.getOrNull()
+-        // A failed request (null from the exception) is not remembered as "none": try again next time.
++        val found = runCatching { withContext(Dispatchers.IO) { search(title, artists, wantedArtists) } }.getOrNull()
+         if (found != null) cache[key] = found.ifEmpty { NONE }
+         return found?.takeIf { it.isNotEmpty() }
+     }
+ 
+-    /** The cover URL, "" when Deezer has nothing matching, or throws when it could not be asked. */
+-    private fun search(title: String, artist: String?): String {
+-        val q = buildString {
+-            if (!artist.isNullOrBlank()) append("artist:\"").append(artist.replace("\"", " ")).append("\" ")
+-            append("track:\"").append(title.replace("\"", " ")).append("\"")
+-        }
+-        val url = URL("https://api.deezer.com/search?limit=5&q=" + URLEncoder.encode(q, "UTF-8"))
+-        val conn = (url.openConnection() as HttpURLConnection).apply {
+-            connectTimeout = 4000
+-            readTimeout = 4000
+-        }
+-        try {
+-            if (conn.responseCode != 200) throw java.io.IOException("HTTP ${conn.responseCode}")
+-            val data = JSONObject(conn.inputStream.bufferedReader().readText()).optJSONArray("data") ?: return ""
+-            val wanted = norm(title)
+-            for (i in 0 until data.length()) {
+-                val hit = data.optJSONObject(i) ?: continue
+-                if (norm(hit.optString("title")) != wanted) continue
+-                val album = hit.optJSONObject("album") ?: continue
+-                val cover = album.optString("cover_big").ifBlank { album.optString("cover_medium") }
+-                // Deezer's placeholder for "no cover" is not a cover.
+-                if (cover.isNotBlank() && !cover.contains("/images/cover//")) return cover
+-            }
+-            return ""
+-        } finally {
+-            conn.disconnect()
+-        }
++    /** The cover URL, "" when YouTube Music has no acceptable match, or throws when search fails. */
++    private fun search(title: String, artists: List<String>, wantedArtists: Set<String>): String {
++        val query = (listOf(title) + artists.filter { it.isNotBlank() }).joinToString(" ")
++        val wantedTitle = foldTitleForMatch(title)
++        val songs = YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).getOrThrow().items
++        return songs.filterIsInstance<SongItem>().firstOrNull { hit ->
++            foldTitleForMatch(hit.title) == wantedTitle &&
++                (wantedArtists.isEmpty() || hit.artists.any { artistKey(it.name) in wantedArtists })
++        }?.thumbnail?.takeIf { it.startsWith("https://", ignoreCase = true) }.orEmpty()
+     }
+ 
+-    private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
++    private fun artistKey(name: String): String = foldForMatch(name.removeSuffix(" - Topic"))
+ }
+-- 
+2.53.0
+
