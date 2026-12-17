@@ -29398,3 +29398,87 @@ index b8ca8a413..5da0cec60 100644
 -- 
 2.53.0
 
+From c92995eff88e32e6fec59accc0bbb9fcb257cbda Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 11:16:46 +0800
+Subject: [PATCH] Crossfade: stop corrective re-seeks rewinding playback
+
+---
+ .../outertune/playback/OverlapCrossfader.kt   | 27 +++----------------
+ 1 file changed, 4 insertions(+), 23 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index 5da0cec60..002108908 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -73,7 +73,6 @@ class OverlapCrossfader(
+     // still the one being heard.
+     private var aligning = false
+     private var alignStartedMs = 0L
+-    private var alignReseeks = 0
+     private var swapStep = -1
+     private var restoreParams: PlaybackParameters? = null
+ 
+@@ -275,7 +274,6 @@ class OverlapCrossfader(
+         stallSinceMs = 0L
+         aligning = true
+         alignStartedMs = System.currentTimeMillis()
+-        alignReseeks = 0
+         swapStep = -1
+     }
+ 
+@@ -314,28 +312,17 @@ class OverlapCrossfader(
+         // Positive: the main player is behind what is being heard.
+         val offset = sh.currentPosition - player.currentPosition
+         val base = restoreParams ?: player.playbackParameters.also { restoreParams = it }
+-        // Never longer than this, however far out it still is: a swap a little off beats the
+-        // shadow being heard for ever.
+-        val overdue = System.currentTimeMillis() - alignStartedMs > ALIGN_MAX_MS
+-        if (kotlin.math.abs(offset) <= SWAP_TOLERANCE_MS || overdue) {
+-            // Level: swap over a few tens of milliseconds, the same audio on both.
++        if (kotlin.math.abs(offset) <= SWAP_TOLERANCE_MS) {
++            // Level: swap over a few tens of milliseconds, the same audio on both. Never force this
++            // at a timeout: a mismatched swap is the audible rewind the old re-seeks could cause.
+             swapStep = 0
+             player.playbackParameters = base
+             _fadeFactor.value = 0.5f
+             sh.volume = userVolume().coerceIn(0f, 1f) * shadowGain * 0.5f
+             return
+         }
+-        if (kotlin.math.abs(offset) > RESEEK_OFFSET_MS && alignReseeks < MAX_RESEEKS) {
+-            // Out by more than running a little fast or slow can fix unheard: seek again, now that
+-            // the real start-up time is known. A seek of audio already loaded is quick.
+-            alignReseeks++
+-            player.seekTo(toIndex, sh.currentPosition + offset.coerceIn(0L, RESEEK_OFFSET_MS * 12))
+-            return
+-        }
+         // Run a little fast to catch up, a little slow to let the shadow get ahead; the main player
+-        // is silent. Gentle on purpose: whatever the output has already queued at the moment of the
+-        // swap was time-scaled at this speed, and at 1.3x that was a heard skip and warble in the
+-        // first moments of the song.
++        // is silent. Do not re-seek: repeated corrections could rewind it by seconds.
+         val steer = if (offset > 0) CATCH_UP else SLOW_DOWN
+         player.playbackParameters = PlaybackParameters(base.speed * steer, base.pitch)
+     }
+@@ -409,10 +396,6 @@ class OverlapCrossfader(
+         /** How close the two must be, in milliseconds, before they are swapped. */
+         private const val SWAP_TOLERANCE_MS = 25L
+ 
+-        /** Further out than this the main player seeks again instead of running to catch up. */
+-        private const val RESEEK_OFFSET_MS = 150L
+-        private const val MAX_RESEEKS = 3
+-
+         /** Speeds, relative to the user's own, that the silent main player uses to close the gap. */
+         private const val CATCH_UP = 1.1f
+         private const val SLOW_DOWN = 0.9f
+@@ -420,7 +403,5 @@ class OverlapCrossfader(
+         /** How long a main player that has not started playing is waited for. */
+         private const val ALIGN_TIMEOUT_MS = 6_000L
+ 
+-        /** The longest the silent main player is given to catch up once it is playing. */
+-        private const val ALIGN_MAX_MS = 10_000L
+     }
+ }
+-- 
+2.53.0
+
