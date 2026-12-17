@@ -29602,3 +29602,535 @@ index a1049a8b9..436ea9ce9 100644
 -- 
 2.53.0
 
+From ef0a0ed73be4ad7c35df49f4285b83fafbc1cdb2 Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 21:50:58 +0800
+Subject: [PATCH] Crossfade: replace alignment hand-over with a ready-driven
+ swap
+
+---
+ .../outertune/playback/OverlapCrossfader.kt   | 373 ++++++------------
+ 1 file changed, 131 insertions(+), 242 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index 002108908..ddf9b20ce 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -2,9 +2,8 @@ package com.dd3boh.outertune.playback
+ 
+ import android.media.audiofx.LoudnessEnhancer
+ import androidx.media3.common.C
+-import androidx.media3.common.PlaybackParameters
+-import androidx.media3.exoplayer.ExoPlayer
+ import androidx.media3.common.Player
++import androidx.media3.exoplayer.ExoPlayer
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
+@@ -16,77 +15,61 @@ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
+ 
+ /**
+- * A real, overlapping crossfade: the next song starts on a second, private player while this one
+- * is still playing, and the two are mixed by volume - this player fading out over its last
+- * [durationMs], the other fading in from zero at the same time. At the boundary this player takes
+- * the next song over at the position the shadow reached, so the rest of playback, and everything
+- * attached to this player (notification, history, queue), carries on exactly as if it had advanced
+- * on its own.
++ * Mixes the end of the main player's song with the beginning of a second player's song.
+  *
+- * Unlike [Crossfader] - the transition fade, which only shapes this player's volume - two tracks
+- * really are audible at once here.
++ * The shadow is prepared before the overlap and starts at zero volume. During the overlap the main
++ * player fades out and the shadow fades in with equal-power curves. At the outgoing song's boundary
++ * the main player seeks to the shadow's position, but stays silent until it is really playing. The
++ * shadow carries the audio during that seek and is released as soon as the main player is audible.
+  *
+- * At the boundary the main player seeks directly to the shadow's position, without a pause and
+- * restart. An actual user pause or play is tracked separately through [listener].
++ * There is deliberately no tempo steering, alignment loop or corrective seeking here. Those made a
++ * hand-over last for seconds and could cut one song early or start the next one late.
+  */
+ class OverlapCrossfader(
+     private val scope: CoroutineScope,
+     private val player: Player,
+-    /** Builds the shadow player - the service's studio-player factory, so streaming, caching and
+-     * the equaliser match the main player's. Owned here, released on hand-over and on cancel. */
++    /** Builds a player with the same streaming, cache and equaliser pipeline as the main player. */
+     private val shadowFactory: () -> ExoPlayer,
+-    /** The user's own volume, so the shadow does not play louder than the main player would. */
++    /** User volume, sleep fade, focus ducking and preview gain shared by both players. */
+     private val userVolume: () -> Float,
+-    /** The cut, 1 or below, the next song gets from normalisation - so the shadow plays it as loud
+-     * as the main player will, and the hand-over is not a change of level. Called off the main thread. */
++    /** The next song's normalisation cut, applied to the shadow before hand-over. */
+     private val gainFor: suspend (mediaId: String) -> Float = { 1f },
+-    /** The boost in dB the main output's LoudnessEnhancer gives the next song. */
++    /** The next song's positive normalisation boost, in dB. */
+     private val boostFor: suspend (mediaId: String) -> Float = { 0f },
+ ) {
+     @Volatile
+     var enabled: Boolean = false
+ 
+-    /** Length of the overlap, in milliseconds. */
+     @Volatile
+     var durationMs: Long = 0L
+ 
+     private val _fadeFactor = MutableStateFlow(1f)
+-    /** The main player's factor: 1 normally, ramping to 0 over the outgoing track's last [durationMs]. */
++    /** Multiplier for the main player's volume; the shadow has its own volume. */
+     val fadeFactor: StateFlow<Float> = _fadeFactor.asStateFlow()
+ 
+     private var job: Job? = null
+-
+     private var shadow: ExoPlayer? = null
+-    private var fromIndex = -1
+-    private var toIndex = -1
+-    private var shadowId: String? = null
+-    @Volatile
+-    private var shadowGain = 1f
+     private var shadowEnhancer: LoudnessEnhancer? = null
++    private var shadowId: String? = null
++    private var fromIndex = C.INDEX_UNSET
++    private var toIndex = C.INDEX_UNSET
++    private var fadeLengthMs = 0L
+     private var fading = false
++    private var handingOver = false
+     private var userRequestedPlay = true
+-    private var stallSinceMs = 0L
+-    private var releaseShadowAtMs = 0L
+ 
+-    // The hand-over is a measured alignment, not a guess - see [handOver]. While [aligning], the
+-    // main player has taken the next song over silently and is catching up to the shadow, which is
+-    // still the one being heard.
+-    private var aligning = false
+-    private var alignStartedMs = 0L
+-    private var swapStep = -1
+-    private var restoreParams: PlaybackParameters? = null
++    @Volatile
++    private var shadowGain = 1f
+ 
+     private val listener = object : Player.Listener {
+         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+             userRequestedPlay = playWhenReady
+-            if (!playWhenReady) {
+-                // The user paused: the shadow pauses too, and the hand-over will not resume it.
+-                shadow?.playWhenReady = false
+-            }
++            // Keep pause and resume in step. In particular, a sleep/focus pause must not leave the
++            // private player audible after the main one has stopped.
++            shadow?.playWhenReady = playWhenReady && (fading || handingOver)
+         }
+     }
+ 
+-    /** Starts the watch. Call once; the shadow is released when the scope is cancelled. */
+     fun start() {
+         if (job != null) return
+         userRequestedPlay = player.playWhenReady
+@@ -105,103 +88,88 @@ class OverlapCrossfader(
+     }
+ 
+     private fun tick() {
+-        // The shadow's release is deliberately late: stopping it before the main player had started
+-        // was the audible hole at the hand-over. See handOver.
+-        if (releaseShadowAtMs > 0L && System.currentTimeMillis() >= releaseShadowAtMs) {
+-            releaseShadowAtMs = 0L
+-            releaseShadow()
+-        }
+-        if (!enabled || durationMs <= 0L) {
+-            if (shadow != null) reset()
++        if (!enabled || durationMs <= 0L || player.mediaItemCount == 0) {
++            if (shadow != null || fading || handingOver) reset()
+             return
+         }
+-        if (player.mediaItemCount == 0) {
+-            if (shadow != null) reset()
+-            return
+-        }
+-        val currentIndex = player.currentMediaItemIndex
+ 
+-        if (aligning) {
+-            driveAlign()
+-            return
+-        }
+-        if (fading) {
+-            driveFade(currentIndex)
+-            return
++        val currentIndex = player.currentMediaItemIndex
++        when {
++            handingOver -> driveHandOver(currentIndex)
++            fading -> driveFade(currentIndex)
++            else -> prepareOrStart(currentIndex)
+         }
++    }
+ 
+-        // A prepared shadow the user has already moved past (pressed next, or picked another song)
+-        // is stale. Not while a hand-over release is pending: that shadow is being kept alive on
+-        // purpose until the main player has taken over.
+-        if (releaseShadowAtMs == 0L && shadow != null && (currentIndex != fromIndex || nextItemId() != shadowId)) {
+-            releaseShadow()
++    /** Prepare ahead of the fade, then start only when the outgoing song reaches its fade window. */
++    private fun prepareOrStart(currentIndex: Int) {
++        if (currentIndex == C.INDEX_UNSET || player.repeatMode == Player.REPEAT_MODE_ONE) return
++        val nextIndex = player.nextMediaItemIndex
++        if (nextIndex == C.INDEX_UNSET || nextIndex == currentIndex) return
++
++        // A queue edit, manual skip or new shuffle order makes a prepared shadow stale.
++        if (shadow != null && (currentIndex != fromIndex || nextIndex != toIndex ||
++                player.getMediaItemAt(nextIndex).mediaId != shadowId)
++        ) {
++            reset()
+             return
+         }
+-        // Repeat-one replays this song, not a next one - nothing to crossfade into.
+-        if (player.repeatMode == Player.REPEAT_MODE_ONE) return
++
+         val duration = player.duration
+         if (duration == C.TIME_UNSET || duration <= 0L) return
+         val remaining = duration - player.currentPosition
+         if (remaining <= 0L) return
+-        // The player's own idea of what comes next, so shuffle and repeat-all are followed: the
+-        // item after this one in the list is only the next song in neither of those.
+-        val nextIndex = player.nextMediaItemIndex
+-        if (currentIndex < 0 || nextIndex == C.INDEX_UNSET || nextIndex == currentIndex) return
+ 
+         if (shadow == null && remaining <= durationMs + PREPARE_MS) {
+             prepareShadow(currentIndex, nextIndex)
+         }
+         val sh = shadow ?: return
+-        if (remaining <= durationMs) {
+-            if (sh.playbackState == Player.STATE_READY) {
+-                // Inside the window and the next song is ready: the overlap starts here.
++        if (remaining > durationMs) return
++
++        when {
++            sh.playbackState == Player.STATE_READY && remaining >= MIN_FADE_MS -> {
++                // If loading finished late, use the time that is left for a shorter complete fade.
++                // Do not start part-way through a curve and then wait for a full fade-length anyway.
++                fadeLengthMs = remaining.coerceAtMost(durationMs)
+                 fading = true
++                sh.volume = 0f
+                 sh.playWhenReady = userRequestedPlay
+-            } else if (remaining <= GIVE_UP_MS) {
+-                // Not ready in time - this track simply ends without a crossfade.
+-                releaseShadow()
+             }
++            remaining <= GIVE_UP_MS -> reset()
+         }
+     }
+ 
+-    /** The id of whatever the player would play next, or null: a song queued to play next changes it. */
+-    private fun nextItemId(): String? {
+-        val next = player.nextMediaItemIndex
+-        return if (next == C.INDEX_UNSET) null else player.getMediaItemAt(next).mediaId
+-    }
+-
+     private fun prepareShadow(index: Int, nextIndex: Int) {
+         val item = player.getMediaItemAt(nextIndex)
++        val sh = shadowFactory()
++        shadow = sh
+         shadowId = item.mediaId
+         fromIndex = index
+         toIndex = nextIndex
+-        val sh = shadowFactory()
+-        shadow = sh
++        shadowGain = 1f
+         sh.repeatMode = Player.REPEAT_MODE_OFF
+-        // The same tempo and pitch as the main player, or the shadow would play the next song at
+-        // another speed than the one it is about to be handed to.
+         sh.playbackParameters = player.playbackParameters
+         sh.setMediaItem(item)
+         sh.volume = 0f
+         sh.playWhenReady = false
+         sh.prepare()
+-        shadowGain = 1f
++
+         val id = item.mediaId
+         scope.launch(Dispatchers.IO) {
+             val gain = runCatching { gainFor(id) }.getOrDefault(1f).coerceIn(0f, 1f)
+             val boost = runCatching { boostFor(id) }.getOrDefault(0f).coerceAtLeast(0f)
+-            if (shadowId == id && shadow === sh) {
+-                shadowGain = gain
+-                runCatching { shadowEnhancer?.release() }
+-                shadowEnhancer = null
+-                if (boost > 0.05f) {
+-                    shadowEnhancer = runCatching {
+-                        LoudnessEnhancer(sh.audioSessionId).apply {
+-                            setTargetGain((boost * 100f).toInt())
+-                            enabled = true
+-                        }
+-                    }.getOrNull()
+-                }
++            if (shadowId != id || shadow !== sh) return@launch
++
++            shadowGain = gain
++            runCatching { shadowEnhancer?.release() }
++            shadowEnhancer = null
++            if (boost > 0.05f) {
++                shadowEnhancer = runCatching {
++                    LoudnessEnhancer(sh.audioSessionId).apply {
++                        setTargetGain((boost * 100f).toInt())
++                        enabled = true
++                    }
++                }.getOrNull()
+             }
+         }
+     }
+@@ -211,152 +179,99 @@ class OverlapCrossfader(
+             reset()
+             return
+         }
+-        // A jump somewhere other than the song the fade was for: cancel, do not mix into it.
++        // Another selection always wins over an internal fade.
+         if (currentIndex != fromIndex && currentIndex != toIndex) {
+             reset()
+             return
+         }
++        if (currentIndex == fromIndex && nextItemId() != shadowId) {
++            reset()
++            return
++        }
+ 
+         val duration = player.duration
+-        val remaining = if (currentIndex == fromIndex && duration != C.TIME_UNSET && duration > 0) {
+-            duration - player.currentPosition
+-        } else 0L
+-
+-        // No pause at the boundary: the main player seeks in place (or straight to the next item),
+-        // which is what stopped the click from a pause-then-restart.
+-        sh.playWhenReady = userRequestedPlay
+-
+-        val fadeOut = if (currentIndex == fromIndex) {
+-            (remaining.toFloat() / durationMs).coerceIn(0f, 1f)
+-        } else 0f
+-        // Equal-power curves - cosine out, sine in - not straight lines: two linear fades sum to
+-        // a dip in loudness at the halfway point (each is at half volume), where these keep it level.
+-        val through = (1f - fadeOut) * (Math.PI / 2).toFloat()
+-        _fadeFactor.value = kotlin.math.cos(through)
+-        sh.volume = kotlin.math.sin(through) * userVolume().coerceIn(0f, 1f) * shadowGain
+-
+-        // A shadow that stalls on the network must not hold the hand-over forever: after a few
+-        // seconds of buffering, hand over anyway - the main player will buffer itself.
+-        if (sh.playbackState == Player.STATE_BUFFERING) {
+-            if (stallSinceMs == 0L) stallSinceMs = System.currentTimeMillis()
++        val remaining = if (currentIndex == fromIndex && duration != C.TIME_UNSET && duration > 0L) {
++            (duration - player.currentPosition).coerceAtLeast(0L)
+         } else {
+-            stallSinceMs = 0L
++            0L
+         }
++        val fadeOut = (remaining.toFloat() / fadeLengthMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
++        val through = (1f - fadeOut) * (Math.PI / 2).toFloat()
++        _fadeFactor.value = kotlin.math.cos(through)
++        sh.volume = kotlin.math.sin(through) * outputVolume()
++        sh.playWhenReady = userRequestedPlay
+ 
+-        // Hand over once the shadow has faded all the way in and the main player is at its boundary.
+-        if ((sh.currentPosition >= durationMs && (currentIndex == toIndex || remaining <= PAUSE_AT_END_MS)) ||
+-            (stallSinceMs > 0L && System.currentTimeMillis() - stallSinceMs > STALL_GIVE_UP_MS)
+-        ) {
+-            handOver(sh)
+-        }
++        // The outgoing song determines the boundary. Never wait for the shadow to reach an arbitrary
++        // position: that was what allowed a slow/late shadow to prolong the old transition by seconds.
++        if (currentIndex == toIndex || remaining <= HANDOVER_MS) handOver(sh)
+     }
+ 
+-    /**
+-     * Hands the next song to the main player - silently, then by measurement.
+-     *
+-     * Seeking the main player to "where the shadow is" can only be a guess: how long the seek takes
+-     * before the first sound comes out depends on the stream, the cache and the device, and any
+-     * fixed allowance (the previous fix was 150 ms) leaves the song a few milliseconds repeated or
+-     * skipped on every hand-over that takes a different time. So the main player seeks, stays muted,
+-     * and the shadow carries on being heard. Once the main player is playing, the gap between the
+-     * two is read off, and the main player runs a little fast or slow until the gap is gone; only
+-     * then are they swapped, over a few tens of milliseconds, on the same audio. See [driveAlign].
+-     */
++    /** Keep the audible shadow running while the main player performs its one and only seek. */
+     private fun handOver(sh: ExoPlayer) {
+         val target = toIndex
+-        _fadeFactor.value = 0f
+-        sh.volume = userVolume().coerceIn(0f, 1f) * shadowGain
+-        val lead = if (userRequestedPlay) HANDOVER_LEAD_MS else 0L
+-        player.seekTo(target, sh.currentPosition + lead)
+-        player.playWhenReady = userRequestedPlay
+-        fromIndex = -1
+-        fading = false
+-        stallSinceMs = 0L
+-        aligning = true
+-        alignStartedMs = System.currentTimeMillis()
+-        swapStep = -1
+-    }
+-
+-    private fun driveAlign() {
+-        val sh = shadow
+-        // Anything that moves the main player off this song, or takes the shadow away, ends the
+-        // alignment: whatever is left is the main player's alone.
+-        if (sh == null || player.currentMediaItemIndex != toIndex) {
+-            finishAlign(release = true)
++        if (target == C.INDEX_UNSET) {
++            reset()
+             return
+         }
++
++        fading = false
++        handingOver = true
++        _fadeFactor.value = 0f
++        sh.volume = outputVolume()
++        player.seekTo(target, sh.currentPosition)
++        player.playWhenReady = userRequestedPlay
+         sh.playWhenReady = userRequestedPlay
+-        sh.volume = userVolume().coerceIn(0f, 1f) * shadowGain * (if (swapStep >= 0) 0.5f else 1f)
++    }
+ 
+-        // Mid-swap: one tick of both at half, then the main player alone.
+-        if (swapStep >= 0) {
+-            swapStep++
+-            if (swapStep >= 2) finishAlign(release = true)
++    private fun driveHandOver(currentIndex: Int) {
++        val sh = shadow ?: run {
++            reset()
+             return
+         }
+-
+-        // Paused: nothing is heard, so just put the main player exactly where the shadow is.
+-        if (!userRequestedPlay) {
+-            player.seekTo(toIndex, sh.currentPosition)
+-            finishAlign(release = true)
++        if (currentIndex != toIndex) {
++            reset()
+             return
+         }
+ 
+-        val ready = player.playbackState == Player.STATE_READY && player.isPlaying
+-        if (!ready) {
+-            // A main player that never gets going must not hold the shadow forever.
+-            if (System.currentTimeMillis() - alignStartedMs > ALIGN_TIMEOUT_MS) finishAlign(release = true)
+-            return
++        sh.volume = outputVolume()
++        sh.playWhenReady = userRequestedPlay
++        val mainAudible = player.playbackState == Player.STATE_READY &&
++            (player.isPlaying || !userRequestedPlay)
++        if (mainAudible) {
++            // The main player is already rendering the next song. Switch once, at its current
++            // position; never seek again or change its speed to chase the shadow.
++            _fadeFactor.value = 1f
++            sh.volume = 0f
++            releaseShadow()
++            handingOver = false
++            clearTrackState()
+         }
++    }
+ 
+-        // Positive: the main player is behind what is being heard.
+-        val offset = sh.currentPosition - player.currentPosition
+-        val base = restoreParams ?: player.playbackParameters.also { restoreParams = it }
+-        if (kotlin.math.abs(offset) <= SWAP_TOLERANCE_MS) {
+-            // Level: swap over a few tens of milliseconds, the same audio on both. Never force this
+-            // at a timeout: a mismatched swap is the audible rewind the old re-seeks could cause.
+-            swapStep = 0
+-            player.playbackParameters = base
+-            _fadeFactor.value = 0.5f
+-            sh.volume = userVolume().coerceIn(0f, 1f) * shadowGain * 0.5f
+-            return
+-        }
+-        // Run a little fast to catch up, a little slow to let the shadow get ahead; the main player
+-        // is silent. Do not re-seek: repeated corrections could rewind it by seconds.
+-        val steer = if (offset > 0) CATCH_UP else SLOW_DOWN
+-        player.playbackParameters = PlaybackParameters(base.speed * steer, base.pitch)
++    private fun nextItemId(): String? {
++        val next = player.nextMediaItemIndex
++        return if (next == C.INDEX_UNSET) null else player.getMediaItemAt(next).mediaId
+     }
+ 
+-    /** Ends the alignment: the main player is heard from here, and the shadow is released. */
+-    private fun finishAlign(release: Boolean) {
+-        restoreParams?.let { player.playbackParameters = it }
+-        restoreParams = null
+-        aligning = false
+-        swapStep = -1
+-        _fadeFactor.value = 1f
+-        fromIndex = -1
+-        toIndex = -1
+-        stallSinceMs = 0L
+-        // Kept a moment past the swap so the last of it is not cut - see tick().
+-        if (release) releaseShadowAtMs = System.currentTimeMillis() + HANDOVER_RELEASE_MS
++    private fun outputVolume() = userVolume().coerceIn(0f, 1f) * shadowGain
++
++    private fun clearTrackState() {
++        shadowId = null
++        fromIndex = C.INDEX_UNSET
++        toIndex = C.INDEX_UNSET
++        fadeLengthMs = 0L
+     }
+ 
+     private fun reset() {
+-        restoreParams?.let { player.playbackParameters = it }
+-        restoreParams = null
+-        aligning = false
+-        swapStep = -1
+-        releaseShadowAtMs = 0L
+-        releaseShadow()
+-        _fadeFactor.value = 1f
+-        fromIndex = -1
+-        toIndex = -1
+         fading = false
+-        stallSinceMs = 0L
++        handingOver = false
++        _fadeFactor.value = 1f
++        releaseShadow()
++        clearTrackState()
+         userRequestedPlay = player.playWhenReady
+     }
+ 
+-    /** Stops the shadow player, as the sleep timer or the service ending must also stop. */
++    /** Also stops the shadow for a sleep timer or service shutdown. */
+     fun stop() = reset()
+ 
+     private fun releaseShadow() {
+@@ -370,38 +285,12 @@ class OverlapCrossfader(
+     }
+ 
+     companion object {
+-        /** The default overlap, in seconds - the new crossfade setting starts here. */
+         const val OVERLAP_DEFAULT_SECONDS = 3
+ 
+         private const val TICK_MS = 40L
+-
+-        /** How far ahead of the fade the next song starts loading. */
+         private const val PREPARE_MS = 8_000L
+-
+-        /** Inside this much of the end, a shadow that is not ready is abandoned. */
+-        private const val GIVE_UP_MS = 1_500L
+-
+-        /** Hand over this close to the outgoing song's end, once the shadow has faded fully in. */
+-        private const val PAUSE_AT_END_MS = 150L
+-
+-        /** How long a buffering shadow is tolerated before the main player takes over regardless. */
+-        private const val STALL_GIVE_UP_MS = 8_000L
+-
+-        /** How long the shadow stays alive after the main player starts, so there is no audible gap. */
+-        private const val HANDOVER_RELEASE_MS = 250L
+-
+-        /** Where the silent main player first seeks, ahead of the shadow; the measurement corrects it. */
+-        private const val HANDOVER_LEAD_MS = 150L
+-
+-        /** How close the two must be, in milliseconds, before they are swapped. */
+-        private const val SWAP_TOLERANCE_MS = 25L
+-
+-        /** Speeds, relative to the user's own, that the silent main player uses to close the gap. */
+-        private const val CATCH_UP = 1.1f
+-        private const val SLOW_DOWN = 0.9f
+-
+-        /** How long a main player that has not started playing is waited for. */
+-        private const val ALIGN_TIMEOUT_MS = 6_000L
+-
++        private const val GIVE_UP_MS = 500L
++        private const val MIN_FADE_MS = 250L
++        private const val HANDOVER_MS = 75L
+     }
+ }
+-- 
+2.53.0
+
