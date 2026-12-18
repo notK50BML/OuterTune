@@ -30443,3 +30443,661 @@ index ddf9b20ce..a3bacae83 100644
 -- 
 2.53.0
 
+From ef312765dbb599cfb11da0af6f0f7a7a54f5181e Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 20:24:19 +0800
+Subject: [PATCH] Crossfade: harden and simplify the hand-over state machine
+
+---
+ .../dd3boh/outertune/playback/MusicService.kt |  93 ++---
+ .../outertune/playback/OverlapCrossfader.kt   | 326 ++++++++++--------
+ 2 files changed, 245 insertions(+), 174 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index 94f678188..54251aa41 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -409,16 +409,20 @@ class MusicService : MediaLibraryService(),
+         val localFingerprint: String?,
+     )
+ 
+-    /** Format metadata wins; the path lets a measured local-file fallback be found even without a format row. */
+-    private val currentNormalizationTrack = combine(currentFormat, currentMediaMetadata) { format, metadata ->
+-        NormalizationTrack(
+-            id = metadata?.id,
+-            taggedLoudness = format?.loudnessDb,
+-            localFingerprint = loudnessFingerprint(metadata?.localPath),
+-        )
++    /** ID, format and local path come from one per-song snapshot, never two switching tracks. */
++    private val currentNormalizationTrack = currentMediaMetadata.flatMapLatest { metadata ->
++        database.format(metadata?.id).map { format ->
++            NormalizationTrack(
++                id = metadata?.id,
++                taggedLoudness = format?.loudnessDb,
++                localFingerprint = loudnessFingerprint(metadata?.localPath),
++            )
++        }
+     }
+ 
+     private val normalizeFactor = MutableStateFlow(1f)
++    /** Last song whose normalization was actually applied to the main player. */
++    private val normalizationAppliedId = MutableStateFlow<String?>(null)
+ 
+     /**
+      * Whether the equaliser is switched on for whatever is playing.
+@@ -591,16 +595,28 @@ class MusicService : MediaLibraryService(),
+                     this,
+                     // The studio-player factory gives the shadow its own equaliser, set to whatever
+                     // the main player is using, so the overlap does not change the sound.
+-                    shadowFactory = {
+-                        createStudioPlayer(EqualizerAudioProcessor().also { processor ->
+-                            latestEqSettings?.let(processor::setSettings)
+-                        })
++                    shadowFactory = { mediaId ->
++                        val global = EqualizerSettings.parse(dataStore.get(EqualizerSettingsKey, ""))
++                            .getOrDefault(EqualizerSettings.DEFAULT)
++                        val settings = SongEqualizerProfiles.fromJson(dataStore.get(SongEqualizerProfilesKey, ""))[mediaId]
++                            ?.settings ?: global
++                        val processor = EqualizerAudioProcessor().also { it.setSettings(settings) }
++                        val headroom = dataStore.get(EqHeadroomKey, EqHeadroom.AUTO.name)
++                            .let { name -> EqHeadroom.entries.firstOrNull { it.name == name } ?: EqHeadroom.AUTO }
++                        processor.setSmartHeadroom(headroom.smart)
++                        processor.setHeadroom(headroom.factor)
++                        processor.setCutMakeup(dataStore.get(EqCutMakeupKey, true))
++                        createStudioPlayer(processor).apply {
++                            skipSilenceEnabled = dataStore.get(SkipSilenceKey, false)
++                        }
+                     },
+                     // Sleep fading, focus ducking and previews belong to both players, not only
+                     // the main one; normalisation itself is per song below.
+                     userVolume = {
+                         playerVolume.value * sleepTimer.fadeFactor.value * duckFactor.value * NextPreview.factor.value
+                     },
++                    onMainFade = ::applyMainVolume,
++                    normalizationReady = { id -> normalizationAppliedId.value == id },
+                     gainFor = { mediaId ->
+                         // The same ReplayGain-style cut the main player applies once the song is current.
+                         if (!dataStore.get(AudioNormalizationKey, true)) {
+@@ -845,39 +861,29 @@ class MusicService : MediaLibraryService(),
+ 
+             combine(
+                 playerVolume, normalizeFactor, sleepTimer.fadeFactor, crossfader.fadeFactor,
+-                // combine() only has typed overloads up to five flows, so these three go in as one.
+-                combine(duckFactor, NextPreview.factor, overlapCrossfader.fadeFactor) { duck, preview, overlap ->
+-                    duck * preview * overlap
+-                }
+-            ) { playerVolume, normalizeFactor, sleepFadeFactor, crossfadeFactor, duckAndPreview ->
+-                playerVolume * normalizeFactor * sleepFadeFactor * crossfadeFactor * duckAndPreview
+-            }.collectLatest(scope) {
+-                withContext(Dispatchers.Main) {
+-                    player.volume = it
+-                }
++                combine(duckFactor, NextPreview.factor) { duck, preview -> duck * preview },
++            ) { _, _, _, _, _ -> Unit }.collectLatest(scope) {
++                // Overlap itself is not a flow input: its callback applies seek-boundary volume
++                // synchronously. Every other factor still reapplies the current overlap here.
++                withContext(Dispatchers.Main) { applyMainVolume() }
+             }
+ 
+             dataStore.data
+-                .map { (it[CrossfadeKey] ?: CrossfadeDefaults.ENABLED) to
+-                        (it[CrossfadeDurationKey] ?: CrossfadeDefaults.DURATION_SECONDS) }
+-                .distinctUntilChanged()
+-                .collectLatest(scope) { (enabled, durationSeconds) ->
+-                    // Overlap already shapes the outgoing gain. Letting the old transition envelope
+-                    // run as well multiplies the two curves and makes the middle of the fade dip.
+-                    crossfader.enabled = enabled && !(overlapCrossfader.enabled && overlapCrossfader.durationMs > 0L)
+-                    crossfader.durationMs = durationSeconds * 1000L
++                .map { prefs ->
++                    val transition = (prefs[CrossfadeKey] ?: CrossfadeDefaults.ENABLED) to
++                        (prefs[CrossfadeDurationKey] ?: CrossfadeDefaults.DURATION_SECONDS)
++                    val overlap = (prefs[OverlapCrossfadeKey] ?: false) to
++                        (prefs[OverlapCrossfadeDurationKey] ?: OverlapCrossfader.OVERLAP_DEFAULT_SECONDS)
++                    transition to overlap
+                 }
+-
+-            dataStore.data
+-                .map { (it[OverlapCrossfadeKey] ?: false) to
+-                        (it[OverlapCrossfadeDurationKey] ?: OverlapCrossfader.OVERLAP_DEFAULT_SECONDS) }
+                 .distinctUntilChanged()
+-                .collectLatest(scope) { (enabled, durationSeconds) ->
+-                    overlapCrossfader.enabled = enabled
+-                    overlapCrossfader.durationMs = durationSeconds * 1000L
+-                    // The two fades are alternatives in the volume chain, never multipliers.
+-                    crossfader.enabled = dataStore.get(CrossfadeKey, CrossfadeDefaults.ENABLED) &&
+-                        !(enabled && durationSeconds > 0)
++                .collectLatest(scope) { (transition, overlap) ->
++                    // One update for both: the alternatives can never be multiplied together,
++                    // even briefly while a preference is being changed.
++                    crossfader.durationMs = transition.second * 1000L
++                    crossfader.enabled = transition.first && !(overlap.first && overlap.second > 0)
++                    overlapCrossfader.durationMs = overlap.second * 1000L
++                    overlapCrossfader.enabled = overlap.first
+                 }
+ 
+             playerVolume.debounce(1000).collect(scope) { volume ->
+@@ -1060,6 +1066,9 @@ class MusicService : MediaLibraryService(),
+                     normalizeFactor.value = factor.coerceAtMost(1f)
+                     applyBoost(if (factor > 1f) (20f * log10(factor)).coerceAtMost(MAX_STREAM_BOOST_DB) else 0f)
+                 }
++                // Publish readiness only after the main player's volume reflects this track.
++                applyMainVolume()
++                normalizationAppliedId.value = track.id
+             }
+ 
+             // Fetch lyrics for the current song and prefetch the upcoming ones in a single coroutine so
+@@ -2361,6 +2370,12 @@ class MusicService : MediaLibraryService(),
+         }
+     }
+ 
++    /** Single writer for every gain component, including immediate crossfade seek boundaries. */
++    private fun applyMainVolume(overlap: Float = overlapCrossfader.fadeFactor.value) {
++        player.volume = playerVolume.value * normalizeFactor.value * sleepTimer.fadeFactor.value *
++            crossfader.fadeFactor.value * duckFactor.value * NextPreview.factor.value * overlap
++    }
++
+     // The boost half of ReplayGain, which the player volume cannot do - see where it is chosen.
+     private var loudnessEnhancer: LoudnessEnhancer? = null
+     private var boostDb = 0f
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index a3bacae83..4ab9eff9b 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -1,7 +1,9 @@
+ package com.dd3boh.outertune.playback
+ 
+ import android.media.audiofx.LoudnessEnhancer
++import android.os.SystemClock
+ import androidx.media3.common.C
++import androidx.media3.common.PlaybackException
+ import androidx.media3.common.Player
+ import androidx.media3.exoplayer.ExoPlayer
+ import kotlinx.coroutines.CoroutineScope
+@@ -13,38 +15,30 @@ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.asStateFlow
+ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
+ 
+-/**
+- * Mixes the end of the main player's song with the beginning of a second player's song.
+- *
+- * The shadow is prepared before the overlap and starts at zero volume. During the overlap the main
+- * player fades out and the shadow fades in with equal-power curves. At the outgoing song's boundary
+- * the main player seeks to the shadow's position, but stays silent until it is really playing. The
+- * shadow carries the audio during that seek and is released as soon as the main player is audible.
+- *
+- * There is deliberately no tempo steering, alignment loop or corrective seeking here. Those made a
+- * hand-over last for seconds and could cut one song early or start the next one late.
+- */
++/** A real overlap between the main player and one prepared shadow player. */
+ class OverlapCrossfader(
+     private val scope: CoroutineScope,
+     private val player: Player,
+-    /** Builds a player with the same streaming, cache and equaliser pipeline as the main player. */
+-    private val shadowFactory: () -> ExoPlayer,
++    /** Same streaming/cache/audio pipeline as the main player, configured for the incoming song. */
++    private val shadowFactory: (mediaId: String) -> ExoPlayer,
+     /** User volume, sleep fade, focus ducking and preview gain shared by both players. */
+     private val userVolume: () -> Float,
+-    /** The next song's normalisation cut, applied to the shadow before hand-over. */
++    /** Applies the main player's fade synchronously, before a seek can expose its next song. */
++    private val onMainFade: (factor: Float) -> Unit = {},
++    /** Whether the service has applied the incoming song's normalization to the main player. */
++    private val normalizationReady: (mediaId: String) -> Boolean = { true },
+     private val gainFor: suspend (mediaId: String) -> Float = { 1f },
+-    /** The next song's positive normalisation boost, in dB. */
+     private val boostFor: suspend (mediaId: String) -> Float = { 0f },
+ ) {
+     @Volatile
+-    var enabled: Boolean = false
++    var enabled = false
+ 
+     @Volatile
+-    var durationMs: Long = 0L
++    var durationMs = 0L
+ 
+     private val _fadeFactor = MutableStateFlow(1f)
+-    /** Multiplier for the main player's volume; the shadow has its own volume. */
+     val fadeFactor: StateFlow<Float> = _fadeFactor.asStateFlow()
+ 
+     private var job: Job? = null
+@@ -56,30 +50,75 @@ class OverlapCrossfader(
+     private var fadeLengthMs = 0L
+     private var fading = false
+     private var handingOver = false
+-    private var mainResumeIssued = false
+-    private var suppressPlayWhenReadyEvent = false
++    private var seekCompleted = false
++    private var handOverStartedMs = 0L
++    private var abortedFromIndex = C.INDEX_UNSET
++    private var abortedId: String? = null
+     private var userRequestedPlay = true
+ 
+-    @Volatile
++    // Resolved before the shadow becomes audible, so gain never jumps in the middle of a fade.
++    private var gainReady = false
+     private var shadowGain = 1f
++    private var shadowBoostDb = 0f
++
++    private fun setFade(factor: Float) {
++        _fadeFactor.value = factor
++        onMainFade(factor)
++    }
+ 
+-    private val listener = object : Player.Listener {
++    private val mainListener = object : Player.Listener {
+         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+-            if (suppressPlayWhenReadyEvent) {
+-                suppressPlayWhenReadyEvent = false
+-                return
+-            }
+             userRequestedPlay = playWhenReady
+-            // Keep pause and resume in step. In particular, a sleep/focus pause must not leave the
+-            // private player audible after the main one has stopped.
+-            shadow?.playWhenReady = playWhenReady && (fading || handingOver)
++            updateShadowPlayState()
++        }
++
++        override fun onPlaybackSuppressionReasonChanged(playbackSuppressionReason: Int) {
++            updateShadowPlayState()
++        }
++
++        override fun onPositionDiscontinuity(
++            oldPosition: Player.PositionInfo,
++            newPosition: Player.PositionInfo,
++            reason: Int,
++        ) {
++            if (reason != Player.DISCONTINUITY_REASON_SEEK &&
++                reason != Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT
++            ) return
++            if (handingOver && newPosition.mediaItemIndex == toIndex) {
++                seekCompleted = true
++            } else if (fading) {
++                // A backward seek must not leave an old shadow running toward a stale hand-over.
++                reset()
++            }
++        }
++
++        override fun onPlayerError(error: PlaybackException) {
++            if (fading || handingOver) reset()
++        }
++    }
++
++    private val shadowListener = object : Player.Listener {
++        override fun onAudioSessionIdChanged(audioSessionId: Int) = updateShadowEnhancer()
++
++        override fun onPlayerError(error: PlaybackException) {
++            if (shadow != null) abortTransition()
++        }
++    }
++
++    private fun updateShadowPlayState() {
++        val sh = shadow ?: return
++        sh.playWhenReady = userRequestedPlay && when {
++            fading -> player.isPlaying
++            // Buffering during the seek is allowed; actual suppression is not.
++            handingOver -> player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
++            else -> false
+         }
+     }
+ 
+     fun start() {
+         if (job != null) return
+         userRequestedPlay = player.playWhenReady
+-        player.addListener(listener)
++        player.addListener(mainListener)
+         job = scope.launch {
+             try {
+                 while (isActive) {
+@@ -87,7 +126,7 @@ class OverlapCrossfader(
+                     delay(TICK_MS)
+                 }
+             } finally {
+-                player.removeListener(listener)
++                player.removeListener(mainListener)
+                 releaseShadow()
+             }
+         }
+@@ -98,25 +137,29 @@ class OverlapCrossfader(
+             if (shadow != null || fading || handingOver) reset()
+             return
+         }
+-
+-        val currentIndex = player.currentMediaItemIndex
++        val index = player.currentMediaItemIndex
+         when {
+-            handingOver -> driveHandOver(currentIndex)
+-            fading -> driveFade(currentIndex)
+-            else -> prepareOrStart(currentIndex)
++            handingOver -> driveHandOver(index)
++            fading -> driveFade(index)
++            else -> prepareOrStart(index)
+         }
+     }
+ 
+-    /** Prepare ahead of the fade, then start only when the outgoing song reaches its fade window. */
+-    private fun prepareOrStart(currentIndex: Int) {
+-        if (currentIndex == C.INDEX_UNSET || player.repeatMode == Player.REPEAT_MODE_ONE) return
++    private fun prepareOrStart(index: Int) {
+         val nextIndex = player.nextMediaItemIndex
+-        if (nextIndex == C.INDEX_UNSET || nextIndex == currentIndex) return
+-
+-        // A queue edit, manual skip or new shuffle order makes a prepared shadow stale.
+-        if (shadow != null && (currentIndex != fromIndex || nextIndex != toIndex ||
+-                player.getMediaItemAt(nextIndex).mediaId != shadowId)
++        if (index == C.INDEX_UNSET || player.repeatMode == Player.REPEAT_MODE_ONE ||
++            nextIndex == C.INDEX_UNSET || nextIndex == index
+         ) {
++            if (shadow != null) reset()
++            return
++        }
++        val nextId = player.getMediaItemAt(nextIndex).mediaId
++        // A failed transition is retried only after the outgoing selection or incoming song changes.
++        if (index == abortedFromIndex && nextId == abortedId) return
++        abortedFromIndex = C.INDEX_UNSET
++        abortedId = null
++        // Queue indexes alone are insufficient after reorder, shuffle or replacement.
++        if (shadow != null && (index != fromIndex || nextIndex != toIndex || nextId != shadowId)) {
+             reset()
+             return
+         }
+@@ -125,150 +168,158 @@ class OverlapCrossfader(
+         if (duration == C.TIME_UNSET || duration <= 0L) return
+         val remaining = duration - player.currentPosition
+         if (remaining <= 0L) return
+-
+-        if (shadow == null && remaining <= durationMs + PREPARE_MS) {
+-            prepareShadow(currentIndex, nextIndex)
++        if (remaining < MIN_FADE_MS) {
++            // Latch even when no player was created, avoiding create/release churn near the end.
++            abortedFromIndex = index
++            abortedId = nextId
++            if (shadow != null) reset()
++            return
+         }
++        if (shadow == null && remaining <= durationMs + PREPARE_MS) prepareShadow(index, nextIndex)
+         val sh = shadow ?: return
+         if (remaining > durationMs) return
+ 
+-        when {
+-            sh.playbackState == Player.STATE_READY && remaining >= MIN_FADE_MS -> {
+-                // If loading finished late, use the time that is left for a shorter complete fade.
+-                // Do not start part-way through a curve and then wait for a full fade-length anyway.
+-                fadeLengthMs = remaining.coerceAtMost(durationMs)
+-                fading = true
+-                sh.volume = 0f
+-                sh.playWhenReady = userRequestedPlay
+-            }
+-            remaining <= GIVE_UP_MS -> reset()
++        if (sh.playbackState == Player.STATE_READY && gainReady) {
++            // A late preparation gets a shorter complete fade, never a delayed hand-over.
++            fadeLengthMs = remaining.coerceAtMost(durationMs)
++            fading = true
++            setFade(1f)
++            sh.volume = 0f
++            updateShadowPlayState()
+         }
+     }
+ 
+     private fun prepareShadow(index: Int, nextIndex: Int) {
+-        val item = player.getMediaItemAt(nextIndex)
+-        val sh = shadowFactory()
++        val id = player.getMediaItemAt(nextIndex).mediaId
++        val sh = shadowFactory(id)
+         shadow = sh
+-        shadowId = item.mediaId
++        shadowId = id
+         fromIndex = index
+         toIndex = nextIndex
++        gainReady = false
+         shadowGain = 1f
++        shadowBoostDb = 0f
+         sh.repeatMode = Player.REPEAT_MODE_OFF
+         sh.playbackParameters = player.playbackParameters
+-        sh.setMediaItem(item)
++        sh.setMediaItem(player.getMediaItemAt(nextIndex))
+         sh.volume = 0f
+         sh.playWhenReady = false
++        sh.addListener(shadowListener)
+         sh.prepare()
+ 
+-        val id = item.mediaId
+-        scope.launch(Dispatchers.IO) {
+-            val gain = runCatching { gainFor(id) }.getOrDefault(1f).coerceIn(0f, 1f)
+-            val boost = runCatching { boostFor(id) }.getOrDefault(0f).coerceAtLeast(0f)
++        scope.launch {
++            val (gain, boost) = withContext(Dispatchers.IO) {
++                runCatching { gainFor(id) }.getOrDefault(1f).coerceIn(0f, 1f) to
++                    runCatching { boostFor(id) }.getOrDefault(0f).coerceAtLeast(0f)
++            }
+             if (shadowId != id || shadow !== sh) return@launch
+-
+             shadowGain = gain
+-            runCatching { shadowEnhancer?.release() }
+-            shadowEnhancer = null
+-            if (boost > 0.05f) {
+-                shadowEnhancer = runCatching {
+-                    LoudnessEnhancer(sh.audioSessionId).apply {
+-                        setTargetGain((boost * 100f).toInt())
+-                        enabled = true
+-                    }
+-                }.getOrNull()
+-            }
++            shadowBoostDb = boost
++            gainReady = true
++            updateShadowEnhancer()
+         }
+     }
+ 
+-    private fun driveFade(currentIndex: Int) {
++    /** Audio session IDs can be assigned or changed after prepare(); never attach boost to session 0. */
++    private fun updateShadowEnhancer() {
++        val sh = shadow ?: return
++        val session = sh.audioSessionId
++        runCatching { shadowEnhancer?.release() }
++        shadowEnhancer = null
++        if (!gainReady || shadowBoostDb <= 0.05f || session <= 0) return
++        shadowEnhancer = runCatching {
++            LoudnessEnhancer(session).apply {
++                setTargetGain((shadowBoostDb * 100f).toInt())
++                enabled = true
++            }
++        }.getOrNull()
++    }
++
++    private fun driveFade(index: Int) {
+         val sh = shadow ?: run {
+             reset()
+             return
+         }
+-        // Another selection always wins over an internal fade.
+-        if (currentIndex != fromIndex && currentIndex != toIndex) {
++        if ((index != fromIndex && index != toIndex) ||
++            (index == fromIndex && nextItemId() != shadowId) ||
++            (index == toIndex && player.currentMediaItem?.mediaId != shadowId)
++        ) {
+             reset()
+             return
+         }
+-        if (currentIndex == fromIndex && nextItemId() != shadowId) {
+-            reset()
++        if (sh.playbackState == Player.STATE_IDLE || sh.playbackState == Player.STATE_ENDED) {
++            abortTransition()
+             return
+         }
++        if (sh.playbackParameters != player.playbackParameters) {
++            sh.playbackParameters = player.playbackParameters
++        }
+ 
+         val duration = player.duration
+-        val remaining = if (currentIndex == fromIndex && duration != C.TIME_UNSET && duration > 0L) {
+-            (duration - player.currentPosition).coerceAtLeast(0L)
+-        } else {
+-            0L
++        if (index == fromIndex && (duration == C.TIME_UNSET || duration <= 0L)) {
++            // Missing duration is not the song's boundary. Hold the shadow rather than cut early.
++            sh.playWhenReady = false
++            return
+         }
++        val remaining = if (index == fromIndex) {
++            (duration - player.currentPosition).coerceAtLeast(0L)
++        } else 0L
+         val fadeOut = (remaining.toFloat() / fadeLengthMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
+         val through = (1f - fadeOut) * (Math.PI / 2).toFloat()
+-        _fadeFactor.value = kotlin.math.cos(through)
++        setFade(kotlin.math.cos(through))
+         sh.volume = kotlin.math.sin(through) * outputVolume()
+-        sh.playWhenReady = userRequestedPlay
++        // If the outgoing song stalls or is externally paused, the incoming one must not run ahead.
++        updateShadowPlayState()
+ 
+-        // The outgoing song determines the boundary. Never wait for the shadow to reach an arbitrary
+-        // position: that was what allowed a slow/late shadow to prolong the old transition by seconds.
+-        if (currentIndex == toIndex || remaining <= HANDOVER_MS) handOver(sh)
++        if (index == toIndex || remaining <= HANDOVER_MS) handOver(sh)
+     }
+ 
+-    /** Keep the audible shadow running while the main player performs its one and only seek. */
+     private fun handOver(sh: ExoPlayer) {
+         val target = toIndex
+-        if (target == C.INDEX_UNSET) {
++        if (target == C.INDEX_UNSET || target >= player.mediaItemCount ||
++            player.getMediaItemAt(target).mediaId != shadowId
++        ) {
+             reset()
+             return
+         }
+-
+         fading = false
+         handingOver = true
+-        mainResumeIssued = false
+-        _fadeFactor.value = 0f
++        seekCompleted = false
++        handOverStartedMs = SystemClock.elapsedRealtime()
++        setFade(0f)
+         sh.volume = outputVolume()
+-        // Stop the main player before seeking. If it auto-advanced and continued playing at 0:00
+-        // while the shadow was already seconds in, its eventual seek played that opening twice.
+-        setMainPlayWhenReady(false)
++        // No internal pause: external play intent, media controls and error policy remain intact.
++        // Synchronous zero gain prevents even a brief start at 0:00 before this seek completes.
+         player.seekTo(target, sh.currentPosition)
+-        sh.playWhenReady = userRequestedPlay
++        // seekTo can synchronously dispatch an error or a sleep-timer stop and release the shadow.
++        if (handingOver && shadow === sh) updateShadowPlayState()
+     }
+ 
+-    private fun driveHandOver(currentIndex: Int) {
++    private fun driveHandOver(index: Int) {
+         val sh = shadow ?: run {
+             reset()
+             return
+         }
+-        if (currentIndex != toIndex) {
++        val timedOut = SystemClock.elapsedRealtime() - handOverStartedMs > HANDOVER_TIMEOUT_MS
++        if (index != toIndex || player.currentMediaItem?.mediaId != shadowId || timedOut ||
++            player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED ||
++            sh.playbackState == Player.STATE_IDLE || sh.playbackState == Player.STATE_ENDED
++        ) {
+             reset()
+             return
+         }
+ 
+         sh.volume = outputVolume()
+-        sh.playWhenReady = userRequestedPlay
+-        if (player.playbackState != Player.STATE_READY) return
+-
+-        if (userRequestedPlay && !mainResumeIssued) {
+-            mainResumeIssued = true
+-            setMainPlayWhenReady(true)
++        updateShadowPlayState()
++        if (!seekCompleted || player.playbackState != Player.STATE_READY) return
++        val mainReady = player.isPlaying || !userRequestedPlay
++        if (mainReady && normalizationReady(shadowId.orEmpty())) {
++            // onMainFade applies unity gain now, not eventually through a StateFlow collector.
++            setFade(1f)
++            releaseShadow()
++            handingOver = false
++            clearTrackState()
+         }
+-        // With playback requested, isPlaying proves the seek has finished and the main player is
+-        // rendering at its new position. A paused hand-over is complete once READY as well.
+-        if (player.isPlaying || !userRequestedPlay) finishHandOver(sh)
+-    }
+-
+-    private fun finishHandOver(sh: ExoPlayer) {
+-        _fadeFactor.value = 1f
+-        sh.volume = 0f
+-        releaseShadow()
+-        handingOver = false
+-        mainResumeIssued = false
+-        clearTrackState()
+-    }
+-
+-    /** Internal hand-over changes are not the listener's user pause/resume requests. */
+-    private fun setMainPlayWhenReady(playWhenReady: Boolean) {
+-        if (player.playWhenReady == playWhenReady) return
+-        suppressPlayWhenReadyEvent = true
+-        player.playWhenReady = playWhenReady
+     }
+ 
+     private fun nextItemId(): String? {
+@@ -283,28 +334,34 @@ class OverlapCrossfader(
+         fromIndex = C.INDEX_UNSET
+         toIndex = C.INDEX_UNSET
+         fadeLengthMs = 0L
++        seekCompleted = false
++        handOverStartedMs = 0L
++    }
++
++    /** Prevent an ended/erroring shadow from being recreated for the same outgoing/incoming pair. */
++    private fun abortTransition() {
++        abortedFromIndex = fromIndex
++        abortedId = shadowId
++        reset()
+     }
+ 
+     private fun reset() {
+-        // Do not leave an internal hand-over pause behind after a skip, setting change or stop.
+-        if (handingOver && userRequestedPlay) setMainPlayWhenReady(true)
+         fading = false
+         handingOver = false
+-        mainResumeIssued = false
+-        suppressPlayWhenReadyEvent = false
+-        _fadeFactor.value = 1f
++        setFade(1f)
+         releaseShadow()
+         clearTrackState()
+         userRequestedPlay = player.playWhenReady
+     }
+ 
+-    /** Also stops the shadow for a sleep timer or service shutdown. */
+     fun stop() = reset()
+ 
+     private fun releaseShadow() {
+         runCatching { shadowEnhancer?.release() }
+         shadowEnhancer = null
++        gainReady = false
+         shadow?.let {
++            it.removeListener(shadowListener)
+             runCatching { it.stop() }
+             runCatching { it.release() }
+         }
+@@ -313,11 +370,10 @@ class OverlapCrossfader(
+ 
+     companion object {
+         const val OVERLAP_DEFAULT_SECONDS = 3
+-
+         private const val TICK_MS = 40L
+         private const val PREPARE_MS = 8_000L
+-        private const val GIVE_UP_MS = 500L
+-        private const val MIN_FADE_MS = 250L
++        private const val MIN_FADE_MS = 500L
+         private const val HANDOVER_MS = 75L
++        private const val HANDOVER_TIMEOUT_MS = 5_000L
+     }
+ }
+-- 
+2.53.0
+
