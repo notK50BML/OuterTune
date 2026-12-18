@@ -30337,3 +30337,109 @@ index dc84593d4..94f678188 100644
 -- 
 2.53.0
 
+From 209c31c0d721fc4da94a52525506e6fe3b463bc5 Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 17:15:34 +0800
+Subject: [PATCH] Crossfade: pause the main player before its hand-over seek
+
+---
+ .../outertune/playback/OverlapCrossfader.kt   | 49 ++++++++++++++-----
+ 1 file changed, 38 insertions(+), 11 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+index ddf9b20ce..a3bacae83 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/OverlapCrossfader.kt
+@@ -56,6 +56,8 @@ class OverlapCrossfader(
+     private var fadeLengthMs = 0L
+     private var fading = false
+     private var handingOver = false
++    private var mainResumeIssued = false
++    private var suppressPlayWhenReadyEvent = false
+     private var userRequestedPlay = true
+ 
+     @Volatile
+@@ -63,6 +65,10 @@ class OverlapCrossfader(
+ 
+     private val listener = object : Player.Listener {
+         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
++            if (suppressPlayWhenReadyEvent) {
++                suppressPlayWhenReadyEvent = false
++                return
++            }
+             userRequestedPlay = playWhenReady
+             // Keep pause and resume in step. In particular, a sleep/focus pause must not leave the
+             // private player audible after the main one has stopped.
+@@ -216,10 +222,13 @@ class OverlapCrossfader(
+ 
+         fading = false
+         handingOver = true
++        mainResumeIssued = false
+         _fadeFactor.value = 0f
+         sh.volume = outputVolume()
++        // Stop the main player before seeking. If it auto-advanced and continued playing at 0:00
++        // while the shadow was already seconds in, its eventual seek played that opening twice.
++        setMainPlayWhenReady(false)
+         player.seekTo(target, sh.currentPosition)
+-        player.playWhenReady = userRequestedPlay
+         sh.playWhenReady = userRequestedPlay
+     }
+ 
+@@ -235,17 +244,31 @@ class OverlapCrossfader(
+ 
+         sh.volume = outputVolume()
+         sh.playWhenReady = userRequestedPlay
+-        val mainAudible = player.playbackState == Player.STATE_READY &&
+-            (player.isPlaying || !userRequestedPlay)
+-        if (mainAudible) {
+-            // The main player is already rendering the next song. Switch once, at its current
+-            // position; never seek again or change its speed to chase the shadow.
+-            _fadeFactor.value = 1f
+-            sh.volume = 0f
+-            releaseShadow()
+-            handingOver = false
+-            clearTrackState()
++        if (player.playbackState != Player.STATE_READY) return
++
++        if (userRequestedPlay && !mainResumeIssued) {
++            mainResumeIssued = true
++            setMainPlayWhenReady(true)
+         }
++        // With playback requested, isPlaying proves the seek has finished and the main player is
++        // rendering at its new position. A paused hand-over is complete once READY as well.
++        if (player.isPlaying || !userRequestedPlay) finishHandOver(sh)
++    }
++
++    private fun finishHandOver(sh: ExoPlayer) {
++        _fadeFactor.value = 1f
++        sh.volume = 0f
++        releaseShadow()
++        handingOver = false
++        mainResumeIssued = false
++        clearTrackState()
++    }
++
++    /** Internal hand-over changes are not the listener's user pause/resume requests. */
++    private fun setMainPlayWhenReady(playWhenReady: Boolean) {
++        if (player.playWhenReady == playWhenReady) return
++        suppressPlayWhenReadyEvent = true
++        player.playWhenReady = playWhenReady
+     }
+ 
+     private fun nextItemId(): String? {
+@@ -263,8 +286,12 @@ class OverlapCrossfader(
+     }
+ 
+     private fun reset() {
++        // Do not leave an internal hand-over pause behind after a skip, setting change or stop.
++        if (handingOver && userRequestedPlay) setMainPlayWhenReady(true)
+         fading = false
+         handingOver = false
++        mainResumeIssued = false
++        suppressPlayWhenReadyEvent = false
+         _fadeFactor.value = 1f
+         releaseShadow()
+         clearTrackState()
+-- 
+2.53.0
+
