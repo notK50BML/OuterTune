@@ -30134,3 +30134,206 @@ index 002108908..ddf9b20ce 100644
 -- 
 2.53.0
 
+From fde9743581b725f945b14f93eea80414967b157c Mon Sep 17 00:00:00 2001
+From: notK50BML <notK50BML@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 10:36:37 +0800
+Subject: [PATCH] Loudness: measure local files when ReplayGain is unavailable
+
+---
+ .../outertune/audio/MeasuredLoudness.kt       | 23 +++--
+ .../dd3boh/outertune/playback/MusicService.kt | 95 ++++++++++++++-----
+ 2 files changed, 87 insertions(+), 31 deletions(-)
+
+diff --git a/app/src/main/java/com/dd3boh/outertune/audio/MeasuredLoudness.kt b/app/src/main/java/com/dd3boh/outertune/audio/MeasuredLoudness.kt
+index 85f245c95..b655d97e3 100644
+--- a/app/src/main/java/com/dd3boh/outertune/audio/MeasuredLoudness.kt
++++ b/app/src/main/java/com/dd3boh/outertune/audio/MeasuredLoudness.kt
+@@ -34,18 +34,27 @@ class MeasuredLoudnessStore(context: Context) {
+     /** Every figure so far, so what depends on one can follow it arriving mid-song. */
+     val all: StateFlow<Map<String, Double>> = _all
+ 
+-    fun get(mediaId: String): Double? = _all.value[mediaId]
++    /**
++     * A local file's [fingerprint] (path, modification time and size) is part of its key. Replacing
++     * the file therefore starts a fresh measurement instead of reusing the old file's loudness.
++     */
++    private fun key(mediaId: String, fingerprint: String?) =
++        if (fingerprint == null) mediaId else "$mediaId@$fingerprint"
++
++    fun get(mediaId: String, fingerprint: String? = null): Double? = _all.value[key(mediaId, fingerprint)]
+ 
+-    fun put(mediaId: String, overReferenceDb: Double) {
+-        prefs.edit().putString(mediaId, overReferenceDb.toString()).apply()
+-        _all.value = _all.value + (mediaId to overReferenceDb)
++    fun put(mediaId: String, overReferenceDb: Double, fingerprint: String? = null) {
++        val key = key(mediaId, fingerprint)
++        prefs.edit().putString(key, overReferenceDb.toString()).apply()
++        _all.value = _all.value + (key to overReferenceDb)
+     }
+ 
+     /** Songs that could not be measured, so they are not tried again on every play. */
+-    fun failed(mediaId: String): Boolean = prefs.getBoolean("failed:$mediaId", false)
++    fun failed(mediaId: String, fingerprint: String? = null): Boolean =
++        prefs.getBoolean("failed:${key(mediaId, fingerprint)}", false)
+ 
+-    fun markFailed(mediaId: String) {
+-        prefs.edit().putBoolean("failed:$mediaId", true).apply()
++    fun markFailed(mediaId: String, fingerprint: String? = null) {
++        prefs.edit().putBoolean("failed:${key(mediaId, fingerprint)}", true).apply()
+     }
+ }
+ 
+diff --git a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+index dc84593d4..94f678188 100644
+--- a/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
++++ b/app/src/main/java/com/dd3boh/outertune/playback/MusicService.kt
+@@ -403,6 +403,21 @@ class MusicService : MediaLibraryService(),
+         database.format(mediaMetadata?.id)
+     }
+ 
++    private data class NormalizationTrack(
++        val id: String?,
++        val taggedLoudness: Double?,
++        val localFingerprint: String?,
++    )
++
++    /** Format metadata wins; the path lets a measured local-file fallback be found even without a format row. */
++    private val currentNormalizationTrack = combine(currentFormat, currentMediaMetadata) { format, metadata ->
++        NormalizationTrack(
++            id = metadata?.id,
++            taggedLoudness = format?.loudnessDb,
++            localFingerprint = loudnessFingerprint(metadata?.localPath),
++        )
++    }
++
+     private val normalizeFactor = MutableStateFlow(1f)
+ 
+     /**
+@@ -591,7 +606,7 @@ class MusicService : MediaLibraryService(),
+                         if (!dataStore.get(AudioNormalizationKey, true)) {
+                             1f
+                         } else {
+-                            val loudness = database.format(mediaId).first()?.loudnessDb ?: loudnessStore.get(mediaId)
++                            val loudness = loudnessFor(mediaId)
+                             if (loudness == null) 1f
+                             else 10f.pow(ReplayGain.streamGainDb(loudness).toFloat() / 20f).coerceAtMost(1f)
+                         }
+@@ -602,7 +617,7 @@ class MusicService : MediaLibraryService(),
+                         if (!dataStore.get(AudioNormalizationKey, true)) {
+                             0f
+                         } else {
+-                            val loudness = database.format(mediaId).first()?.loudnessDb ?: loudnessStore.get(mediaId)
++                            val loudness = loudnessFor(mediaId)
+                             if (loudness == null) 0f
+                             else ReplayGain.streamGainDb(loudness).toFloat().coerceIn(0f, MAX_STREAM_BOOST_DB)
+                         }
+@@ -1003,21 +1018,20 @@ class MusicService : MediaLibraryService(),
+                 }
+ 
+             combine(
+-                currentFormat,
++                currentNormalizationTrack,
+                 dataStore.data
+                     .map { it[AudioNormalizationKey] ?: true }
+                     .distinctUntilChanged(),
+-                // A figure measured from the cache arriving mid-song is applied from that moment.
++                // A figure measured from the audio arriving mid-song is applied from that moment.
+                 loudnessStore.all,
+-            ) { format, normalizeAudio, _ ->
+-                format to normalizeAudio
+-            }.collectLatest(scope) { (format, normalizeAudio) ->
+-                // YouTube's figure, else the one measured from the song's own cached audio.
+-                val streamLoudness = format?.loudnessDb ?: format?.id?.let(loudnessStore::get)
+-                // ReplayGain rather than one-way normalisation: the stream's loudness figure, taken
+-                // against the -14 LUFS reference, gives a gain that cuts loud tracks and boosts
+-                // quiet ones (boosts capped - a stream carries no peak figure, so a boost has no
+-                // hard ceiling of its own).
++            ) { track, normalizeAudio, _ ->
++                track to normalizeAudio
++            }.collectLatest(scope) { (track, normalizeAudio) ->
++                // ReplayGain/YouTube's own figure always wins. Only without one is the integrated
++                // loudness measured from this local file or cached stream used as the fallback.
++                val streamLoudness = track.taggedLoudness ?: track.id?.let {
++                    loudnessStore.get(it, track.localFingerprint)
++                }
+                 val factor = if (normalizeAudio && streamLoudness != null) {
+                     10f.pow(ReplayGain.streamGainDb(streamLoudness).toFloat() / 20f)
+                 } else {
+@@ -2040,30 +2054,63 @@ class MusicService : MediaLibraryService(),
+         super.onIsPlayingChanged(isPlaying)
+     }
+ 
++    /** Path, modification time and size: replacing a local file invalidates its measured loudness. */
++    private fun loudnessFingerprint(localPath: String?): String? = localPath?.let { path ->
++        val file = File(path)
++        "${file.absolutePath}:${file.lastModified()}:${file.length()}"
++    }
++
++    /** Tagged/YouTube loudness first, then the persisted measurement for this exact source. */
++    private suspend fun loudnessFor(mediaId: String): Double? {
++        database.format(mediaId).first()?.loudnessDb?.let { return it }
++        val localPath = database.song(mediaId).first()?.song?.localPath
++        return loudnessStore.get(mediaId, loudnessFingerprint(localPath))
++    }
++
+     /**
+-     * For a streamed song with no loudness figure of YouTube's, measures it from the cached audio so
+-     * it can be normalised like any other. Only when all of it is cached (nothing is downloaded for
+-     * this), once per song, one at a time, at background priority, and not in battery saver.
++     * Measures integrated loudness when neither ReplayGain nor YouTube supplied a figure. Local and
++     * downloaded files are read directly; streams must already be fully cached (nothing is fetched
++     * just for this). One decode runs at a time, at background priority, and not in battery saver.
+      */
+     private fun measureLoudnessIfNeeded(mediaId: String?) {
+-        if (mediaId == null || mediaId in loudnessAttempted) return
+-        if (loudnessStore.get(mediaId) != null || loudnessStore.failed(mediaId)) return
++        if (mediaId == null) return
+         if ((getSystemService(POWER_SERVICE) as? android.os.PowerManager)?.isPowerSaveMode == true) return
+         offloadScope.launch(Dispatchers.Default) {
+             if (!dataStore.get(AudioNormalizationKey, true)) return@launch
+             val format = database.format(mediaId).first()
+             if (format?.loudnessDb != null) return@launch
++            val localPath = database.song(mediaId).first()?.song?.localPath
++            val fingerprint = loudnessFingerprint(localPath)
++            val attemptKey = "$mediaId@$fingerprint"
++            if (attemptKey in loudnessAttempted || loudnessStore.get(mediaId, fingerprint) != null ||
++                loudnessStore.failed(mediaId, fingerprint)
++            ) return@launch
++
+             loudnessScanLock.withLock {
+-                val cache = listOf(downloadCache, playerCache).firstOrNull { it.isCached(mediaId, 0, 1) } ?: return@withLock
+-                val copy = LoudnessScanner.copyFromCache(cache, mediaId, cacheDir, format?.contentLength ?: 0L) ?: return@withLock
+-                // Past the check that it is all there: from here a failure is the song's, not a timing.
+-                loudnessAttempted += mediaId
++                // Another queued scan may have finished this source while this one waited.
++                if (loudnessStore.get(mediaId, fingerprint) != null) return@withLock
++                val localFile = localPath?.let(::File)
++                if (localFile != null && !localFile.isFile) return@withLock
++                val cache = if (localFile == null) {
++                    listOf(downloadCache, playerCache).firstOrNull { it.isCached(mediaId, 0, 1) }
++                } else null
++                val copy = if (localFile == null && cache != null) {
++                    LoudnessScanner.copyFromCache(cache, mediaId, cacheDir, format?.contentLength ?: 0L)
++                } else localFile
++                // A partial stream is a timing miss, not a failed song: try again after it is cached.
++                if (copy == null) return@withLock
++
++                loudnessAttempted += attemptKey
+                 try {
+                     android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+                     val measured = LoudnessScanner.measure(copy)
+-                    if (measured != null) loudnessStore.put(mediaId, measured) else loudnessStore.markFailed(mediaId)
++                    if (measured != null) {
++                        loudnessStore.put(mediaId, measured, fingerprint)
++                    } else {
++                        loudnessStore.markFailed(mediaId, fingerprint)
++                    }
+                 } finally {
+-                    copy.delete()
++                    if (localFile == null) copy.delete()
+                 }
+             }
+         }
+-- 
+2.53.0
+
